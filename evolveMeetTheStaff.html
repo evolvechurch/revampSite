@@ -118,39 +118,21 @@ html, body { background: #ffffff; }
   line-height: 1.75;
 }
 
-/* FILTER BAR */
-.ms-filter-bar {
+/* LEADERSHIP HEADER */
+.ms-section-header {
   background: var(--navy);
-  padding: 0 32px;
-  display: flex;
-  justify-content: center;
-  gap: 0;
+  padding: 22px 32px;
+  text-align: center;
   border-bottom: 1px solid rgba(66,185,210,0.12);
-  overflow-x: auto;
 }
 
-.ms-filter-bar::-webkit-scrollbar { display: none; }
-
-.ms-filter-btn {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: rgba(255,255,255,0.45);
+.ms-section-header-label {
   font-family: 'Montserrat', sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  padding: 17px 22px 15px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color var(--transition), border-color var(--transition);
-}
-
-.ms-filter-btn:hover { color: rgba(255,255,255,0.75); }
-.ms-filter-btn.active {
   color: var(--blue);
-  border-bottom-color: var(--blue);
 }
 
 /* GRID SECTION */
@@ -160,35 +142,6 @@ html, body { background: #ffffff; }
   margin: 0 auto;
 }
 
-.ms-dept-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 36px;
-}
-
-.ms-dept-label {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--blue-dark);
-  white-space: nowrap;
-}
-
-.ms-dept-line {
-  flex: 1;
-  height: 1px;
-  background: var(--gray-light);
-}
-
-.ms-dept-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--blue);
-  flex-shrink: 0;
-}
 
 /* CARD GRID */
 .ms-grid {
@@ -690,7 +643,6 @@ html, body { background: #ffffff; }
 @media (max-width: 720px) {
   .ms-hero { padding: 60px 20px 52px; }
   .ms-section { padding: 48px 20px; }
-  .ms-filter-bar { justify-content: flex-start; }
   .ms-grid { gap: 18px; }
   .ms-footer { padding: 48px 20px 0; }
   .ms-footer-inner { grid-template-columns: 1fr; gap: 28px; }
@@ -711,26 +663,17 @@ html, body { background: #ffffff; }
     <p class="ms-hero-sub">A diverse family of believers dedicated to helping Milwaukee know, grow, and show the love of Jesus.</p>
   </div>
 
-  <div class="ms-filter-bar">
-    <button class="ms-filter-btn active" data-filter="all">All Staff</button>
-    <button class="ms-filter-btn" data-filter="pastoral">Pastoral</button>
-    <button class="ms-filter-btn" data-filter="ministry">Ministry</button>
-    <!--<button class="ms-filter-btn" data-filter="operations">Operations</button>-->
-    <!--<button class="ms-filter-btn" data-filter="creative">Creative</button>-->
+  <div class="ms-section-header">
+    <span class="ms-section-header-label">Our Leadership</span>
   </div>
 
   <div class="ms-section">
 
-    <div class="ms-dept-row" data-dept="pastoral">
-      <div class="ms-dept-dot"></div>
-      <div class="ms-dept-label">Pastoral Team</div>
-      <div class="ms-dept-line"></div>
-    </div>
-    <div class="ms-grid" data-dept="pastoral">
+    <div class="ms-grid">
 
-      <div class="ms-card-featured" data-dept="pastoral">
+      <div class="ms-card-featured">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/9a0829e4-40c2-4ac0-bb1c-c2737915ee1c-imported-asset.png" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/dd693798-29c7-4db5-ab07-0f885af24aec-./7.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -742,9 +685,9 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/f245149b-4b47-4fa4-9347-0cca9a6e6805-imported-asset.jpg" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/b17d6e12-4aab-408c-a51b-cf8be14e0a83-./6.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -757,9 +700,9 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/c4e07339-abdd-4015-b4d6-f5bb472fd84c-imported-asset.jpg" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/056115fb-b822-4c4e-8164-40df29f99967-./1.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -772,9 +715,9 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/c9467fe3-aee2-4792-99b2-b21a1336b0c5-imported-asset.jpg" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/447990d0-fe97-4405-9c30-a9e098b9d481-./5.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -787,9 +730,9 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/9746e574-0694-4b32-badf-30d37efa8205-imported-asset.jpg" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/d57decf8-a0bd-434a-8fff-1b859717c482-./2.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -800,9 +743,9 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/9e14fb6c-a409-4ae7-aca0-c3147e999431-imported-asset.jpg" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/cb69f711-7455-49ae-91ef-4cf87f69ec96-./4.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -813,9 +756,9 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
-          <img src="https://media.thechurchcoassets.com/accounts/5782/c0d3ee28-8574-4479-86e9-b5bcd27f0ada-imported-asset.jpg" alt="Staff Photo">
+          <img src="https://media.thechurchcoassets.com/accounts/5782/b5c7bcb3-054f-463e-b340-6a6cf42e7837-./3.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
         </div>
         <div class="ms-card-content">
@@ -826,7 +769,7 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="pastoral">
+      <div class="ms-card">
         <div class="ms-img-wrap">
           <img src="https://media.thechurchcoassets.com/accounts/5782/c1f070ad-f53f-479c-9994-2408decba6f9-./3.png" alt="Staff Photo">
           <div class="ms-img-accent"></div>
@@ -840,16 +783,8 @@ html, body { background: #ffffff; }
       </div>
 
 
-    </div>
 
-    <div class="ms-dept-row" data-dept="ministry">
-      <div class="ms-dept-dot"></div>
-      <div class="ms-dept-label">Ministry Team</div>
-      <div class="ms-dept-line"></div>
-    </div>
-    <div class="ms-grid" data-dept="ministry">
-
-      <div class="ms-card" data-dept="ministry">
+      <div class="ms-card">
         <div class="ms-img-wrap"><img src="https://media.thechurchcoassets.com/accounts/5782/ac58fa40-bb37-4164-b4aa-eae54f4ef2fb-./amerra.png" alt="Staff Photo"><div class="ms-img-accent"></div></div>
         <div class="ms-card-content">
           <div class="ms-card-title">NEXTGEN Ministry Director</div>
@@ -859,7 +794,7 @@ html, body { background: #ffffff; }
         </div>
       </div>
 
-      <div class="ms-card" data-dept="ministry">
+      <div class="ms-card">
         <div class="ms-img-wrap"><img src="https://media.thechurchcoassets.com/accounts/5782/981609d5-bbde-4509-9747-554a7e52ad56-./1.png" alt="Staff Photo"><div class="ms-img-accent"></div></div>
         <div class="ms-card-content">
           <div class="ms-card-title">Teens Ministry Director</div>
@@ -901,24 +836,6 @@ html, body { background: #ffffff; }
 function msToggle(btn) {
   btn.closest('.ms-card').classList.toggle('open');
 }
-(function() {
-  var btns = document.querySelectorAll('.ms-filter-btn');
-  var deptRows = document.querySelectorAll('.ms-dept-row');
-  var grids = document.querySelectorAll('.ms-grid');
-  btns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      btns.forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      var f = btn.getAttribute('data-filter');
-      deptRows.forEach(function(r) {
-        r.classList.toggle('ms-hidden', f !== 'all' && r.getAttribute('data-dept') !== f);
-      });
-      grids.forEach(function(g) {
-        g.classList.toggle('ms-hidden', f !== 'all' && g.getAttribute('data-dept') !== f);
-      });
-    });
-  });
-})();
 
 // ─── IFRAME HEIGHT REPORTER ─────────────────────────────────────
 // Tells the parent TCC page how tall this content is so the iframe
