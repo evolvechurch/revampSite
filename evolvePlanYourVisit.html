@@ -27,6 +27,7 @@
 }
 html{scroll-behavior:smooth;background:var(--dark)}
 body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white);}
+em,i,cite,blockquote{font-style:normal}
 
 /* ══ SCROLLBAR ══ */
 ::-webkit-scrollbar{width:4px}
@@ -49,7 +50,7 @@ body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white
   position:absolute;top:0;left:0;right:0;z-index:10;
   padding:24px 48px;
   display:flex;align-items:center;justify-content:flex-start;
-  background:linear-gradient(to bottom,rgba(7,20,26,.7) 0%,transparent 100%);
+  background:transparent;
 }
 .logo-bar img{
   height:72px;width:auto;
@@ -73,14 +74,14 @@ body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white
 .hero{
   position:relative;min-height:100vh;
   display:flex;align-items:center;justify-content:center;
-  background:var(--dark);overflow:hidden;
+  background:#1e6d84;overflow:hidden;
 }
 .hero-bg-layers{position:absolute;inset:0;z-index:0}
 .hero-layer1{
   position:absolute;inset:0;
   background:radial-gradient(ellipse 90% 70% at 55% 45%,rgba(66,185,210,.18) 0%,transparent 65%),
              radial-gradient(ellipse 40% 60% at 5% 90%,rgba(66,185,210,.1) 0%,transparent 55%),
-             linear-gradient(170deg,#07141a 0%,#0d2030 60%,#07141a 100%);
+             linear-gradient(170deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.1) 60%,rgba(255,255,255,.1) 100%);
 }
 .hero-grid{
   position:absolute;inset:0;
@@ -101,27 +102,28 @@ body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white
 
 .hero-content{
   position:relative;z-index:2;
-  text-align:center;max-width:820px;padding:0 24px;
+  text-align:center;max-width:1000px;padding:0 24px;
 }
 .hero-badge{
   display:inline-flex;align-items:center;gap:10px;
-  background:var(--teal-l);border:1px solid var(--border);
+  background:var(--teal-l);border:1px solid rgba(255,255,255,0.35);
   padding:8px 20px;margin-bottom:32px;
-  font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);
+  font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#dff7fc;
   animation:fadeDown .8s ease both;
 }
-.hero-badge-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+.hero-badge-dot{width:6px;height:6px;background:rgba(255,255,255,.18);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
 .hero h1{
   font-family:'Montserrat',sans-serif;
-  font-size:clamp(3.6rem,8vw,7rem);font-weight:700;
+  font-size:clamp(1.75rem,8vw,5.5rem);font-weight:700;
   color:var(--white);line-height:1.0;
   margin-bottom:8px;
   animation:fadeUp .9s ease .1s both;
 }
-.hero h1 em{font-style:italic;color:var(--teal)}
+.hero h1 em{font-style:normal;color:#dff7fc}
+.hero h1 .h1-line{display:block;white-space:nowrap}
 .hero-tagline{
-  font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,.5);
+  font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,0.85);
   font-weight:300;max-width:520px;margin:20px auto 0;
   line-height:1.7;animation:fadeUp .9s ease .25s both;
 }
@@ -150,24 +152,24 @@ body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white
 
 .hero-stats{
   display:flex;gap:0;justify-content:center;margin-top:72px;
-  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,.03);
   animation:fadeUp .9s ease .55s both;
 }
 .hero-stat{
   flex:1;max-width:200px;padding:24px 20px;
-  text-align:center;border-right:1px solid var(--border);
+  text-align:center;border-right:1px solid rgba(255,255,255,0.35);
 }
 .hero-stat:last-child{border-right:none}
 .hero-stat-num{
   font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:700;
-  color:var(--teal);line-height:1;
+  color:#dff7fc;line-height:1;
 }
-.hero-stat-label{font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hero-stat-label{font-size:.72rem;color:rgba(255,255,255,0.85);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
 
 .hero-scroll{
   position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:rgba(255,255,255,.3);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,0.85);font-size:.9rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
   animation:bounce 2.5s ease-in-out infinite;
 }
 @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
@@ -191,7 +193,7 @@ section{position:relative;overflow:hidden}
   font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:700;
   line-height:1.15;color:var(--dark);
 }
-.sec-h em{font-style:italic;color:var(--teal)}
+.sec-h em{font-style:normal;color:var(--teal)}
 .sec-h.light{color:var(--white)}
 .sec-p{font-size:1.05rem;color:var(--muted);font-weight:300;line-height:1.75;max-width:520px}
 .sec-p.light{color:rgba(255,255,255,.55)}
@@ -248,7 +250,7 @@ section{position:relative;overflow:hidden}
   font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:700;
   color:var(--dark);line-height:1.1;margin-bottom:20px;
 }
-.panel-title em{font-style:italic;color:var(--teal)}
+.panel-title em{font-style:normal;color:var(--teal)}
 .panel-body{font-size:.97rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:28px}
 
 /* time cards */
@@ -283,7 +285,7 @@ section{position:relative;overflow:hidden}
 
 /* map block */
 .map-block{
-  background:var(--dark2);height:220px;
+  background:#1e6d84;height:220px;
   display:flex;align-items:center;justify-content:center;
   position:relative;overflow:hidden;margin-bottom:20px;
 }
@@ -315,7 +317,7 @@ section{position:relative;overflow:hidden}
 
 /* ══ AI CHAT WIDGET ══ */
 .chat-section{
-  background:linear-gradient(170deg,var(--dark) 0%,var(--dark3) 100%);
+  background:linear-gradient(170deg,#1e6d84 0%,#1e6d84 100%);
   position:relative;
 }
 .chat-section::before{
@@ -330,33 +332,33 @@ section{position:relative;overflow:hidden}
 .chat-bubbles{display:flex;flex-direction:column;gap:16px;margin-top:36px}
 .chat-suggestion{
   display:flex;align-items:center;gap:12px;
-  background:rgba(66,185,210,.07);border:1px solid var(--border);
+  background:rgba(66,185,210,.07);border:1px solid rgba(255,255,255,0.35);
   padding:14px 18px;cursor:pointer;transition:all .25s;
 }
-.chat-suggestion:hover{background:rgba(66,185,210,.13);border-color:rgba(66,185,210,.4);transform:translateX(4px)}
+.chat-suggestion:hover{background:rgba(66,185,210,.13);border-color:rgba(255,255,255,0.35);transform:translateX(4px)}
 .chat-suggestion-icon{
   width:32px;height:32px;background:var(--teal-l);
   display:flex;align-items:center;justify-content:center;
   font-size:.9rem;flex-shrink:0;
 }
-.chat-suggestion span{font-size:.9rem;color:rgba(255,255,255,.8);font-weight:400}
+.chat-suggestion span{font-size:.9rem;color:rgba(255,255,255,0.85);font-weight:400}
 
 .chat-widget{
-  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,0.35);
   display:flex;flex-direction:column;height:500px;overflow:hidden;
 }
 .chat-header{
-  padding:16px 20px;border-bottom:1px solid var(--border);
+  padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.35);
   display:flex;align-items:center;gap:12px;
   background:rgba(66,185,210,.05);
 }
 .chat-avatar{
-  width:36px;height:36px;background:var(--teal);
+  width:36px;height:36px;background:rgba(255,255,255,.18);
   display:flex;align-items:center;justify-content:center;font-size:.9rem;
 }
 .chat-header-info h4{font-size:.88rem;font-weight:600;color:var(--white)}
-.chat-header-info p{font-size:.72rem;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:5px}
-.online-dot{width:6px;height:6px;background:#4ade80;border-radius:50%}
+.chat-header-info p{font-size:.72rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:5px}
+.online-dot{width:6px;height:6px;background:#9ff0ff;border-radius:50%}
 .chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
 .chat-messages::-webkit-scrollbar{width:3px}
 .chat-messages::-webkit-scrollbar-thumb{background:var(--border)}
@@ -381,8 +383,8 @@ section{position:relative;overflow:hidden}
 
 .chat-quick-replies{
   padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;
-  border-top:1px solid var(--border);
-  background:rgba(0,0,0,.15);
+  border-top:1px solid rgba(255,255,255,0.35);
+  background:rgba(14,62,78,0.15);
 }
 .qr-btn{
   padding:7px 14px;background:rgba(66,185,210,.1);border:1px solid var(--border);
@@ -391,16 +393,16 @@ section{position:relative;overflow:hidden}
 }
 .qr-btn:hover{background:var(--teal);color:var(--white);border-color:var(--teal)}
 
-.chat-input-area{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:10px}
+.chat-input-area{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.35);display:flex;gap:10px}
 .chat-input{
-  flex:1;background:rgba(255,255,255,.06);border:1px solid var(--border);
+  flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,0.35);
   color:var(--white);padding:12px 16px;font-family:'Open Sans',sans-serif;font-size:.88rem;
   outline:none;transition:border-color .2s;
 }
-.chat-input::placeholder{color:rgba(255,255,255,.25)}
-.chat-input:focus{border-color:rgba(66,185,210,.5)}
+.chat-input::placeholder{color:rgba(255,255,255,0.85)}
+.chat-input:focus{border-color:rgba(255,255,255,0.4)}
 .chat-send{
-  width:44px;height:44px;background:var(--teal);border:none;cursor:pointer;
+  width:44px;height:44px;background:rgba(255,255,255,.18);border:none;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   transition:all .25s;flex-shrink:0;
 }
@@ -446,7 +448,7 @@ section{position:relative;overflow:hidden}
 .et-desc{font-size:.93rem;color:var(--muted);line-height:1.75;font-weight:300}
 
 /* ══ KIDS SECTION ══ */
-.kids-section{background:var(--dark);position:relative}
+.kids-section{background:#1e6d84;position:relative}
 .kids-section::before{
   content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse 50% 80% at 0% 50%,rgba(66,185,210,.1) 0%,transparent 60%);
@@ -592,7 +594,7 @@ footer{
 /* ══ 3-COLUMN TIME GRID ══ */
 .time-grid-3{grid-template-columns:repeat(3,1fr)!important}
 .tc-meta{
-  font-size:.82rem;color:var(--muted);font-style:italic;
+  font-size:.82rem;color:var(--muted);font-style:normal;
   margin-bottom:20px;font-weight:300;
 }
 
@@ -626,7 +628,7 @@ footer{
 
 /* ══ CHAT SUGGESTION ICON EMPTY ══ */
 .chat-suggestion-icon:empty{
-  width:8px;height:8px;background:var(--teal);border-radius:50%;
+  width:8px;height:8px;background:rgba(255,255,255,.18);border-radius:50%;
   margin:auto;
 }
 
@@ -642,7 +644,7 @@ footer{
 .time-card-btn{
   all:unset;
   box-sizing:border-box;
-  display:block;width:100%;
+  display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;
   padding:20px;border:1px solid var(--border);
   transition:all .25s;cursor:pointer;
   text-align:left;position:relative;
@@ -867,7 +869,7 @@ footer{
 /* ══ HERO TEAL ACCENT ══ */
 .hero-content::before{
   content:'';display:block;width:48px;height:3px;
-  background:var(--teal);margin:0 auto 28px;opacity:.75;
+  background:rgba(255,255,255,.18);margin:0 auto 28px;opacity:.75;
 }
 
 /* ══ PANEL TITLE UNDERLINE ══ */
@@ -893,6 +895,38 @@ footer{
   .photo-break-title{font-size:1.9rem}
 }
 
+
+/* ===== Get Connected scheme: hero / call-to-action bands ===== */
+.hero{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.hero *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.hero :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.hero :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.hero [class*="pills"] > *,.hero [class*="pill"]:not([class*="pills"]),.hero [class*="chip"]:not([class*="chips"]),.hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.hero :is(a,button)[class*="ghost"],.hero :is(a,button)[class*="outline"],.hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.chat-section{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.chat-section *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.chat-section :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.chat-section :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.chat-section :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.chat-section [class*="pills"] > *,.chat-section [class*="pill"]:not([class*="pills"]),.chat-section [class*="chip"]:not([class*="chips"]),.chat-section [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.chat-section :is(a,button)[class*="ghost"],.chat-section :is(a,button)[class*="outline"],.chat-section :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.kids-section{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.kids-section *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.kids-section :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.kids-section :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.kids-section :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.kids-section [class*="pills"] > *,.kids-section [class*="pill"]:not([class*="pills"]),.kids-section [class*="chip"]:not([class*="chips"]),.kids-section [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.kids-section :is(a,button)[class*="ghost"],.kids-section :is(a,button)[class*="outline"],.kids-section :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.map-block{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.map-block *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.map-block :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.map-block :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.map-block :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.map-block [class*="pills"] > *,.map-block [class*="pill"]:not([class*="pills"]),.map-block [class*="chip"]:not([class*="chips"]),.map-block [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.map-block :is(a,button)[class*="ghost"],.map-block :is(a,button)[class*="outline"],.map-block :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.hero .hero-content h1 .h1-line{color:#fff !important}
+.hero .hero-content h1 em{color:#dff7fc !important}
 </style>
 </head>
 <body>
@@ -918,7 +952,7 @@ footer{
       
       Services Every Sunday
     </div>
-    <h1>Your First Visit<br>Starts <em>Here</em></h1>
+    <h1><span class="h1-line">Plan Your Visit</span><span class="h1-line">Starts <em>Here</em></span></h1>
     <p class="hero-tagline">We've thought of everything so you don't have to. Whether it's your first time or your hundredth — you belong at Evolve.</p>
     <div class="hero-actions">
       <a href="#planner" class="btn-hero">
@@ -979,12 +1013,11 @@ footer{
           <div class="panel-content active" id="panel-0">
             <div class="panel-eyebrow">Join Us</div>
             <div class="panel-title">Service <em>Times</em></div>
-            <div class="panel-body">We meet twice every Sunday morning. Both services are identical — same worship, same message. Pick the time that works best for you.</div>
+            <div class="panel-body">We meet three times every Sunday. All services are identical — same worship, same message. Pick the time that works best for you.</div>
             <div class="time-grid time-grid-3">
               <button class="time-card time-card-btn" onclick="openCalPicker(9, 0, this)">
                 <div class="tc-day">Sunday Morning</div>
                 <div class="tc-time">9:00 AM</div>
-                <div class="tc-note">Doors open at 8:45 AM</div>
                 <div class="tc-cal-hint">Tap to add to calendar</div>
               </button>
               <button class="time-card time-card-btn" onclick="openCalPicker(10, 30, this)">
@@ -998,7 +1031,7 @@ footer{
                 <div class="tc-cal-hint">Tap to add to calendar</div>
               </button>
             </div>
-            <div class="tc-meta">All services are identical — same worship, same message. Tap a time to add it to your calendar.</div>
+            <div class="tc-meta">Doors open 15 minutes before each service. Tap a time to add it to your calendar.</div>
             <!-- CAL PICKER POPUP -->
             <div class="cal-picker" id="cal-picker">
               <div class="cal-picker-label">Add <span id="cal-picker-time"></span> to your calendar</div>
@@ -1043,7 +1076,7 @@ footer{
               <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Worship (20–25 min)</h4><p>Live band. High energy. Lyrics on screen.</p></div></div>
               <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Welcome & Announcements</h4><p>Brief &amp; never awkward for guests.</p></div></div>
               <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Message (35–40 min)</h4><p>Practical, Bible-based teaching from Pastor Ken.</p></div></div>
-              <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>After Service</h4><p>Coffee, community, meet the team — no rush.</p></div></div>
+              <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>After Service</h4><p>Community, meet the team, or grab a drink at TRU BRU — no rush.</p></div></div>
             </div>
           </div>
 
@@ -1097,8 +1130,8 @@ footer{
       <div class="sc-card reveal d2">
         <div class="sc-num">02</div>
         <div class="sc-tag">Before service</div>
-        <h3 class="sc-title">Coffee & Lobby</h3>
-        <p class="sc-desc">Grab a free coffee, find a seat, meet a few friendly faces. Good energy, zero pressure.</p>
+        <h3 class="sc-title">TRU BRU & Lobby</h3>
+        <p class="sc-desc">Stop by TRU BRU, the coffee shop on site, find a seat, and meet a few friendly faces. Good energy, zero pressure.</p>
       </div>
       <div class="sc-card reveal d3">
         <div class="sc-num">03</div>
@@ -1116,7 +1149,7 @@ footer{
         <div class="sc-num">05</div>
         <div class="sc-tag">After service</div>
         <h3 class="sc-title">Connect</h3>
-        <p class="sc-desc">Stick around, meet the team, grab another coffee. The Connect Table is there if you want to get plugged in.</p>
+        <p class="sc-desc">Stick around, meet the team, swing by TRU BRU. The Connect Table is there if you want to get plugged in.</p>
       </div>
     </div>
   </div>
@@ -1293,7 +1326,7 @@ footer{
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">Is there coffee? <span class="faq-q-icon">+</span></button>
-          <div class="faq-a"><p>Free coffee, always. It's one of the first things people notice and one of the most important things we do. Come early and grab a cup before you find your seat.</p></div>
+          <div class="faq-a"><p>Yes! TRU BRU is a coffee shop right on site. It's independently run (not part of Evolve Church), so drinks are purchased there. Come early and grab a cup before you find your seat.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">How do I connect beyond Sunday? <span class="faq-q-icon">+</span></button>
@@ -1398,7 +1431,7 @@ const KB = {
     pressured: false,
     standUp: false,
     connectTable: true,
-    coffee: "Free in the lobby before every service"
+    coffee: "TRU BRU coffee shop on site (independently run, not part of Evolve)"
   },
   dress: "No dress code. Come as you are — jeans, hoodies, business casual, anything goes.",
   theology: {
@@ -1484,12 +1517,12 @@ function buildReply(msg) {
 
   // ── First time / New / Nervous ──
   if (/\b(first time|first visit|first\s+sunday|never been|new here|nervous|awkward|don't know anyone|don.t know anyone|visitor|visiting|guest|newcomer)\b/.test(m)) {
-    return `Welcome — we're so glad you're considering visiting! You will <strong>never</strong> be put on the spot, asked to stand up, or introduced to the crowd. Just show up, find a seat, and experience Evolve at your own pace. After service, there's an optional <strong>Connect Table</strong> where you can meet the team if you'd like. Free coffee in the lobby too!`;
+    return `Welcome — we're so glad you're considering visiting! You will <strong>never</strong> be put on the spot, asked to stand up, or introduced to the crowd. Just show up, find a seat, and experience Evolve at your own pace. After service, there's an optional <strong>Connect Table</strong> where you can meet the team if you'd like. And TRU BRU, the coffee shop on site, is open too!`;
   }
 
   // ── Coffee / Food ──
   if (/\b(coffee|drink|food|snack|eat|cafe|lobby|refreshment)\b/.test(m)) {
-    return `Free coffee in the lobby before every service — it's basically a Evolve institution at this point! Grab a cup, find a seat, and settle in. We don't have a full café, but the coffee is always on.`;
+    return `There's a coffee shop on site called <strong>TRU BRU</strong>. It's independently run, so it isn't part of Evolve Church, and drinks are purchased there. Grab a cup, find a seat, and settle in.`;
   }
 
   // ── Pastors / Staff / Leadership ──
@@ -1529,7 +1562,7 @@ function buildReply(msg) {
 
   // ── What to expect ──
   if (/\b(expect|like|what happens|what.s it like|what is it like|tell me about|describe|overview)\b/.test(m)) {
-    return `Here's a quick snapshot: arrive early for free coffee, then enjoy 20–25 minutes of live contemporary worship followed by a 35–40 minute message from Pastor Ken. The whole service is about 75 minutes. You won't be singled out or pressured in any way — just come and experience it. Evolve Kids is available for children at all services.`;
+    return `Here's a quick snapshot: arrive early and grab a drink at TRU BRU (the coffee shop on site), then enjoy 20–25 minutes of live contemporary worship followed by a 35–40 minute message from Pastor Ken. The whole service is about 75 minutes. You won't be singled out or pressured in any way — just come and experience it. Evolve Kids is available for children at all services.`;
   }
 
   // ── Theology / Beliefs / Denomination ──
@@ -1621,7 +1654,7 @@ COMMUNION: Celebrated regularly during services. Open communion — all are welc
 
 FIRST VISIT EXPERIENCE (in order):
 1. Parking & Welcome — greeted by parking team, then door greeters
-2. Coffee Bar — free coffee and light refreshments in the lobby
+2. TRU BRU — a coffee shop on site. It is independently run and NOT part of Evolve Church; drinks are purchased there (coffee is not free)
 3. Worship — 20–25 minutes of live contemporary music
 4. Message — relevant, practical teaching from Scripture (~35–40 min)
 5. Connect Table — after service; meet the team, ask questions, get connected

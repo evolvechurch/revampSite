@@ -11,8 +11,8 @@
 
     body {
       font-family: 'Barlow', 'Open Sans', sans-serif;
-      color: #e8eef2;
-      background: #07141a;
+      color: #1a2a34;
+      background: #ffffff;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -40,7 +40,7 @@
       height: auto;
       display: block;
       border-radius: 12px;
-      background: #000;
+      background: #ffffff;
     }
 
     /* ── Intro Section ────────────────────────────── */
@@ -56,7 +56,7 @@
       font-size: 13px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #42B9D2;
+      color: #328da0;
       margin-bottom: 16px;
     }
     .wv-intro h1 {
@@ -64,16 +64,16 @@
       font-weight: 700;
       font-size: clamp(28px, 5vw, 44px);
       line-height: 1.15;
-      color: #ffffff;
+      color: #1a2a34;
       margin-bottom: 24px;
     }
     .wv-intro h1 span {
-      color: #42B9D2;
+      color: #328da0;
     }
     .wv-intro p {
       font-size: 17px;
       line-height: 1.7;
-      color: #b0c4cf;
+      color: #4a5d6a;
       max-width: 640px;
       margin: 0 auto;
     }
@@ -100,7 +100,7 @@
       font-weight: 600;
       font-size: 14px;
       letter-spacing: 0.5px;
-      color: #42B9D2;
+      color: #328da0;
       text-transform: uppercase;
     }
     /* ── Cost Callout ─────────────────────────────── */
@@ -119,18 +119,18 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: clamp(36px, 6vw, 56px);
-      color: #ffffff;
+      color: #1a2a34;
       line-height: 1;
     }
     .wv-cost-box .wv-price-sub {
       font-family: 'Barlow', sans-serif;
       font-size: 16px;
-      color: #b0c4cf;
+      color: #4a5d6a;
       margin-top: 8px;
     }
     .wv-cost-note {
       font-size: 15px;
-      color: #8aa3b0;
+      color: #4a5d6a;
       max-width: 560px;
       margin: 20px auto 0;
       line-height: 1.6;
@@ -147,7 +147,7 @@
       font-weight: 700;
       font-size: clamp(22px, 4vw, 30px);
       text-align: center;
-      color: #ffffff;
+      color: #1a2a34;
       margin-bottom: 40px;
     }
     .wv-step {
@@ -174,13 +174,13 @@
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
       font-size: 20px;
-      color: #ffffff;
+      color: #1a2a34;
       margin-bottom: 6px;
     }
     .wv-step-content p {
       font-size: 15px;
       line-height: 1.6;
-      color: #b0c4cf;
+      color: #4a5d6a;
     }
 
     /* ── Deadline Banner ──────────────────────────── */
@@ -201,18 +201,18 @@
       font-size: 13px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #42B9D2;
+      color: #328da0;
       margin-bottom: 8px;
     }
     .wv-deadline-date {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: clamp(20px, 3.5vw, 26px);
-      color: #ffffff;
+      color: #1a2a34;
     }
     .wv-deadline-note {
       font-size: 14px;
-      color: #b0c4cf;
+      color: #4a5d6a;
       margin-top: 6px;
     }
 
@@ -223,8 +223,8 @@
     }
     .wv-cta-btn {
       display: inline-block;
-      background: #42B9D2;
-      color: #07141a;
+      background: rgba(255,255,255,.18);
+      color: #1e6d84;
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
       font-size: 18px;
@@ -241,7 +241,7 @@
     }
     .wv-cta-sub {
       font-size: 14px;
-      color: #8aa3b0;
+      color: #dff7fc;
       margin-top: 16px;
     }
     .wv-cta-upper {
@@ -258,7 +258,7 @@
     .wv-closing p {
       font-size: 16px;
       line-height: 1.7;
-      color: #b0c4cf;
+      color: #4a5d6a;
       font-style: italic;
     }
 
@@ -274,7 +274,16 @@
       .wv-cta-btn { padding: 16px 36px; font-size: 16px; }
       .wv-deadline { margin: 0 16px; }
     }
-  </style>
+  
+/* ===== Get Connected scheme: hero / call-to-action bands ===== */
+.wv-cta{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.wv-cta *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.wv-cta :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.wv-cta :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.wv-cta :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.wv-cta [class*="pills"] > *,.wv-cta [class*="pill"]:not([class*="pills"]),.wv-cta [class*="chip"]:not([class*="chips"]),.wv-cta [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.wv-cta :is(a,button)[class*="ghost"],.wv-cta :is(a,button)[class*="outline"],.wv-cta :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+</style>
 </head>
 <body>
 
@@ -320,7 +329,7 @@
   <!-- Cost -->
   <section class="wv-cost">
     <div class="wv-cost-box">
-      <div class="wv-price">$39<span style="font-size:0.5em; color:#b0c4cf;">/mo</span></div>
+      <div class="wv-price">$39<span style="font-size:0.5em; color:#4a5d6a;">/mo</span></div>
       <div class="wv-price-sub">per sponsorship</div>
     </div>
     <p class="wv-cost-note">

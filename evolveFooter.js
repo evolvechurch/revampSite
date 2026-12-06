@@ -19,57 +19,58 @@
     style.textContent =
       "@import url('https://fonts.googleapis.com/css2?family=Dynalight&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap');" +
 
-      ".ef-footer{position:relative;font-family:'Barlow',sans-serif;background:linear-gradient(180deg,#07141a 0%,#050d11 100%);color:#cfe7ee;padding:64px 24px 0;overflow:hidden;width:100%;box-sizing:border-box;}" +
+      ".ef-footer{position:relative;font-family:'Barlow',sans-serif;background:#1e6d84;color:#ffffff;padding:72px 24px 0;overflow:hidden;width:100%;box-sizing:border-box;}" +
       ".ef-footer *{box-sizing:border-box;}" +
       ".ef-footer a{text-decoration:none;}" +
-
-      /* ambient glow, subtle, matches the orb motif used on your other pages */
-      ".ef-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:640px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(66,185,210,0.16),transparent 65%);filter:blur(40px);pointer-events:none;}" +
 
       ".ef-shell{position:relative;max-width:1160px;margin:0 auto;}" +
 
       /* ---- top grid: brand + nav columns ---- */
-      ".ef-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px;border-bottom:1px solid rgba(66,185,210,0.16);}" +
+      ".ef-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.18);}" +
       "@media (max-width:900px){.ef-grid{grid-template-columns:1fr 1fr;}}" +
       "@media (max-width:560px){.ef-grid{grid-template-columns:1fr;text-align:center;}}" +
 
-      ".ef-logo{display:inline-block;height:60px;width:auto;margin:0 0 10px;}" +
+      /* staggered reveal when the footer scrolls into view */
+      ".ef-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}" +
+      ".ef-in .ef-reveal{opacity:1;transform:none;}" +
+      ".ef-in .ef-reveal:nth-child(2){transition-delay:.08s;}" +
+      ".ef-in .ef-reveal:nth-child(3){transition-delay:.16s;}" +
+      ".ef-in .ef-reveal:nth-child(4){transition-delay:.24s;}" +
 
-      /* signature: self-drawing growth line under the wordmark */
-      ".ef-growline{display:block;width:120px;height:10px;margin:6px 0 18px;overflow:visible;}" +
-      "@media (max-width:560px){.ef-growline{margin-left:auto;margin-right:auto;}}" +
-      ".ef-growline path{fill:none;stroke:#42B9D2;stroke-width:2;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1);}" +
-      ".ef-footer.ef-in .ef-growline path{stroke-dashoffset:0;}" +
+      ".ef-logo{display:inline-block;height:60px;width:auto;margin:0 0 18px;}" +
 
-      ".ef-addr{font-size:14px;line-height:1.75;color:#9fc4cf;margin:0 0 18px;}" +
-      ".ef-addr a{color:#9fc4cf;}" +
-      ".ef-addr a:hover{color:#42B9D2;}" +
+      ".ef-addr{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.88);margin:0 0 22px;}" +
+      ".ef-addr a{color:rgba(255,255,255,0.88);transition:color .2s ease;}" +
+      ".ef-addr a:hover{color:#ffffff;}" +
 
-      ".ef-social{display:flex;gap:10px;margin-bottom:8px;}" +
+      ".ef-social{display:flex;gap:12px;}" +
       "@media (max-width:560px){.ef-social{justify-content:center;}}" +
-      ".ef-social a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(66,185,210,0.3);color:#9fd8e6;transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease;}" +
-      ".ef-social a:hover{background:#42B9D2;border-color:#42B9D2;color:#07141a;transform:translateY(-3px);}" +
-      ".ef-social svg{width:16px;height:16px;}" +
+      ".ef-social a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,0.12);color:#ffffff;transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease;}" +
+      ".ef-social a:hover{background:#ffffff;color:#1e6d84;transform:translateY(-4px) rotate(-4deg);box-shadow:0 12px 24px rgba(7,30,38,0.28);}" +
+      ".ef-social svg{width:19px;height:19px;}" +
 
-      ".ef-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;font-size:12.5px;color:#42B9D2;margin:0 0 16px;}" +
+      ".ef-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;font-size:12.5px;color:#dff7fc;margin:0 0 18px;}" +
       ".ef-col ul{list-style:none;margin:0;padding:0;}" +
-      ".ef-col li{margin-bottom:11px;}" +
-      ".ef-col a{font-size:14.5px;color:#c3dee5;transition:color .2s ease,padding-left .2s ease;}" +
-      ".ef-col a:hover{color:#42B9D2;padding-left:3px;}" +
+      ".ef-col li{margin-bottom:12px;}" +
+      ".ef-col a{position:relative;font-size:14.5px;color:rgba(255,255,255,0.9);transition:color .2s ease;}" +
+      ".ef-col li a::after{content:'';position:absolute;left:0;bottom:-3px;width:100%;height:2px;border-radius:2px;background:#dff7fc;transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}" +
+      ".ef-col li a:hover{color:#ffffff;}" +
+      ".ef-col li a:hover::after{transform:scaleX(1);}" +
 
       /* ---- quick-action CTA row ---- */
       ".ef-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:36px 0;}" +
-      ".ef-action{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;font-size:14px;color:#eaf6fa;padding:13px 26px;border-radius:999px;border:1px solid rgba(66,185,210,0.4);transition:transform .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease;display:inline-flex;align-items:center;gap:8px;}" +
-      ".ef-action:hover{transform:translateY(-2px);border-color:#42B9D2;box-shadow:0 10px 24px rgba(66,185,210,0.2);}" +
-      ".ef-action--solid{background:#42B9D2;color:#07141a;border-color:#42B9D2;}" +
-      ".ef-action--solid:hover{background:#fff;color:#07141a;}" +
+      ".ef-action{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;font-size:14px;color:#ffffff;padding:13px 26px;border-radius:999px;border:1px solid rgba(255,255,255,0.55);transition:transform .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease;display:inline-flex;align-items:center;gap:8px;}" +
+      ".ef-action:hover{transform:translateY(-2px);background:#ffffff;color:#1e6d84;border-color:#ffffff;box-shadow:0 12px 26px rgba(7,30,38,0.25);}" +
       ".ef-action svg{width:14px;height:14px;}" +
 
       /* ---- bottom bar ---- */
-      ".ef-bottom{border-top:1px solid rgba(66,185,210,0.14);padding:20px 0 26px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:12.5px;color:#5f8a95;}" +
-      "@media (max-width:560px){.ef-bottom{justify-content:center;text-align:center;}}" +
-      ".ef-bottom a{color:#5f8a95;}" +
-      ".ef-bottom a:hover{color:#42B9D2;}";
+      ".ef-bottom{border-top:1px solid rgba(255,255,255,0.18);padding:20px 0 26px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:12.5px;color:rgba(255,255,255,0.8);}" +
+      "@media (max-width:560px){.ef-bottom{flex-direction:column;justify-content:center;text-align:center;}}" +
+      ".ef-top{display:inline-flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;color:#ffffff;background:none;border:0;cursor:pointer;padding:0;}" +
+      ".ef-top span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.55);transition:transform .25s ease,background .25s ease,color .25s ease;}" +
+      ".ef-top:hover span{background:#ffffff;color:#1e6d84;transform:translateY(-3px);}" +
+      ".ef-top svg{width:14px;height:14px;}" +
+      "@media (prefers-reduced-motion:reduce){.ef-reveal{opacity:1;transform:none;transition:none;}}";
     document.head.appendChild(style);
   }
 
@@ -78,12 +79,12 @@
 
   var ICONS = {
     facebook: '<path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.4c0-.87.24-1.46 1.5-1.46h1.6V4.35A21 21 0 0 0 14.3 4c-2.24 0-3.77 1.37-3.77 3.88V10.5H8v3h2.53V21h3Z"/>',
-    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1"/>',
-    youtube: '<path d="M22 12s0-3.2-.4-4.7a2.9 2.9 0 0 0-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.3a2.9 2.9 0 0 0-2 2C2 8.8 2 12 2 12s0 3.2.4 4.7a2.9 2.9 0 0 0 2 2C6.1 19 12 19 12 19s5.9 0 7.6-.3a2.9 2.9 0 0 0 2-2C22 15.2 22 12 22 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2 15 12l-5 2.8Z"/>',
-    spotify: '<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9.6c3-1 7.3-.6 9.7.9M7.2 12.6c2.4-.75 5.9-.5 8 .8M7.4 15.4c2-.6 4.6-.4 6.3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'
+    instagram: '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2"/>',
+    youtube: '<path d="M22 12s0-3.2-.4-4.7a2.9 2.9 0 0 0-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.3a2.9 2.9 0 0 0-2 2C2 8.8 2 12 2 12s0 3.2.4 4.7a2.9 2.9 0 0 0 2 2C6.1 19 12 19 12 19s5.9 0 7.6-.3a2.9 2.9 0 0 0 2-2C22 15.2 22 12 22 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2 15 12l-5 2.8Z"/>'
   };
 
   var ACTION_ICONS = {
+    up: '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     play: '<path d="M6 4.5v15l14-7.5Z"/>',
     heart: '<path d="M12 20s-7.5-4.6-10-9.4C.4 7.3 2.4 4 6 4c2 0 3.6 1.1 4.5 2.6C11.4 5.1 13 4 15 4c3.6 0 5.6 3.3 4 6.6C19.5 15.4 12 20 12 20Z"/>'
@@ -95,14 +96,13 @@
 
   var html =
     '<footer class="ef-footer" id="efFooterRoot">' +
-      '<div class="ef-glow"></div>' +
+      
       '<div class="ef-shell">' +
 
         '<div class="ef-grid">' +
 
-          '<div class="ef-col">' +
+          '<div class="ef-col ef-reveal">' +
             '<img class="ef-logo" src="https://media.thechurchcoassets.com/accounts/5782/fc5e70e2-1d2d-4702-9d85-16fc7fc33efd-imported-asset__largepreview__.webp" alt="Evolve Church">' +
-            '<svg class="ef-growline" viewBox="0 0 120 10"><path d="M1 8 Q 30 2, 60 6 T 119 3"/></svg>' +
             '<p class="ef-addr">' +
               '6550 N 76th St<br>Milwaukee, WI 53223<br>' +
               '<a href="tel:4145104131">414-510-4131</a><br>' +
@@ -112,11 +112,10 @@
               '<a href="https://facebook.com/evolvenation" target="_blank" rel="noopener" aria-label="Facebook">' + icon('facebook', ICONS) + '</a>' +
               '<a href="https://instagram.com/evolvenation" target="_blank" rel="noopener" aria-label="Instagram">' + icon('instagram', ICONS) + '</a>' +
               '<a href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener" aria-label="YouTube">' + icon('youtube', ICONS) + '</a>' +
-              '<a href="https://open.spotify.com/user/evolvenation" target="_blank" rel="noopener" aria-label="Spotify">' + icon('spotify', ICONS) + '</a>' +
             '</div>' +
           '</div>' +
 
-          '<div class="ef-col">' +
+          '<div class="ef-col ef-reveal">' +
             '<h4>About</h4>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/planyourvisit" target="' + TOP + '">Plan a Visit</a></li>' +
@@ -126,12 +125,12 @@
             '</ul>' +
           '</div>' +
 
-          '<div class="ef-col">' +
+          '<div class="ef-col ef-reveal">' +
             '<h4>Ministries</h4>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/kids" target="' + TOP + '">Kids</a></li>' +
               '<li><a href="https://www.evolvenation.org/teens" target="' + TOP + '">Teens</a></li>' +
-              '<li><a href="https://www.evolvenation.org/frwd" target="' + TOP + '">Frwd (19&ndash;28)</a></li>' +
+              '<li><a href="https://www.evolvenation.org/frwd" target="' + TOP + '">FRWD (19&ndash;28)</a></li>' +
               '<li><a href="https://www.evolvenation.org/lifegroups" target="' + TOP + '">Life Groups</a></li>' +
               '<li><a href="https://www.evolvenation.org/discipleship" target="' + TOP + '">Discipleship</a></li>' +
               '<li><a href="https://www.evolvenation.org/mentalhealth" target="' + TOP + '">Mental Health</a></li>' +
@@ -139,7 +138,7 @@
             '</ul>' +
           '</div>' +
 
-          '<div class="ef-col">' +
+          '<div class="ef-col ef-reveal">' +
             '<h4>Get Involved</h4>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/events" target="' + TOP + '">Events</a></li>' +
@@ -161,7 +160,7 @@
 
         '<div class="ef-bottom">' +
           '<span>&copy; ' + year + ' Evolve Church. All rights reserved.</span>' +
-          '<span>6550 N 76th St, Milwaukee, WI 53223</span>' +
+          '<button type="button" class="ef-top" id="efToTop">Back to top <span>' + icon('up', ACTION_ICONS) + '</span></button>' +
         '</div>' +
 
       '</div>' +
@@ -170,6 +169,16 @@
   var mount = document.getElementById('evolve-footer-mount');
   if (mount) {
     mount.innerHTML = html;
+
+    var toTop = document.getElementById('efToTop');
+    if (toTop) {
+      toTop.addEventListener('click', function () {
+        // Inside the TCC iframe, scroll the parent page; otherwise scroll this window.
+        try { if (window.top !== window) { window.top.scrollTo({ top: 0, behavior: 'smooth' }); return; } } catch (e) {}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.parent.postMessage({ type: 'scrollToTop' }, '*');
+      });
+    }
 
     var root = document.getElementById('efFooterRoot');
     if (root) {
@@ -184,11 +193,13 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.3 });
+        }, { threshold: 0.15 });
         io.observe(root);
       } else {
         root.classList.add('ef-in');
       }
+      // safety net: never leave the columns hidden
+      setTimeout(function () { root.classList.add('ef-in'); }, 2500);
     }
 
     // Nudge the iframe-height reporter now that the footer changed the page's height.

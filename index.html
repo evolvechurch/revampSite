@@ -640,7 +640,7 @@
     /* ===== T.R.U. SECTION — MODERN FULL-BLEED ===== */
     .tru-section {
       width: 100%;
-      background: var(--text);
+      background: #1e6d84;
       padding: 72px 32px;
       position: relative;
       overflow: hidden;
@@ -675,7 +675,7 @@
       font-weight: 700;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--blue);
+      color: #dff7fc;
       margin-bottom: 12px;
     }
 
@@ -689,7 +689,7 @@
     }
 
     .tru-headline .tru-accent {
-      color: var(--blue);
+      color: #dff7fc;
       position: relative;
       display: inline-block;
     }
@@ -700,7 +700,7 @@
       position: absolute;
       left: 0; bottom: -6px; right: 0;
       height: 3px;
-      background: var(--blue);
+      background: rgba(255,255,255,.18);
       border-radius: 2px;
       opacity: 0.6;
     }
@@ -755,7 +755,7 @@
       align-items: center;
       gap: 8px;
       background: rgba(66,185,210,0.15);
-      border: 1px solid rgba(66,185,210,0.3);
+      border: 1px solid rgba(255,255,255,0.35);
       border-radius: 50px;
       padding: 6px 16px 6px 6px;
       margin-bottom: 24px;
@@ -764,7 +764,7 @@
     .tru-card-letter-badge {
       width: 32px;
       height: 32px;
-      background: var(--blue);
+      background: rgba(255,255,255,.18);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -782,7 +782,7 @@
       font-size: 0.75rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--blue);
+      color: #dff7fc;
     }
 
     .tru-card-title {
@@ -798,13 +798,13 @@
     .tru-card-desc {
       font-size: 0.95rem;
       line-height: 1.75;
-      color: rgba(255,255,255,0.55);
+      color: rgba(255,255,255,0.85);
     }
 
     .tru-card-line {
       width: 40px;
       height: 3px;
-      background: var(--blue);
+      background: rgba(255,255,255,.18);
       border-radius: 2px;
       margin-top: 24px;
       transition: width var(--transition);
@@ -1128,12 +1128,12 @@
 
     /* ===== MINISTRIES ===== */
     .ministries-section {
-      background: var(--gray-dark);
+      background: #1e6d84;
       color: var(--white);
     }
 
     .ministries-section .section-title { color: var(--white); }
-    .ministries-section .section-sub { color: rgba(255,255,255,0.65); }
+    .ministries-section .section-sub { color: rgba(255,255,255,0.85); }
 
     .ministries-grid {
       display: grid;
@@ -1203,8 +1203,8 @@
 
     .impact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
       margin-top: 48px;
     }
 
@@ -1232,7 +1232,6 @@
       font-size: 3rem;
     }
 
-    .impact-thumb.green { background: linear-gradient(135deg, #27ae60, #1e6d84); }
 
     .impact-body {
       padding: 24px 28px 28px;
@@ -1430,14 +1429,14 @@
 .evolve-by-numbers-section {
   background: linear-gradient(
     135deg,
-    #07141a 0%,
-    #0d2e38 30%,
-    #0f3d4a 50%,
-    #0d2e38 70%,
-    #07141a 100%
+    #1e6d84 0%,
+    #1e6d84 30%,
+    #1e6d84 50%,
+    #1e6d84 70%,
+    #1e6d84 100%
   );
-  border-top: 1px solid rgba(66, 185, 210, 0.15);
-  border-bottom: 1px solid rgba(66, 185, 210, 0.15);
+  border-top: 1px solid rgba(255,255,255,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.35);
   padding: 56px 24px;
   position: relative;
   overflow: hidden;
@@ -2189,7 +2188,30 @@
     }
     @keyframes livestreamSpin { to { transform: rotate(360deg); } }
     .livestream-live-dot.is-latest { opacity: 0.25; animation: none; }
-  </style>
+  
+/* ===== Get Connected scheme: hero / call-to-action bands ===== */
+.ministries-section{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.ministries-section *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.ministries-section :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.ministries-section :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.ministries-section :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.ministries-section [class*="pills"] > *,.ministries-section [class*="pill"]:not([class*="pills"]),.ministries-section [class*="chip"]:not([class*="chips"]),.ministries-section [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.ministries-section :is(a,button)[class*="ghost"],.ministries-section :is(a,button)[class*="outline"],.ministries-section :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.tru-section{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.tru-section *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.tru-section :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.tru-section :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.tru-section :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.tru-section [class*="pills"] > *,.tru-section [class*="pill"]:not([class*="pills"]),.tru-section [class*="chip"]:not([class*="chips"]),.tru-section [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.tru-section :is(a,button)[class*="ghost"],.tru-section :is(a,button)[class*="outline"],.tru-section :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.evolve-by-numbers-section{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.evolve-by-numbers-section *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.evolve-by-numbers-section :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.evolve-by-numbers-section :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.evolve-by-numbers-section :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.evolve-by-numbers-section [class*="pills"] > *,.evolve-by-numbers-section [class*="pill"]:not([class*="pills"]),.evolve-by-numbers-section [class*="chip"]:not([class*="chips"]),.evolve-by-numbers-section [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.evolve-by-numbers-section :is(a,button)[class*="ghost"],.evolve-by-numbers-section :is(a,button)[class*="outline"],.evolve-by-numbers-section :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+</style>
 </head>
 <body>
 
@@ -2330,47 +2352,6 @@
     <!-- ================== Evolve Church by the numbers ================== -->
 
 
-  <!-- ===== T.R.U. SECTION ===== -->
-  <section class="tru-section" id="tru" aria-label="Our core values">
-    <div class="tru-inner">
-      <div class="tru-header fade-in">
-        <p class="tru-eyebrow">Who We Are</p>
-        <h2 class="tru-headline">We Are <span class="tru-accent">T.R.U.</span></h2>
-      </div>
-      <div class="tru-cards">
-        <div class="tru-card fade-in">
-          <div class="tru-card-ghost">T</div>
-          <div class="tru-card-pill">
-            <div class="tru-card-letter-badge">T</div>
-            <span class="tru-card-pill-label">First Commitment</span>
-          </div>
-          <h3 class="tru-card-title">Transparent</h3>
-          <p class="tru-card-desc">We operate with full openness no hidden agendas, no pretense, no performance. What you see is exactly what we are. We believe honesty builds the kind of trust that changes lives.</p>
-          <div class="tru-card-line"></div>
-        </div>
-        <div class="tru-card fade-in">
-          <div class="tru-card-ghost">R</div>
-          <div class="tru-card-pill">
-            <div class="tru-card-letter-badge">R</div>
-            <span class="tru-card-pill-label">Second Commitment</span>
-          </div>
-          <h3 class="tru-card-title">Real</h3>
-          <p class="tru-card-desc">Authentic faith. Authentic community. Authentic encounters with a living God. We don't do religion for show we do life together, honestly, in all its mess and beauty.</p>
-          <div class="tru-card-line"></div>
-        </div>
-        <div class="tru-card fade-in">
-          <div class="tru-card-ghost">U</div>
-          <div class="tru-card-pill">
-            <div class="tru-card-letter-badge">U</div>
-            <span class="tru-card-pill-label">Third Commitment</span>
-          </div>
-          <h3 class="tru-card-title">Unedited</h3>
-          <p class="tru-card-desc">We bring our whole selves the victories and the struggles. Being unedited is how we walk in integrity. You don't have to clean yourself up before you come through our doors.</p>
-          <div class="tru-card-line"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== TWO-ROW PHOTO SLIDER ===== -->
   <section class="photo-slider-section" aria-label="Community photos">
@@ -2518,6 +2499,48 @@
     </div>
   </section>
 
+  <!-- ===== T.R.U. SECTION ===== -->
+  <section class="tru-section" id="tru" aria-label="Our core values">
+    <div class="tru-inner">
+      <div class="tru-header fade-in">
+        <p class="tru-eyebrow">Who We Are</p>
+        <h2 class="tru-headline">We Are <span class="tru-accent">T.R.U.</span></h2>
+      </div>
+      <div class="tru-cards">
+        <div class="tru-card fade-in">
+          <div class="tru-card-ghost">T</div>
+          <div class="tru-card-pill">
+            <div class="tru-card-letter-badge">T</div>
+            <span class="tru-card-pill-label">First Commitment</span>
+          </div>
+          <h3 class="tru-card-title">Transparent</h3>
+          <p class="tru-card-desc">We operate with full openness no hidden agendas, no pretense, no performance. What you see is exactly what we are. We believe honesty builds the kind of trust that changes lives.</p>
+          <div class="tru-card-line"></div>
+        </div>
+        <div class="tru-card fade-in">
+          <div class="tru-card-ghost">R</div>
+          <div class="tru-card-pill">
+            <div class="tru-card-letter-badge">R</div>
+            <span class="tru-card-pill-label">Second Commitment</span>
+          </div>
+          <h3 class="tru-card-title">Real</h3>
+          <p class="tru-card-desc">Authentic faith. Authentic community. Authentic encounters with a living God. We don't do religion for show we do life together, honestly, in all its mess and beauty.</p>
+          <div class="tru-card-line"></div>
+        </div>
+        <div class="tru-card fade-in">
+          <div class="tru-card-ghost">U</div>
+          <div class="tru-card-pill">
+            <div class="tru-card-letter-badge">U</div>
+            <span class="tru-card-pill-label">Third Commitment</span>
+          </div>
+          <h3 class="tru-card-title">Unedited</h3>
+          <p class="tru-card-desc">We bring our whole selves the victories and the struggles. Being unedited is how we walk in integrity. You don't have to clean yourself up before you come through our doors.</p>
+          <div class="tru-card-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
  <!-- ===== IMAGE GALLERY SLIDER ===== -->
 <section class="gallery-section section-pad" id="gallery">
   <div class="container">
@@ -2655,11 +2678,11 @@
         </div> -->
 
 
-      <div class="ministry-card fade-in ministry-has-bg" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/eCEj-BR91xQ');background-size:cover;background-position:center;">
+      <div class="ministry-card fade-in ministry-has-bg" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/e5fde54c-2b75-41b8-8c53-3b9806ac57ab-./_MG_8558.jpg');background-size:cover;background-position:center;">
 
-          <h3>Have You Lost Someone?</h3>
-          <p>Grief support and compassionate community for those navigating loss. You don't have to walk through this season alone.</p>
-          <a href="https://evolvenation.ccbchurch.com/goto/forms/348/responses/new" class="card-link">Find Support</a>
+          <h3>Campus Ministry</h3>
+          <p>Faith, friendship, and community for college students. Find your people on campus and grow in Christ during these defining years.</p>
+          <a href="evolveCollegeMinistry.html" target="_top" class="card-link">Learn More</a>
         </div>
       </div>
     </div>
@@ -2675,18 +2698,27 @@
       </div>
       <div class="impact-grid">
         <div class="impact-card fade-in">
-      <div class="impact-thumb" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/1db38b93-b4a2-4f40-b2aa-b155d8f57c00-./TMJ02141.jpg');background-size:cover;background-position:center;"></div>          <div class="impact-body">
-            <h3>Mental Health Ministry</h3>
-            <p>We believe in holistic wellbeing. Spirit, Mind, and Body. Our mental health workshops and support programs provide practical resources and a caring community for those navigating mental health challenges. No one should face it alone.</p>
-            <a href="https://www.evolvenation.org/mental-health-ministry" target="_top" class="btn btn-blue">Get Support</a>
+          <div class="impact-thumb" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/1db38b93-b4a2-4f40-b2aa-b155d8f57c00-./TMJ02141.jpg');background-size:cover;background-position:center;"></div>
+          <div class="impact-body">
+            <h3>Evolving Minds</h3>
+            <p>Our mental health ministry cares for the whole person: spirit, mind, and body. Workshops, support groups, and a caring community for anyone navigating mental health challenges. No one should face it alone.</p>
+            <a href="evolveMentalHealth.html" target="_top" class="btn btn-blue">Get Support</a>
           </div>
         </div>
         <div class="impact-card fade-in">
-          <div class="impact-thumb green" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/b72095ad-369c-47a1-a32a-667e6f9ecc02-./KTN_1375.jpg');background-size:cover;background-position:center;"></div>
+          <div class="impact-thumb" style="background-image:url('Oct%20%26%20Nov%20Events/Finance%20Pre%20Service%20October.png');background-size:cover;background-position:center 78%;"></div>
           <div class="impact-body">
-            <h3>Single Parent Housing Initiative</h3>
-            <p>Our housing initiative directly supports single parents in Milwaukee with practical resources, community connections, and personalized guidance to help families find stable, safe housing and thrive in every area of life.</p>
-            <a href="https://www.evolvenation.org/sphi2" target="_top" class="btn btn-blue">Learn More</a>
+            <h3>Evolve Finance</h3>
+            <p>Practical, faith-based financial teaching for every stage of life. Learn to budget, get out of debt, save with purpose, and steward what God has placed in your hands with wisdom and confidence.</p>
+            <a href="evolveEvents.html" target="_top" class="btn btn-blue">See Upcoming Classes</a>
+          </div>
+        </div>
+        <div class="impact-card fade-in">
+          <div class="impact-thumb" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/b72095ad-369c-47a1-a32a-667e6f9ecc02-./KTN_1375.jpg');background-size:cover;background-position:center;"></div>
+          <div class="impact-body">
+            <h3>Evolve Community</h3>
+            <p>We show up for Milwaukee. From housing support for single parents to outreach events and local partnerships, we meet real needs with TRU love and invite you to serve right alongside us.</p>
+            <a href="evolveSPHI.html" target="_top" class="btn btn-blue">Get Involved</a>
           </div>
         </div>
       </div>
@@ -2755,7 +2787,7 @@
           <p class="section-label">Generosity</p>
           <h2 class="section-title">Give &amp; <span>Make a <span>Difference</span></span></h2>
           <p class="section-sub">We give just to give, not to get. Your generosity helps us reach more people in Milwaukee and beyond with the love of Jesus Christ. Giving online is safe, easy, and secure.</p>
-            <a href="https://pushpay.com/g/evolvenation?fnd=5AdLKlwoRKROWeb1iQq-AQ&r=No&lang=en&src=qrcode" target="_top" class="btn btn-blue" style="margin-top:28px;display:inline-flex;">Give Online</a></div>
+            <a href="evolveGiving.html" target="_top" class="btn btn-blue" style="margin-top:28px;display:inline-flex;">Give Online</a></div>
         <div class="give-stats fade-in">
           <div class="stat-card">
             <div class="stat-number">3</div>

@@ -9,8 +9,8 @@
     --navy-2: #071f28;
     --navy-3: #0d3a45;
     font-family: 'Open Sans', sans-serif;
-    color: #eaf6fa;
-    background: var(--navy-1);
+    color: #1a2a34;
+    background: #ffffff;
     overflow-x: hidden;
     width: 100%;
   }
@@ -35,7 +35,7 @@
     background:
       radial-gradient(circle at 20% 15%, rgba(66,185,210,0.16), transparent 55%),
       radial-gradient(circle at 85% 80%, rgba(66,185,210,0.10), transparent 50%),
-      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-2) 100%);
+      linear-gradient(180deg, #1e6d84 0%, #1e6d84 100%);
     text-align: center;
     overflow: hidden;
   }
@@ -115,7 +115,7 @@
     font-weight: 800;
     letter-spacing: 2px;
     font-size: 15px;
-    color: #fff;
+    color: #1a2a34;
     opacity: 0.85;
     margin-bottom: 10px;
   }
@@ -125,7 +125,7 @@
     text-transform: uppercase;
     letter-spacing: 4px;
     font-size: 13px;
-    color: var(--teal);
+    color: #328da0;
     font-weight: 600;
     margin-bottom: 8px;
   }
@@ -136,7 +136,7 @@
     font-size: clamp(34px, 6vw, 60px);
     line-height: 1.02;
     margin: 0 0 6px;
-    color: #fff;
+    color: #ffffff;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
@@ -145,7 +145,7 @@
     font-family: 'Montserrat', sans-serif;
 
     font-weight: 400;
-    color: var(--teal);
+    color: #dff7fc;
     text-transform: none;
     font-size: 1.15em;
     padding: 0 6px;
@@ -156,7 +156,7 @@
     margin: 10px auto 0;
     font-size: 16px;
     line-height: 1.55;
-    color: #cfe7ee;
+    color: #ffffff;
   }
 
   /* ---------- INTRO STRIP (the "journey" framing) ---------- */
@@ -173,14 +173,14 @@
     font-size: 22px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #fff;
+    color: #1a2a34;
     margin: 0 0 12px;
   }
 
   .ng-journey p {
     font-size: 15.5px;
     line-height: 1.7;
-    color: #b7d4dc;
+    color: #4a5d6a;
     margin: 0;
   }
 
@@ -203,7 +203,7 @@
     position: relative;
     border-radius: 18px;
     overflow: hidden;
-    background: var(--navy-2);
+    background: #ffffff;
     border: 1px solid rgba(66,185,210,0.18);
     transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   }
@@ -252,7 +252,7 @@
     font-size: 12px;
     background: rgba(7,20,26,0.65);
     border: 1px solid rgba(66,185,210,0.5);
-    color: var(--teal);
+    color: #328da0;
     padding: 6px 12px;
     border-radius: 999px;
     backdrop-filter: blur(4px);
@@ -268,14 +268,14 @@
     font-size: 28px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #fff;
+    color: #1a2a34;
     margin: 0 0 10px;
   }
 
   .ng-card-body p {
     font-size: 14.5px;
     line-height: 1.6;
-    color: #b7d4dc;
+    color: #4a5d6a;
     margin: 0 0 16px;
   }
 
@@ -290,7 +290,7 @@
     font-family: 'Open Sans', sans-serif;
     font-size: 11.5px;
     letter-spacing: 0.3px;
-    color: #9fd8e6;
+    color: #4a5d6a;
     background: rgba(66,185,210,0.10);
     border: 1px solid rgba(66,185,210,0.28);
     padding: 4px 10px;
@@ -306,7 +306,7 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     font-size: 14px;
-    color: var(--teal);
+    color: #328da0;
   }
 
   .ng-card-cta svg {
@@ -355,6 +355,15 @@
     font-size: 13px;
     color: #5f8a95;
   }
+
+/* ===== Get Connected scheme: hero / call-to-action bands ===== */
+.ng-hero{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.ng-hero *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.ng-hero :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.ng-hero :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.ng-hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.ng-hero [class*="pills"] > *,.ng-hero [class*="pill"]:not([class*="pills"]),.ng-hero [class*="chip"]:not([class*="chips"]),.ng-hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.ng-hero :is(a,button)[class*="ghost"],.ng-hero :is(a,button)[class*="outline"],.ng-hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
 </style>
 
 <div id="ng-root">
@@ -370,7 +379,7 @@
     <div class="ng-eyebrow">Next Gen</div>
     <h1>Raising up the <span>next</span> generation</h1>
     <p class="ng-sub">
-      From our youngest kids to our teens, and from Frwd to one-on-one mentorship —
+      From our youngest kids to our teens, and from FRWD to one-on-one mentorship —
       Next Gen is where every age and every stage gets to know who they are in Christ,
       find real community, and grow in faith together.
     </p>
@@ -429,16 +438,16 @@
     <!-- FRWD -->
     <a class="ng-card ng-reveal" href="https://www.evolvenation.org/frwd" target="_top">
       <div class="ng-card-img-wrap">
-        <span class="ng-card-tag">Frwd</span>
-        <img src="https://media.thechurchcoassets.com/accounts/5782/e5fde54c-2b75-41b8-8c53-3b9806ac57ab-./_MG_8558.jpg" alt="Evolve Frwd">
+        <span class="ng-card-tag">FRWD</span>
+        <img src="https://media.thechurchcoassets.com/accounts/5782/e5fde54c-2b75-41b8-8c53-3b9806ac57ab-./_MG_8558.jpg" alt="Evolve FRWD">
       </div>
       <div class="ng-card-body">
-        <h3>Frwd</h3>
+        <h3>FRWD</h3>
         <p>A next step for growing believers to press into identity, connection, and freedom in Christ through real discipleship and community.</p>
         <div class="ng-pills">
           <span>Identity</span><span>Connection</span><span>Growth</span><span>Freedom in Christ</span><span>Community</span><span>Discipleship</span>
         </div>
-        <span class="ng-card-cta">Explore Frwd
+        <span class="ng-card-cta">Explore FRWD
 
         </span>
       </div>

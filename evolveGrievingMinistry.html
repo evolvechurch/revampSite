@@ -22,10 +22,10 @@
   --font-accent:'Montserrat',sans-serif;
 
   font-family:var(--font-body);
-  color:var(--ink);
+  color:#1a2a34;
   background:
     radial-gradient(1200px 600px at 50% -10%, rgba(66,185,210,.10), transparent 60%),
-    linear-gradient(180deg,#07141a 0%,#071f28 45%,#07141a 100%);
+    linear-gradient(180deg,#ffffff 0%,#ffffff 45%,#ffffff 100%);
   line-height:1.65;
   position:relative;
   overflow:hidden;                 /* contained here, NOT on body */
@@ -55,8 +55,8 @@
 .egm-hero__scrim{
   position:absolute;inset:0;
   background:
-    radial-gradient(900px 500px at 22% 40%, rgba(7,20,26,.30), transparent 70%),
-    linear-gradient(180deg, rgba(7,20,26,.55) 0%, rgba(7,20,26,.35) 40%, rgba(7,20,26,.92) 100%);
+    radial-gradient(900px 500px at 22% 40%, rgba(14,62,78,0.3), transparent 70%),
+    linear-gradient(180deg, rgba(14,62,78,0.55) 0%, rgba(14,62,78,0.35) 40%, rgba(14,62,78,0.92) 100%);
 }
 .egm-hero__inner{position:relative;padding:0 0 64px;width:100%;}
 .egm-eyebrow{
@@ -65,13 +65,13 @@
   letter-spacing:.42em;
   font-weight:600;
   font-size:.86rem;
-  color:var(--teal);
+  color:#328da0;
   margin-bottom:14px;
   padding-left:4px;
 }
 .egm-script{
   font-family:var(--font-accent);
-  color:var(--teal);
+  color:#328da0;
   font-weight:300;
   font-size:clamp(2rem,6vw,3.4rem);
   line-height:1;
@@ -92,7 +92,7 @@
 .egm-hero p{
   font-family:var(--font-body);
   font-weight:300;
-  color:var(--ink);
+  color:#ffffff;
   font-size:clamp(1.02rem,2.1vw,1.28rem);
   max-width:52ch;
   margin-bottom:30px;
@@ -117,9 +117,9 @@
 }
 .egm-btn--solid:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px var(--glow);}
 .egm-btn--ghost{
-  border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03);
+  border-color:var(--line);color:#1a2a34;background:rgba(66,185,210,0.05);
 }
-.egm-btn--ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);}
+.egm-btn--ghost:hover{border-color:var(--teal);color:#328da0;transform:translateY(-2px);}
 
 /* ---------- SECTIONS ---------- */
 .egm-section{padding:78px 0;}
@@ -127,7 +127,7 @@
 .egm-kicker{
   font-family:var(--font-display);
   text-transform:uppercase;letter-spacing:.34em;font-weight:600;
-  color:var(--teal);font-size:.82rem;margin-bottom:16px;
+  color:#328da0;font-size:.82rem;margin-bottom:16px;
   display:flex;align-items:center;gap:14px;
 }
 .egm-kicker::before{content:"";width:34px;height:1px;background:var(--teal);opacity:.6;}
@@ -136,20 +136,20 @@
   font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.02;margin-bottom:20px;
 }
 .egm-lead{
-  font-family:var(--font-body);font-weight:300;color:var(--muted);
+  font-family:var(--font-body);font-weight:300;color:#4a5d6a;
   font-size:clamp(1.02rem,2vw,1.18rem);max-width:66ch;
 }
 
 /* Welcome */
 .egm-welcome{max-width:760px;}
-.egm-welcome .egm-lead{color:var(--ink);margin-bottom:18px;}
-.egm-welcome .egm-lead:last-child{color:var(--muted);margin-bottom:0;}
+.egm-welcome .egm-lead{color:#1a2a34;margin-bottom:18px;}
+.egm-welcome .egm-lead:last-child{color:#4a5d6a;margin-bottom:0;}
 
 /* ---------- COMFORT VERSE ---------- */
 .egm-verse{
   position:relative;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+  border-top:1px solid rgba(255,255,255,0.35);
+  border-bottom:1px solid rgba(255,255,255,0.35);
   background:
     radial-gradient(600px 260px at 50% 0%, rgba(66,185,210,.10), transparent 70%);
 }
@@ -170,7 +170,7 @@
 }
 .egm-verse__ref{
   font-family:var(--font-display);text-transform:uppercase;letter-spacing:.28em;
-  color:var(--teal);font-size:.92rem;font-weight:600;transition:opacity .7s ease;
+  color:#dff7fc;font-size:.92rem;font-weight:600;transition:opacity .7s ease;
 }
 .egm-verse.egm-fade .egm-verse__text,
 .egm-verse.egm-fade .egm-verse__ref{opacity:0;}
@@ -179,7 +179,7 @@
   width:8px;height:8px;border-radius:50%;border:0;padding:0;cursor:pointer;
   background:rgba(255,255,255,.22);transition:background .3s,transform .3s;
 }
-.egm-verse__dots button.on{background:var(--teal);transform:scale(1.35);}
+.egm-verse__dots button.on{background:rgba(255,255,255,.18);transform:scale(1.35);}
 
 /* ---------- WAYS WE WALK (cards) ---------- */
 .egm-grid{
@@ -187,7 +187,7 @@
   gap:22px;margin-top:44px;
 }
 .egm-card{
-  background:var(--card);border:1px solid var(--card-brd);border-radius:12px;
+  background:rgba(66,185,210,0.056);border:1px solid rgba(26,42,52,0.08);border-radius:12px;
   padding:34px 30px;position:relative;overflow:hidden;
   transition:transform .3s ease,border-color .3s ease,background .3s ease;
 }
@@ -196,22 +196,22 @@
   background:linear-gradient(180deg,var(--teal),transparent);opacity:.5;
   transition:opacity .3s ease;
 }
-.egm-card:hover{transform:translateY(-4px);border-color:var(--line);background:rgba(255,255,255,.055);}
+.egm-card:hover{transform:translateY(-4px);border-color:var(--line);background:rgba(66,185,210,0.088);}
 .egm-card:hover::before{opacity:1;}
 .egm-card h3{
   font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;
-  font-size:1.34rem;font-weight:600;margin-bottom:12px;color:var(--ink);
+  font-size:1.34rem;font-weight:600;margin-bottom:12px;color:#1a2a34;
 }
-.egm-card p{font-size:.96rem;color:var(--muted);line-height:1.6;}
+.egm-card p{font-size:.96rem;color:#4a5d6a;line-height:1.6;}
 
 /* ---------- THINGS TO KNOW (reassurance) ---------- */
 .egm-assure{
-  background:linear-gradient(180deg, rgba(13,58,69,.35), rgba(7,31,40,.15));
+  background:linear-gradient(180deg, rgba(13,58,69,.35), rgba(66,185,210,0.075));
   border:1px solid var(--line);border-radius:14px;padding:50px clamp(26px,5vw,54px);
 }
 .egm-assure__grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 46px;margin-top:34px;}
-.egm-assure__item h4{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-size:1.16rem;font-weight:600;margin-bottom:6px;color:var(--teal);}
-.egm-assure__item p{font-size:.94rem;color:var(--muted);}
+.egm-assure__item h4{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-size:1.16rem;font-weight:600;margin-bottom:6px;color:#328da0;}
+.egm-assure__item p{font-size:.94rem;color:#4a5d6a;}
 
 /* ---------- REACH OUT ---------- */
 .egm-reach{
@@ -220,15 +220,15 @@
     radial-gradient(700px 300px at 50% 120%, rgba(66,185,210,.14), transparent 70%);
   border-top:1px solid var(--line);
 }
-.egm-reach .egm-lead{margin:0 auto 34px;color:var(--ink);}
+.egm-reach .egm-lead{margin:0 auto 34px;color:#1a2a34;}
 .egm-contact{
   display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin-top:36px;
   font-family:var(--font-display);letter-spacing:.05em;
 }
 .egm-contact a,.egm-contact span{
-  color:var(--muted);text-decoration:none;font-size:1.02rem;transition:color .25s;
+  color:#4a5d6a;text-decoration:none;font-size:1.02rem;transition:color .25s;
 }
-.egm-contact a:hover{color:var(--teal);}
+.egm-contact a:hover{color:#328da0;}
 
 /* ---------- REVEAL ---------- */
 .egm-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;}
@@ -248,6 +248,22 @@
   .egm-reveal{opacity:1;transform:none;transition:none;}
   .egm-verse__text,.egm-verse__ref{transition:none;}
 }
+
+/* ===== Get Connected scheme: hero / call-to-action bands ===== */
+.egm-verse{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
+.egm-verse *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.egm-verse :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.egm-verse :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.egm-verse :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.egm-verse [class*="pills"] > *,.egm-verse [class*="pill"]:not([class*="pills"]),.egm-verse [class*="chip"]:not([class*="chips"]),.egm-verse [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.egm-verse :is(a,button)[class*="ghost"],.egm-verse :is(a,button)[class*="outline"],.egm-verse :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+.egm-hero{color:#fff;}
+.egm-hero *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
+.egm-hero :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
+.egm-hero :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
+.egm-hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
+.egm-hero [class*="pills"] > *,.egm-hero [class*="pill"]:not([class*="pills"]),.egm-hero [class*="chip"]:not([class*="chips"]),.egm-hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
+.egm-hero :is(a,button)[class*="ghost"],.egm-hero :is(a,button)[class*="outline"],.egm-hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
 </style>
 
 <div class="egm-root">
