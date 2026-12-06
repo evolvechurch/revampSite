@@ -1,8 +1,8 @@
 /* Evolve Church — shared site footer (v2, dynamic/modern)
-   Hosted at: https://evolve2018.github.io/EvolveWebsite/evolveFooter.js
+   Hosted at: https://evolvechurch.github.io/revampSite/evolveFooter.js
    Injected into every page via:
      <div id="evolve-footer-mount"></div>
-     <script src="https://evolve2018.github.io/EvolveWebsite/evolveFooter.js"></script>
+     <script src="evolveFooter.js?v=YYYYMMDD"></script>  (bump v= after edits)
    Edit copy/links/style ONCE here — every page picks it up automatically.
 
    NOTE ON LINKS: page hrefs below point to https://www.evolvenation.org/<slug>
