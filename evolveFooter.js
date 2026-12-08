@@ -119,31 +119,31 @@
             '<h4>About</h4>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/planyourvisit" target="' + TOP + '">Plan a Visit</a></li>' +
-              '<li><a href="https://www.evolvenation.org/meetthestaff" target="' + TOP + '">Meet the Staff</a></li>' +
-              '<li><a href="https://www.evolvenation.org/ourbeliefs" target="' + TOP + '">Our Beliefs</a></li>' +
-              '<li><a href="https://www.evolvenation.org/knowingjesus" target="' + TOP + '">Knowing Jesus</a></li>' +
+              '<li><a href="https://www.evolvenation.org/staff" target="' + TOP + '">Meet the Staff</a></li>' +
+              '<li><a href="https://www.evolvenation.org/our-beliefs" target="' + TOP + '">Our Beliefs</a></li>' +
+              '<li><a href="https://www.evolvenation.org/knowing-jesus" target="' + TOP + '">Knowing Jesus</a></li>' +
             '</ul>' +
           '</div>' +
 
           '<div class="ef-col ef-reveal">' +
             '<h4>Ministries</h4>' +
             '<ul>' +
-              '<li><a href="https://www.evolvenation.org/kids" target="' + TOP + '">Kids</a></li>' +
-              '<li><a href="https://www.evolvenation.org/teens" target="' + TOP + '">Teens</a></li>' +
-              '<li><a href="https://www.evolvenation.org/frwd" target="' + TOP + '">FRWD (19&ndash;28)</a></li>' +
-              '<li><a href="https://www.evolvenation.org/lifegroups" target="' + TOP + '">Life Groups</a></li>' +
-              '<li><a href="https://www.evolvenation.org/discipleship" target="' + TOP + '">Discipleship</a></li>' +
-              '<li><a href="https://www.evolvenation.org/mentalhealth" target="' + TOP + '">Mental Health</a></li>' +
-              '<li><a href="https://www.evolvenation.org/grievingministry" target="' + TOP + '">Grieving Ministry</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-kids-2" target="' + TOP + '">Kids</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-teens-2" target="' + TOP + '">Teens</a></li>' +
+              '<li><a href="https://www.evolvenation.org/forward-ministry" target="' + TOP + '">FRWD (19&ndash;28)</a></li>' +
+              '<li><a href="https://www.evolvenation.org/life-groups" target="' + TOP + '">Life Groups</a></li>' +
+              '<li><a href="https://www.evolvenation.org/discipleship-2" target="' + TOP + '">Discipleship</a></li>' +
+              '<li><a href="https://www.evolvenation.org/mental-health-ministry" target="' + TOP + '">Mental Health</a></li>' +
+              '<li><a href="https://www.evolvenation.org/grieving-ministry-2" target="' + TOP + '">Grieving Ministry</a></li>' +
             '</ul>' +
           '</div>' +
 
           '<div class="ef-col ef-reveal">' +
             '<h4>Get Involved</h4>' +
             '<ul>' +
-              '<li><a href="https://www.evolvenation.org/events" target="' + TOP + '">Events</a></li>' +
-              '<li><a href="https://www.evolvenation.org/volunteer" target="' + TOP + '">Volunteer</a></li>' +
-              '<li><a href="https://www.evolvenation.org/businessdirectory" target="' + TOP + '">Business Directory</a></li>' +
+              '<li><a href="https://www.evolvenation.org/events-2" target="' + TOP + '">Events</a></li>' +
+              '<li><a href="https://www.evolvenation.org/volunteer-2" target="' + TOP + '">Volunteer</a></li>' +
+              '<li><a href="https://www.evolvenation.org/business-directory" target="' + TOP + '">Business Directory</a></li>' +
               '<li><a href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener">Sermons</a></li>' +
             '</ul>' +
           '</div>' +
@@ -153,7 +153,7 @@
             
        '<div class="ef-actions">' +
           '<a class="ef-action" href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener">' + icon('play', ACTION_ICONS) + ' Watch Online</a>' +
-          '<a class="ef-action" href="https://www.evolvenation.org/give" target="' + TOP + '">' + icon('heart', ACTION_ICONS) + ' Give</a>' +
+          '<a class="ef-action" href="https://www.evolvenation.org/giving" target="' + TOP + '">' + icon('heart', ACTION_ICONS) + ' Give</a>' +
         /* ----    '<a class="ef-action ef-action--solid" href="https://www.evolvenation.org/planyourvisit" target="' + TOP + '">' + icon('pin', ACTION_ICONS) + ' Plan Your Visit</a>' +   ---- */
         /*----  '<a class="ef-action" href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener">' + icon('play', ACTION_ICONS) + ' Watch Online</a>' + -----*/
         '</div>' +

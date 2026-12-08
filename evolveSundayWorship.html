@@ -775,15 +775,15 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         <b>Get Directions</b><span>6550 N. 76th St. on Milwaukee's Northwest Side</span>
       </a>
-      <a class="sw-reveal sw-d1" href="https://www.evolvenation.org/kids" target="_top">
+      <a class="sw-reveal sw-d1" href="https://www.evolvenation.org/evolve-kids-2" target="_top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M4 11l2 2M20 11l-2 2"/></svg>
         <b>Evolve Kids</b><span>Safe, fun, Bible-centered rooms for your kids every service</span>
       </a>
-      <a class="sw-reveal sw-d2" href="https://www.evolvenation.org/give" target="_top">
+      <a class="sw-reveal sw-d2" href="https://www.evolvenation.org/giving" target="_top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
         <b>Give Online</b><span>Worship through generosity anytime through PushPay</span>
       </a>
-      <a class="sw-reveal sw-d3" href="https://www.evolvenation.org/events" target="_top">
+      <a class="sw-reveal sw-d3" href="https://www.evolvenation.org/events-2" target="_top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
         <b>What's Happening</b><span>See upcoming events and ways to get involved</span>
       </a>
@@ -826,7 +826,7 @@ var SW_CONFIG = {
   ],
   galleryInterval: 5500,
   liveUrl: 'https://www.youtube.com/@evolvenationmke/live',
-  pageUrl: 'https://www.evolvenation.org/sunday',
+  pageUrl: 'https://www.evolvenation.org/sunday-worship',
   // Service starts in Central time, [hour, minute]. Length in minutes.
   services: [[9, 0], [10, 30], [12, 0]],
   serviceLength: 80
@@ -877,7 +877,7 @@ var SW_SEGMENTS = [
     copy: 'Generosity is part of our worship. Give in the room, online or through the PushPay app. Every gift fuels ministry across Milwaukee and beyond.',
     expect: ['Give in person', 'Give online', 'Give through PushPay'],
     verse: 'Every man according as he purposeth in his heart, so let him give. For God loveth a cheerful giver.', ref: '2 Corinthians 9:7',
-    action: { label: 'Give Online', href: 'https://www.evolvenation.org/give', target: '_top' } },
+    action: { label: 'Give Online', href: 'https://www.evolvenation.org/giving', target: '_top' } },
   { key: 'word', title: 'The Word', short: 'A message for real life', time: 'About 35 min', icon: 'book', color: '#42B9D2', start: 35, end: 70,
     copy: 'A Bible-centered, practical message from Pastor Kenneth Lock II or one of our teaching pastors. Expect truth you can take home and use on Monday morning.',
     expect: ['Bring a Bible or use your phone', 'Take notes', 'Real life application'],
@@ -887,12 +887,12 @@ var SW_SEGMENTS = [
     copy: 'We close the message with an open altar. Prayer partners are ready to pray with you about salvation, baptism or whatever God is stirring in you.',
     expect: ['Prayer partners up front', 'Salvation and baptism', 'No pressure, ever'],
     verse: 'Draw nigh to God, and he will draw nigh to you.', ref: 'James 4:8',
-    action: { label: 'Knowing Jesus', href: 'https://www.evolvenation.org/knowingjesus', target: '_top' } },
+    action: { label: 'Knowing Jesus', href: 'https://www.evolvenation.org/knowing-jesus', target: '_top' } },
   { key: 'sent', title: 'Sent Out', short: 'Carry it into the week', time: 'Final moments', icon: 'send', color: '#7ee0b0', start: 78, end: 80,
     copy: 'We send you out with purpose for the week ahead. Stick around after service, stop by Next Steps and meet some of the people who will become your church family.',
     expect: ['Next Steps area', 'Meet the pastors', 'Find a Life Group'],
     verse: 'Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.', ref: 'Matthew 5:16',
-    action: { label: 'Find a Life Group', href: 'https://www.evolvenation.org/lifegroups', target: '_top' } }
+    action: { label: 'Find a Life Group', href: 'https://www.evolvenation.org/life-groups', target: '_top' } }
 ];
 
 var swSegIndex = 0;
@@ -1258,19 +1258,19 @@ var SW_PATHS = [
     copy: 'Fill out a Connect Card so we can learn your name, pray for you and help you find your people.',
     steps: ['Fill out a Connect Card', 'Get a call from our team', 'Try a Life Group'],
     cta: { label: 'Fill Out a Connect Card', href: SW_CONFIG.connectCardUrl, target: '_blank' },
-    alt: { label: 'Explore Life Groups', href: 'https://www.evolvenation.org/lifegroups', target: '_top' } },
+    alt: { label: 'Explore Life Groups', href: 'https://www.evolvenation.org/life-groups', target: '_top' } },
   { ico: '&#127968;', label: "I'm ready to make Evolve home", color: '#7ee0b0',
     title: 'Welcome to the family.',
     copy: 'Let us know you are ready to join. Our team will reach out with next steps toward membership and help you get planted.',
     steps: ['Tell us you are ready', 'Learn what we believe', 'Connect with a pastor'],
     cta: { label: 'Join Evolve', href: SW_CONFIG.connectCardUrl, target: '_blank' },
-    alt: { label: 'Our Beliefs', href: 'https://www.evolvenation.org/ourbeliefs', target: '_top' } },
+    alt: { label: 'Our Beliefs', href: 'https://www.evolvenation.org/our-beliefs', target: '_top' } },
   { ico: '&#10013;', label: 'I just said yes to Jesus', color: '#c99cf0',
     title: 'This is the best decision you will ever make.',
     copy: 'Heaven is celebrating and so are we. Let us walk with you through what comes next, including baptism.',
     steps: ['Tell us about your decision', 'Learn about baptism', 'Start growing in faith'],
     cta: { label: 'I Made a Decision', href: SW_CONFIG.connectCardUrl, target: '_blank' },
-    alt: { label: 'Knowing Jesus', href: 'https://www.evolvenation.org/knowingjesus', target: '_top' } },
+    alt: { label: 'Knowing Jesus', href: 'https://www.evolvenation.org/knowing-jesus', target: '_top' } },
   { ico: '&#128170;', label: 'I want to grow and serve', color: '#ffffff',
     title: 'Your gifts were made for this.',
     copy: 'Join a serve team and make Sunday happen for someone else, or go deeper through discipleship classes.',

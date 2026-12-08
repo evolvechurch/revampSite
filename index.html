@@ -1013,9 +1013,40 @@
 
     .announce-arr:hover { background: var(--blue); color: var(--white); }
 
+    /* Show each announcement image whole (no cropping): the full image sits
+       on top, centered, over a soft blurred copy of itself that fills the
+       spare space, so wide, tall and square images all fit. */
+    .announce-thumb {
+      overflow: hidden;
+      isolation: isolate;
+      background-size: 0 0 !important;   /* the layers below draw the image */
+      background-repeat: no-repeat !important;
+      background-color: #0f3a46;
+    }
+    .announce-thumb::before,
+    .announce-thumb::after {
+      content: '';
+      position: absolute;
+      background-image: inherit;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+    .announce-thumb::before {            /* blurred fill */
+      inset: -24px;
+      background-size: cover;
+      filter: blur(18px) brightness(0.75);
+      z-index: -2;
+    }
+    .announce-thumb::after {             /* the whole image */
+      inset: 0;
+      background-size: contain;
+      z-index: -1;
+    }
+
     @media (max-width: 768px) {
       .announce-card { grid-template-columns: 1fr; min-height: auto; }
-      .announce-thumb { min-height: 180px; }
+      .announce-thumb { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
       .announce-body { padding: 28px 24px 32px; }
     }
 
@@ -2436,7 +2467,7 @@
               <span class="announce-tag">Kids</span>
               <h3>Evolve Kids Check-in Now Open</h3>
               <p>Arrive early to find parking and check in children before service starts. Ages 2–12 welcome. Check-in opens 15 minutes before each service. Our team is equipped with engaging lessons every Sunday.</p>
-              <a href="https://www.evolvenation.org/evolvekids.html" target="_top" class="announce-cta">Learn More</a>
+              <a href="https://www.evolvenation.org/evolve-kids-2" target="_top" class="announce-cta">Learn More</a>
             </div>
           </div>
 
@@ -2467,7 +2498,7 @@
               <span class="announce-tag">Volunteer</span>
               <h3>Volunteer Opportunities Open</h3>
               <p>We use our hands to show our hearts. Join one of our many volunteer teams and make a real difference in the Milwaukee community. There's a place for you to serve.</p>
-              <a href="https://www.evolvenation.org/volunteer" target="_top" class="announce-cta">Get Involved</a>
+              <a href="https://www.evolvenation.org/volunteer-2" target="_top" class="announce-cta">Get Involved</a>
             </div>
           </div>
 
@@ -2477,7 +2508,7 @@
               <span class="announce-tag">Initiative</span>
               <h3>Single Parent Housing Initiative</h3>
               <p>Our housing initiative directly supports single parents in Milwaukee with practical resources, community connections, and personalized guidance to help families find stable, safe housing.</p>
-              <a href="https://www.evolvenation.org/sphi" target="_top" class="announce-cta">Learn More</a>
+              <a href="https://www.evolvenation.org/sphi2" target="_top" class="announce-cta">Learn More</a>
             </div>
           </div>
 
@@ -2554,7 +2585,7 @@
       <div class="gallery-track" id="galleryTrack">
 
         <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/f0a30f17-9f61-4e26-ad4c-b626bd3f3fc5-./578A0079.jpg');background-size:cover;background-position:center;">
-          <a href="https://www.evolvenation.org/planyourvisit" target="_top" class="gallery-link">
+          <a href="https://www.evolvenation.org/sunday-worship" target="_top" class="gallery-link">
           <div class="gallery-overlay"></div>
           <div class="gallery-item-label">Sunday Worship</div>
           </a>
@@ -2682,7 +2713,7 @@
 
           <h3>Campus Ministry</h3>
           <p>Faith, friendship, and community for college students. Find your people on campus and grow in Christ during these defining years.</p>
-          <a href="evolveCollegeMinistry.html" target="_top" class="card-link">Learn More</a>
+          <a href="https://www.evolvenation.org/college-ministry" target="_top" class="card-link">Learn More</a>
         </div>
       </div>
     </div>
@@ -2702,7 +2733,7 @@
           <div class="impact-body">
             <h3>Evolving Minds</h3>
             <p>Our mental health ministry cares for the whole person: spirit, mind, and body. Workshops, support groups, and a caring community for anyone navigating mental health challenges. No one should face it alone.</p>
-            <a href="evolveMentalHealth.html" target="_top" class="btn btn-blue">Get Support</a>
+            <a href="https://www.evolvenation.org/mental-health-ministry" target="_top" class="btn btn-blue">Get Support</a>
           </div>
         </div>
         <div class="impact-card fade-in">
@@ -2710,7 +2741,7 @@
           <div class="impact-body">
             <h3>Evolve Finance</h3>
             <p>Practical, faith-based financial teaching for every stage of life. Learn to budget, get out of debt, save with purpose, and steward what God has placed in your hands with wisdom and confidence.</p>
-            <a href="evolveEvents.html" target="_top" class="btn btn-blue">See Upcoming Classes</a>
+            <a href="https://www.evolvenation.org/events-2" target="_top" class="btn btn-blue">See Upcoming Classes</a>
           </div>
         </div>
         <div class="impact-card fade-in">
@@ -2718,7 +2749,7 @@
           <div class="impact-body">
             <h3>Evolve Community</h3>
             <p>We show up for Milwaukee. From housing support for single parents to outreach events and local partnerships, we meet real needs with TRU love and invite you to serve right alongside us.</p>
-            <a href="evolveSPHI.html" target="_top" class="btn btn-blue">Get Involved</a>
+            <a href="https://www.evolvenation.org/sphi2" target="_top" class="btn btn-blue">Get Involved</a>
           </div>
         </div>
       </div>
@@ -2787,7 +2818,7 @@
           <p class="section-label">Generosity</p>
           <h2 class="section-title">Give &amp; <span>Make a <span>Difference</span></span></h2>
           <p class="section-sub">We give just to give, not to get. Your generosity helps us reach more people in Milwaukee and beyond with the love of Jesus Christ. Giving online is safe, easy, and secure.</p>
-            <a href="evolveGiving.html" target="_top" class="btn btn-blue" style="margin-top:28px;display:inline-flex;">Give Online</a></div>
+            <a href="https://www.evolvenation.org/giving" target="_top" class="btn btn-blue" style="margin-top:28px;display:inline-flex;">Give Online</a></div>
         <div class="give-stats fade-in">
           <div class="stat-card">
             <div class="stat-number">3</div>

@@ -757,6 +757,26 @@ body {
 .hero-banner :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .hero-banner [class*="pills"] > *,.hero-banner [class*="pill"]:not([class*="pills"]),.hero-banner [class*="chip"]:not([class*="chips"]),.hero-banner [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .hero-banner :is(a,button)[class*="ghost"],.hero-banner :is(a,button)[class*="outline"],.hero-banner :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Long event details: never cut off ===== */
+/* An open card grows to fit its whole description and buttons
+   (it used to stop at 320px and hide the rest). */
+.event-card.open .event-expanded { max-height: none; }
+/* Titles wrap onto more lines instead of being cut off with "…" */
+.event-card:not(.featured) .event-name,
+.event-card.featured .event-name {
+  white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.event-card .event-body, .event-card .event-info-side { min-width: 0; }
+.event-desc { overflow-wrap: anywhere; }
+/* On phones, use the full card width for the description
+   instead of indenting it past the date column. */
+@media (max-width: 640px) {
+  .event-card:not(.featured).open .event-expanded { padding: 18px 18px 20px; }
+  .event-card.featured.open .event-expanded { padding: 18px 18px 22px; }
+  .event-desc { max-width: none; }
+}
 </style>
 </head>
 <body>
@@ -942,14 +962,14 @@ const IMG = 'https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9
 const SAMPLE_EVENTS = [
   { id:1, name:"Sunday Worship Service", date:"2026-06-07", time:"9:00 AM – 12:00 PM", location:"6550 N 76th St, Milwaukee", description:"Join us for one of our three Sunday morning services at 9:00 AM, 10:30 AM, or 12:00 PM. Come as you are — this is a space for everyone.", tags:["Worship","Weekly"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:2, name:"Life Groups Kickoff", date:"2026-06-14", time:"6:00 PM – 8:00 PM", location:"Evolve Church", description:"Kick off a new season of Life Groups. Whether you're new or returning, come find a group that's right for you.", tags:["Life Groups","Community"], link:"https://www.evolvenation.org/life-groups", featured:false },
-  { id:3, name:"Evolve Teens Summer Hangout", date:"2026-06-21", time:"4:00 PM – 7:00 PM", location:"Evolve Church", description:"A summer hangout for teens — games, food, and real conversations. All middle and high school students welcome.", tags:["Teens","Youth"], link:"https://www.evolvenation.org/evolve-teens" },
+  { id:3, name:"Evolve Teens Summer Hangout", date:"2026-06-21", time:"4:00 PM – 7:00 PM", location:"Evolve Church", description:"A summer hangout for teens — games, food, and real conversations. All middle and high school students welcome.", tags:["Teens","Youth"], link:"https://www.evolvenation.org/evolve-teens-2" },
   { id:4, name:"Cave of a Thousand Men", date:"2026-06-28", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"The Cave is a men's gathering built around brotherhood, growth, and accountability. Come ready for real talk.", tags:["Men's Ministry"], link:"https://www.evolvenation.org/cave" },
   { id:5, name:"Baptism Sunday", date:"2026-07-05", time:"10:30 AM Service", location:"6550 N 76th St, Milwaukee", description:"Celebrate new life with us! If you've decided to follow Jesus and want to take the step of baptism, sign up and make it official.", tags:["Baptism","Milestone"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:6, name:"Evolving Singles Mixer", date:"2026-07-12", time:"6:30 PM – 9:00 PM", location:"Evolve Church", description:"A relaxed evening for single adults to connect, share a meal, and build community.", tags:["Singles","Community"], link:"https://www.evolvenation.org/evolving-singles" },
-  { id:7, name:"Evolve Kids VBS", date:"2026-07-20", time:"9:00 AM – 12:00 PM", location:"Evolve Church", description:"Vacation Bible School for kids ages 4–12. A week of stories, crafts, games, and Jesus. Registration required.", tags:["Kids","VBS"], link:"https://www.evolvenation.org/evolve-kids" },
+  { id:7, name:"Evolve Kids VBS", date:"2026-07-20", time:"9:00 AM – 12:00 PM", location:"Evolve Church", description:"Vacation Bible School for kids ages 4–12. A week of stories, crafts, games, and Jesus. Registration required.", tags:["Kids","VBS"], link:"https://www.evolvenation.org/evolve-kids-2" },
   { id:8, name:"Prayer & Worship Night", date:"2026-07-25", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"An evening set aside for prayer, worship, and seeking God together. No agenda — just presence.", tags:["Prayer","Worship"], link:"https://www.evolvenation.org" },
   { id:9, name:"Back to School Bash", date:"2026-08-09", time:"12:00 PM – 4:00 PM", location:"Evolve Church", description:"We're sending kids back to school with backpacks, supplies, and a whole lot of love. Free and open to the community.", tags:["Community","Outreach"], link:"https://www.evolvenation.org", featured:true, image:IMG },
-  { id:10, name:"Discipleship Interest Night", date:"2026-08-19", time:"6:30 PM – 8:00 PM", location:"Evolve Church", description:"Curious about discipleship? Come hear what it means to grow deeper in your faith.", tags:["Discipleship","Growth"], link:"https://www.evolvenation.org/discipleship" }
+  { id:10, name:"Discipleship Interest Night", date:"2026-08-19", time:"6:30 PM – 8:00 PM", location:"Evolve Church", description:"Curious about discipleship? Come hear what it means to grow deeper in your faith.", tags:["Discipleship","Growth"], link:"https://www.evolvenation.org/discipleship-2" }
 ];
 
 // ─────────────────────────────

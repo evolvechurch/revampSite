@@ -511,91 +511,83 @@
   }
 
   /* ---------- SCHOOL COLORS ---------- */
-  /* UWM: black and gold */
+  /* UWM Panthers: black and gold (gold #FFBD00, Pantone 116) */
   .ec-campus.ec-uwm {
-    --ec-accent: #FFBD00;
-    background: #ffffff;
-    border-color: rgba(66,185,210,0.35);
+    background: #111111;
+    border-color: rgba(255,189,0,0.45);
   }
-
   .ec-campus.ec-uwm:hover {
-    border-color: rgba(66,185,210,0.75);
-    box-shadow: 0 24px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,189,0,0.25);
+    border-color: #FFBD00;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,189,0,0.35);
   }
-
   .ec-campus.ec-uwm .ec-campus-top {
     background:
-      radial-gradient(circle at 85% 15%, rgba(66,185,210,0.28), transparent 60%),
-      radial-gradient(circle at 5% 100%, rgba(66,185,210,0.1), transparent 55%),
-      linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
-    border-bottom: 2px solid #42b9d2;
+      radial-gradient(circle at 85% 10%, rgba(255,189,0,0.30), transparent 55%),
+      radial-gradient(circle at 5% 100%, rgba(255,189,0,0.10), transparent 55%),
+      linear-gradient(135deg, #000000 0%, #1c1c1c 100%);
+    border-bottom: 3px solid #FFBD00;
   }
-
-  .ec-campus.ec-uwm .ec-campus-body { background: #ffffff; }
-
-  /* UW-Whitewater: Warhawk Purple (Pantone 268) and white */
-  .ec-campus.ec-uww {
-    --ec-accent: #ffffff;
-    background: #1e6d84;
-    border-color: rgba(26,42,52,0.16);
+  .ec-campus.ec-uwm .ec-campus-body { background: #111111; }
+  .ec-campus.ec-uwm h3 { color: #ffffff; }
+  .ec-campus.ec-uwm .ec-campus-full { color: #FFBD00; }
+  .ec-campus.ec-uwm .ec-campus-tag {
+    color: #FFBD00;
+    border-color: rgba(255,189,0,0.6);
+    background: rgba(255,189,0,0.12);
   }
-
-  .ec-campus.ec-uww:hover {
-    border-color: rgba(26,42,52,0.16);
-    box-shadow: 0 24px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.2);
+  .ec-campus.ec-uwm .ec-campus-abbr { color: rgba(255,189,0,0.14); }
+  .ec-campus.ec-uwm:hover .ec-campus-abbr { color: rgba(255,189,0,0.26); }
+  .ec-campus.ec-uwm .ec-campus-body p { color: rgba(255,255,255,0.78); }
+  .ec-campus.ec-uwm .ec-campus-list li {
+    color: #ffffff;
+    border-bottom-color: rgba(255,189,0,0.22);
   }
-
-  .ec-campus.ec-uww .ec-campus-top {
-    background:
-      radial-gradient(circle at 20% 15%, rgba(66,185,210,0.14), transparent 60%),
-      radial-gradient(circle at 95% 100%, rgba(66,185,210,0.128), transparent 55%),
-      linear-gradient(135deg, #1e6d84 0%, #1e6d84 100%);
-    border-bottom: 2px solid rgba(26,42,52,0.16);
-  }
-
-  .ec-campus.ec-uww .ec-campus-body { background: #1e6d84; }
-
-  /* shared accent wiring */
-  .ec-campus.ec-uwm .ec-campus-tag,
-  .ec-campus.ec-uww .ec-campus-tag {
-    color: #2a8fa8;
-    border-color: #42b9d2;
-    background: rgba(66,185,210,0.15);
-  }
-
-  .ec-campus.ec-uwm .ec-campus-list svg,
-  .ec-campus.ec-uww .ec-campus-list svg { color: #2a8fa8; }
-
-  .ec-campus.ec-uwm .ec-campus-list li { border-bottom-color: rgba(66,185,210,0.18); }
-  .ec-campus.ec-uww .ec-campus-list li { border-bottom-color: rgba(26,42,52,0.16); }
-
-  .ec-campus.ec-uwm .ec-campus-full { color: #2a8fa8; }
-  .ec-campus.ec-uww .ec-campus-full { color: #1a2a34; }
-
-  .ec-campus.ec-uwm .ec-campus-body p { color: #4a5d6a; }
-  .ec-campus.ec-uww .ec-campus-body p { color: #1a2a34; }
-  .ec-campus.ec-uwm .ec-campus-list li { color: #1a2a34; }
-  .ec-campus.ec-uww .ec-campus-list li { color: #1a2a34; }
-
-  .ec-campus.ec-uwm .ec-campus-abbr { color: rgba(42,143,168,0.1); }
-  .ec-campus.ec-uwm:hover .ec-campus-abbr { color: rgba(42,143,168,0.2); }
-  .ec-campus.ec-uww .ec-campus-abbr { color: #6f808b; }
-  .ec-campus.ec-uww:hover .ec-campus-abbr { color: #6f808b; }
-
+  .ec-campus.ec-uwm .ec-campus-list svg { color: #FFBD00; }
   .ec-campus.ec-uwm .ec-btn-solid {
-    background: #42b9d2;
+    background: #FFBD00;
     color: #000000;
     box-shadow: 0 10px 26px rgba(255,189,0,0.28);
   }
+  .ec-campus.ec-uwm:hover .ec-btn-solid { background: #ffd04d; color: #000000; }
 
-  .ec-campus.ec-uww .ec-btn-solid {
+  /* UW-Whitewater Warhawks: Warhawk Purple (Pantone 268, RGB 80/29/130) and white */
+  .ec-campus.ec-uww {
     background: #ffffff;
-    color: #2a8fa8;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+    border-color: rgba(80,29,130,0.35);
   }
-
-  .ec-campus.ec-uwm:hover .ec-btn-solid { background: #ffffff; color: #000000; }
-  .ec-campus.ec-uww:hover .ec-btn-solid { background: #e4d6f2; color: #2a8fa8; }
+  .ec-campus.ec-uww:hover {
+    border-color: #501D82;
+    box-shadow: 0 24px 50px rgba(80,29,130,0.28), 0 0 0 1px rgba(80,29,130,0.3);
+  }
+  .ec-campus.ec-uww .ec-campus-top {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.16), transparent 55%),
+      radial-gradient(circle at 95% 100%, rgba(255,255,255,0.08), transparent 55%),
+      linear-gradient(135deg, #501D82 0%, #3a1460 100%);
+    border-bottom: 3px solid #ffffff;
+  }
+  .ec-campus.ec-uww .ec-campus-body { background: #ffffff; }
+  .ec-campus.ec-uww h3 { color: #ffffff; }
+  .ec-campus.ec-uww .ec-campus-full { color: rgba(255,255,255,0.85); }
+  .ec-campus.ec-uww .ec-campus-tag {
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.14);
+  }
+  .ec-campus.ec-uww .ec-campus-abbr { color: rgba(255,255,255,0.12); }
+  .ec-campus.ec-uww:hover .ec-campus-abbr { color: rgba(255,255,255,0.22); }
+  .ec-campus.ec-uww .ec-campus-body p { color: #3d3450; }
+  .ec-campus.ec-uww .ec-campus-list li {
+    color: #2a1a40;
+    border-bottom-color: rgba(80,29,130,0.16);
+  }
+  .ec-campus.ec-uww .ec-campus-list svg { color: #501D82; }
+  .ec-campus.ec-uww .ec-btn-solid {
+    background: #501D82;
+    color: #ffffff;
+    box-shadow: 0 10px 26px rgba(80,29,130,0.3);
+  }
+  .ec-campus.ec-uww:hover .ec-btn-solid { background: #3a1460; color: #ffffff; }
 
   /* ---------- NOT LISTED ---------- */
   .ec-other {
