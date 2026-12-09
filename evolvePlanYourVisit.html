@@ -927,6 +927,130 @@ footer{
 .map-block :is(a,button)[class*="ghost"],.map-block :is(a,button)[class*="outline"],.map-block :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
 .hero .hero-content h1 .h1-line{color:#fff !important}
 .hero .hero-content h1 em{color:#dff7fc !important}
+
+/* ══ E-NATION VISIT FORM ══ */
+.vf-section{background:linear-gradient(180deg,var(--white) 0%,var(--off) 100%)}
+.vf-layout{display:grid;grid-template-columns:.9fr 1.4fr;gap:64px;align-items:start}
+.vf-intro{position:sticky;top:40px}
+.vf-intro .sec-h{margin-bottom:22px}
+.vf-lead{font-family:'Montserrat',sans-serif;font-size:1.15rem;font-weight:600;color:var(--teal-dd);line-height:1.5;margin-bottom:18px}
+.vf-intro p.vf-copy{font-size:.98rem;color:var(--muted);line-height:1.8;font-weight:400;margin-bottom:14px}
+.vf-intro p.vf-copy strong{color:var(--text);font-weight:600}
+.vf-sign{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--dark);font-size:1.02rem;margin-top:22px;padding-left:16px;border-left:3px solid var(--teal)}
+.vf-perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.vf-perk{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dd);background:var(--teal-xl);border:1px solid var(--border);padding:7px 12px}
+
+.vf-card{background:var(--white);border:1px solid rgba(66,185,210,.16);box-shadow:0 24px 80px rgba(30,109,132,.10);position:relative;overflow:hidden}
+.vf-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#42B9D2,#1e6d84)}
+.vf-head{padding:30px 40px 0}
+.vf-steps{display:flex;gap:6px;list-style:none;margin-bottom:22px}
+.vf-steps li{flex:1;display:flex;flex-direction:column;gap:8px;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(90,128,144,.65);transition:color .3s}
+.vf-steps li::before{content:'';height:4px;border-radius:2px;background:rgba(66,185,210,.15);transition:background .35s}
+.vf-steps li.done{color:var(--teal-dd)}
+.vf-steps li.done::before,.vf-steps li.current::before{background:var(--teal)}
+.vf-steps li.current{color:var(--dark)}
+@media(max-width:560px){.vf-steps li span{display:none}.vf-steps li.current span{display:inline}}
+
+.vf-body{padding:8px 40px 32px}
+.vf-step{display:none;animation:vfIn .4s ease both}
+.vf-step.active{display:block}
+@keyframes vfIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.vf-step-eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.vf-step-title{font-family:'Montserrat',sans-serif;font-size:1.75rem;font-weight:700;color:var(--dark);line-height:1.2;margin-bottom:6px}
+.vf-step-sub{font-size:.92rem;color:var(--muted);line-height:1.7;margin-bottom:26px}
+
+.vf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.vf-full{grid-column:1/-1}
+.vf-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.vf-field[hidden],.vf-reveal[hidden]{display:none}
+.vf-label{font-size:.84rem;font-weight:600;color:var(--text)}
+.vf-label .vf-req{color:var(--teal-d);margin-left:2px}
+.vf-label .vf-opt{font-weight:400;color:var(--muted);font-size:.78rem;margin-left:6px}
+.vf-input{width:100%;font-family:'Open Sans',sans-serif;font-size:.95rem;color:var(--text);background:var(--off);border:1.5px solid rgba(66,185,210,.22);border-radius:var(--radius);padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.vf-input::placeholder{color:#9ab3bd}
+.vf-input:focus{border-color:var(--teal);background:var(--white);box-shadow:0 0 0 4px rgba(66,185,210,.14)}
+textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
+.vf-field.invalid .vf-input,.vf-field.invalid .vf-choices{border-color:#d9534f}
+.vf-field.invalid .vf-input{background:#fff7f7}
+.vf-err{font-size:.78rem;color:#c0392b;display:none}
+.vf-field.invalid .vf-err{display:block}
+.vf-hint{font-size:.78rem;color:var(--muted);line-height:1.5}
+.vf-hint.warn{color:#9a6700;background:#fff8e1;border-left:3px solid #f0b429;padding:8px 10px}
+
+/* choice cards / chips */
+.vf-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;border:1.5px solid transparent;border-radius:var(--radius)}
+.vf-choices.vf-chips{display:flex;flex-wrap:wrap}
+.vf-choice{position:relative;cursor:pointer;display:block}
+.vf-choice input{position:absolute;opacity:0;pointer-events:none}
+.vf-choice span{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:11px 14px;border:1.5px solid rgba(66,185,210,.22);border-radius:var(--radius);background:var(--white);font-size:.88rem;font-weight:600;color:var(--text);line-height:1.35;transition:all .2s}
+.vf-chips .vf-choice span{min-height:0;padding:10px 16px;border-radius:999px;font-weight:500}
+.vf-choice span small{font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
+.vf-choice:hover span{border-color:var(--teal);transform:translateY(-1px)}
+.vf-choice input:focus-visible + span{box-shadow:0 0 0 4px rgba(66,185,210,.22)}
+.vf-choice input:checked + span{border-color:var(--teal);background:linear-gradient(135deg,#42B9D2,#2a9ab8);color:var(--white);box-shadow:0 8px 22px rgba(66,185,210,.28)}
+.vf-choice input:checked + span small{color:rgba(255,255,255,.85)}
+
+.vf-quickdates{display:flex;flex-wrap:wrap;gap:8px}
+.vf-quickdates button{font-family:'Open Sans',sans-serif;font-size:.78rem;font-weight:600;color:var(--teal-dd);background:var(--teal-xl);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .2s}
+.vf-quickdates button:hover,.vf-quickdates button.on{background:var(--teal);color:var(--white);border-color:var(--teal)}
+
+.vf-reveal{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding:18px;background:var(--teal-xl);border:1px dashed rgba(66,185,210,.35);border-radius:var(--radius);animation:vfIn .35s ease both}
+
+/* review */
+.vf-review{display:flex;flex-direction:column;gap:14px}
+.vf-review-group{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.vf-review-group h4{display:flex;justify-content:space-between;align-items:center;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);background:var(--off);padding:12px 16px;margin:0}
+.vf-review-group h4 button{font-family:'Open Sans',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d);background:none;border:none;cursor:pointer}
+.vf-review-group h4 button:hover{color:var(--dark)}
+.vf-review-group dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;margin:0;padding:6px 16px 12px}
+.vf-review-group dt,.vf-review-group dd{padding:7px 0;font-size:.85rem;border-bottom:1px solid rgba(66,185,210,.08);margin:0}
+.vf-review-group dt{color:var(--muted)}
+.vf-review-group dd{color:var(--text);font-weight:600;word-break:break-word}
+
+/* footer nav */
+.vf-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;border-top:1px solid rgba(66,185,210,.12);background:var(--off)}
+.vf-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Open Sans',sans-serif;font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;border:none;cursor:pointer;transition:all .25s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.vf-btn-primary{background:var(--teal);color:var(--white);margin-left:auto}
+.vf-btn-primary:hover{background:var(--teal-dd);transform:translateY(-2px);box-shadow:0 14px 34px rgba(66,185,210,.35)}
+.vf-btn-primary[disabled]{opacity:.65;cursor:wait;transform:none}
+.vf-btn-back{background:transparent;color:var(--muted);padding-left:6px}
+.vf-btn-back:hover{color:var(--dark)}
+.vf-btn-back[hidden]{display:none}
+.vf-saved{font-size:.74rem;color:var(--muted)}
+.vf-saved button{background:none;border:none;color:var(--teal-d);font-size:.74rem;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-left:4px}
+.vf-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:vfSpin .7s linear infinite;display:none}
+.vf-btn-primary.loading .vf-spin{display:inline-block}
+@keyframes vfSpin{to{transform:rotate(360deg)}}
+.vf-alert{margin:0 40px 18px;padding:12px 14px;font-size:.85rem;color:#8a1f17;background:#fff1f0;border-left:3px solid #d9534f;display:none}
+.vf-alert.show{display:block}
+.vf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* success */
+.vf-success{display:none;text-align:center;padding:56px 40px 52px;animation:vfIn .5s ease both}
+.vf-card.done .vf-head,.vf-card.done .vf-body,.vf-card.done .vf-nav,.vf-card.done .vf-alert{display:none}
+.vf-card.done .vf-success{display:block}
+.vf-check{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#42B9D2,#1e6d84);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(66,185,210,.35);animation:vfPop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes vfPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.vf-success h3{font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:700;color:var(--dark);margin-bottom:10px}
+.vf-success p{font-size:.98rem;color:var(--muted);line-height:1.75;max-width:440px;margin:0 auto 26px}
+.vf-success-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.vf-btn-ghost{background:transparent;color:var(--teal-dd);border:1px solid var(--border);text-decoration:none}
+.vf-btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.vf-success .vf-btn-primary{margin-left:0;text-decoration:none}
+
+@media(max-width:900px){
+  .vf-layout{grid-template-columns:1fr;gap:40px}
+  .vf-intro{position:static}
+}
+@media(max-width:560px){
+  .vf-head{padding:24px 20px 0}
+  .vf-body{padding:6px 20px 26px}
+  .vf-nav{padding:16px 20px;flex-wrap:wrap}
+  .vf-alert{margin:0 20px 16px}
+  .vf-grid,.vf-reveal{grid-template-columns:1fr}
+  .vf-step-title{font-size:1.45rem}
+  .vf-saved{order:3;width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -952,6 +1076,9 @@ footer{
     <div class="hero-actions">
       <a href="#planner" class="btn-hero">
         Plan My Visit
+      </a>
+      <a href="#enation-visit" class="btn-ghost">
+        E-Nation Visit Form
       </a>
       <a href="#chat" class="btn-ghost">
         Ask a Question
@@ -1068,8 +1195,9 @@ footer{
             <div class="panel-title">What to <em>Expect</em></div>
             <div class="panel-body">Here's a quick look at your first 75 minutes at Evolve. No surprises — just good music, honest teaching, and people who are glad you came.</div>
             <div class="check-list">
-              <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Worship (20–25 min)</h4><p>Live band. High energy. Lyrics on screen.</p></div></div>
               <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Welcome & Announcements</h4><p>Brief &amp; never awkward for guests.</p></div></div>
+              <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Worship (20–25 min)</h4><p>Live band. High energy. Lyrics on screen.</p></div></div>
+              <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Communion</h4><p>We remember Jesus together. Open to all believers.</p></div></div>
               <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>Message (35–40 min)</h4><p>Practical, Bible-based teaching from Pastor Ken.</p></div></div>
               <div class="check-item"><div class="check-icon check-icon-plain">—</div><div class="check-text"><h4>After Service</h4><p>Community, meet the team, or grab a drink at TRU BRU — no rush.</p></div></div>
             </div>
@@ -1079,7 +1207,7 @@ footer{
           <div class="panel-content" id="panel-3">
             <div class="panel-eyebrow">Evolve Kids</div>
             <div class="panel-title">Your Kids Will<br><em>Love It Here</em></div>
-            <div class="panel-body">Safe, fun, age-appropriate environments for every child from birth through 5th grade. Available at both Sunday services.</div>
+            <div class="panel-body">Safe, fun, age-appropriate environments for every child from birth through 5th grade. Available at all services.</div>
             <div class="kids-grid">
               <div class="kid-card"><div class="kid-age">Birth – 2 Yrs</div><div class="kid-name">Nursery</div></div>
               <div class="kid-card"><div class="kid-age">3 – 5 Yrs</div><div class="kid-name">Preschool</div></div>
@@ -1102,6 +1230,275 @@ footer{
 
           <div class="panel-progress"><div class="panel-progress-bar" id="progress-bar" style="width:20%"></div></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- E-NATION VISIT FORM -->
+<section class="vf-section sec-pad" id="enation-visit">
+  <div class="sec-inner">
+    <div class="vf-layout">
+      <div class="vf-intro reveal-l">
+        <div class="sec-label">E-Nation Visit Form</div>
+        <h2 class="sec-h">From Online<br>to <em>In Person</em></h2>
+        <p class="vf-lead">We can’t wait to welcome our E-Nation family from online to in person!</p>
+        <p class="vf-copy">If you’re part of <strong>E-Nation</strong> and planning a trip to Evolve Church, complete our <strong>E-Nation Visit Form</strong> before you arrive. This helps our team learn more about you, when you’re coming, who may be traveling with you, and how we can prepare to make your visit intentional and welcoming.</p>
+        <p class="vf-copy">Whether it’s your first time visiting, you’re returning to Evolve, or you’re coming to be baptized, we want you to feel at home from the moment you arrive.</p>
+        <p class="vf-sign">Let us know you’re coming, we can’t wait to meet you face to face!</p>
+        <div class="vf-perks">
+          <span class="vf-perk">About 3 minutes</span>
+          <span class="vf-perk">Progress saves as you go</span>
+          <span class="vf-perk">A team member will reach out</span>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <form class="vf-card" id="vf-form" novalidate autocomplete="on">
+          <div class="vf-head">
+            <ol class="vf-steps" id="vf-steps" aria-label="Form progress"></ol>
+          </div>
+          <div class="vf-alert" id="vf-alert" role="alert"></div>
+
+          <div class="vf-body">
+            <!-- honeypot: real people never see or fill this -->
+            <div class="vf-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+
+            <!-- STEP: About you -->
+            <div class="vf-step" data-step="about" data-label="About You">
+              <div class="vf-step-eyebrow">Step <span class="vf-stepno"></span></div>
+              <h3 class="vf-step-title">First, tell us about you</h3>
+              <p class="vf-step-sub">So we know who to look for and how to reach you before your visit.</p>
+              <div class="vf-grid">
+                <div class="vf-field vf-full" data-field="name">
+                  <label class="vf-label" for="vf-name">Full name<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+                  <span class="vf-err">Please enter your full name.</span>
+                </div>
+                <div class="vf-field" data-field="phone">
+                  <label class="vf-label" for="vf-phone">Phone number<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(414) 555-0123" required>
+                  <span class="vf-err">Please enter a phone number we can reach you at.</span>
+                </div>
+                <div class="vf-field" data-field="email">
+                  <label class="vf-label" for="vf-email">Email address<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                  <span class="vf-err">Please enter a valid email address.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP: Your visit -->
+            <div class="vf-step" data-step="visit" data-label="Your Visit">
+              <div class="vf-step-eyebrow">Step <span class="vf-stepno"></span></div>
+              <h3 class="vf-step-title"><span class="vf-hi">Great to meet you!</span> When are you coming?</h3>
+              <p class="vf-step-sub">Pick a service and we’ll suggest the next dates it meets.</p>
+              <div class="vf-grid">
+                <div class="vf-field vf-full" data-field="service">
+                  <span class="vf-label">Which service do you plan to attend?<span class="vf-req">*</span></span>
+                  <div class="vf-choices" role="radiogroup">
+                    <label class="vf-choice"><input type="radio" name="service" value="Sunday 9:00 AM" data-day="0"><span>9:00 AM<small>Sunday</small></span></label>
+                    <label class="vf-choice"><input type="radio" name="service" value="Sunday 10:30 AM" data-day="0"><span>10:30 AM<small>Sunday</small></span></label>
+                    <label class="vf-choice"><input type="radio" name="service" value="Sunday 12:00 PM" data-day="0"><span>12:00 PM<small>Sunday</small></span></label>
+                    <label class="vf-choice"><input type="radio" name="service" value="Wednesday Night Encounter 7:00 PM" data-day="3"><span>7:00 PM<small>Wednesday Night Encounter</small></span></label>
+                    <label class="vf-choice"><input type="radio" name="service" value="Not sure yet"><span>Not sure yet<small>We’ll help you pick</small></span></label>
+                  </div>
+                  <span class="vf-err">Please choose a service (or “Not sure yet”).</span>
+                </div>
+                <div class="vf-field vf-full" data-field="visitDate">
+                  <label class="vf-label" for="vf-visitDate">Date of your visit<span class="vf-req">*</span></label>
+                  <div class="vf-quickdates" id="vf-quickdates"></div>
+                  <input class="vf-input" id="vf-visitDate" name="visitDate" type="date" required>
+                  <span class="vf-hint" id="vf-date-hint"></span>
+                  <span class="vf-err">Please pick the date of your visit.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="reasons">
+                  <span class="vf-label">What brings you to Evolve?<span class="vf-req">*</span><span class="vf-opt">Select all that apply</span></span>
+                  <div class="vf-choices vf-chips">
+                    <label class="vf-choice"><input type="checkbox" name="reasons" value="Visiting Evolve in person for the first time"><span>First time visiting in person</span></label>
+                    <label class="vf-choice"><input type="checkbox" name="reasons" value="Getting baptized"><span>Getting baptized</span></label>
+                    <label class="vf-choice"><input type="checkbox" name="reasons" value="Returning E-Nation Member"><span>Returning E-Nation member</span></label>
+                    <label class="vf-choice"><input type="checkbox" name="reasons" value="__other__"><span>Something else</span></label>
+                  </div>
+                  <span class="vf-err">Please choose at least one.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="reasonOther" data-show-if="reasons:__other__" hidden>
+                  <label class="vf-label" for="vf-reasonOther">Tell us more<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-reasonOther" name="reasonOther" type="text" placeholder="What brings you our way?">
+                  <span class="vf-err">Please tell us what brings you.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="howLong">
+                  <span class="vf-label">How long have you been part of E-Nation?<span class="vf-opt">Optional</span></span>
+                  <div class="vf-choices vf-chips">
+                    <label class="vf-choice"><input type="radio" name="howLong" value="Less than 6 months"><span>Less than 6 months</span></label>
+                    <label class="vf-choice"><input type="radio" name="howLong" value="6–12 months"><span>6–12 months</span></label>
+                    <label class="vf-choice"><input type="radio" name="howLong" value="1–2 years"><span>1–2 years</span></label>
+                    <label class="vf-choice"><input type="radio" name="howLong" value="2+ years"><span>2+ years</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP: Who's coming -->
+            <div class="vf-step" data-step="party" data-label="Who’s Coming">
+              <div class="vf-step-eyebrow">Step <span class="vf-stepno"></span></div>
+              <h3 class="vf-step-title">Who’s coming with you?</h3>
+              <p class="vf-step-sub">This helps us save seats together and get Evolve Kids ready.</p>
+              <div class="vf-grid">
+                <div class="vf-field vf-full" data-field="companions">
+                  <label class="vf-label" for="vf-companions">Anyone traveling with you?<span class="vf-opt">Names, and how many</span></label>
+                  <input class="vf-input" id="vf-companions" name="companions" type="text" placeholder="e.g. My husband Marcus and my sister Tasha (3 of us)">
+                </div>
+                <div class="vf-field vf-full" data-field="kids">
+                  <label class="vf-label" for="vf-kids">Will any children or teens be with you?<span class="vf-opt">Names and ages</span></label>
+                  <input class="vf-input" id="vf-kids" name="kids" type="text" placeholder="e.g. Jayden (4), Amara (11)">
+                  <span class="vf-hint">Evolve Kids is available at all services for birth–5th grade.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="outOfState">
+                  <span class="vf-label">Are you traveling from out of state?<span class="vf-req">*</span></span>
+                  <div class="vf-choices">
+                    <label class="vf-choice"><input type="radio" name="outOfState" value="Yes"><span>Yes<small>I’m coming from out of state</small></span></label>
+                    <label class="vf-choice"><input type="radio" name="outOfState" value="No, I am local"><span>No, I’m local<small>Milwaukee area</small></span></label>
+                  </div>
+                  <span class="vf-err">Please choose one.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP: Travel (only when out of state) -->
+            <div class="vf-step" data-step="travel" data-label="Travel" data-show-if="outOfState:Yes">
+              <div class="vf-step-eyebrow">Step <span class="vf-stepno"></span></div>
+              <h3 class="vf-step-title">Traveling to Evolve</h3>
+              <p class="vf-step-sub">Coming from outside the Milwaukee area? Share a few travel details so we can better prepare for your visit.</p>
+              <div class="vf-grid">
+                <div class="vf-field vf-full" data-field="from">
+                  <label class="vf-label" for="vf-from">Where are you traveling from?<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-from" name="from" type="text" autocomplete="address-level2" placeholder="City, State">
+                  <span class="vf-err">Please enter your city and state.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="travelMode">
+                  <span class="vf-label">How are you getting here?<span class="vf-req">*</span></span>
+                  <div class="vf-choices">
+                    <label class="vf-choice"><input type="radio" name="travelMode" value="Driving"><span>Driving</span></label>
+                    <label class="vf-choice"><input type="radio" name="travelMode" value="Flying"><span>Flying</span></label>
+                    <label class="vf-choice"><input type="radio" name="travelMode" value="Other"><span>Other</span></label>
+                  </div>
+                  <span class="vf-err">Please choose one.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="flight" data-show-if="travelMode:Flying" hidden>
+                  <label class="vf-label" for="vf-flight">Airline and flight information<span class="vf-opt">If you have it</span></label>
+                  <textarea class="vf-input" id="vf-flight" name="flight" placeholder="e.g. Delta 1234, lands at MKE 2:15 PM Saturday"></textarea>
+                </div>
+                <div class="vf-field" data-field="arriveDate">
+                  <label class="vf-label" for="vf-arriveDate">Arrival date<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-arriveDate" name="arriveDate" type="date">
+                  <span class="vf-err">Please pick your arrival date.</span>
+                </div>
+                <div class="vf-field" data-field="departDate">
+                  <label class="vf-label" for="vf-departDate">Departure date<span class="vf-req">*</span></label>
+                  <input class="vf-input" id="vf-departDate" name="departDate" type="date">
+                  <span class="vf-err">Please pick a departure date on or after your arrival.</span>
+                </div>
+                <div class="vf-field vf-full" data-field="stayingSuggest">
+                  <span class="vf-label">Would you like suggestions on where to stay?<span class="vf-opt">Optional</span></span>
+                  <div class="vf-choices vf-chips">
+                    <label class="vf-choice"><input type="radio" name="stayingSuggest" value="Yes, please send some"><span>Yes, please send some</span></label>
+                    <label class="vf-choice"><input type="radio" name="stayingSuggest" value="No, I have it handled"><span>No, I have it handled</span></label>
+                    <label class="vf-choice"><input type="radio" name="stayingSuggest" value="Not sure yet"><span>Not sure yet</span></label>
+                  </div>
+                </div>
+                <div class="vf-field vf-full" data-field="hotel" data-show-if="stayingSuggest:!Yes, please send some">
+                  <label class="vf-label" for="vf-hotel">Where will you be staying?<span class="vf-opt">Hotel name</span></label>
+                  <input class="vf-input" id="vf-hotel" name="hotel" type="text" placeholder="e.g. Hilton Garden Inn Milwaukee Northwest">
+                </div>
+                <div class="vf-field vf-full" data-field="travelNotes">
+                  <label class="vf-label" for="vf-travelNotes">Anything else about your travel we should know?<span class="vf-opt">Optional</span></label>
+                  <textarea class="vf-input" id="vf-travelNotes" name="travelNotes"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP: Getting you here -->
+            <div class="vf-step" data-step="arrival" data-label="Arrival">
+              <div class="vf-step-eyebrow">Step <span class="vf-stepno"></span></div>
+              <h3 class="vf-step-title">Getting you here</h3>
+              <p class="vf-step-sub">So we can reserve you a close spot and have someone waiting for you.</p>
+              <div class="vf-grid">
+                <div class="vf-field vf-full" data-field="arriving">
+                  <span class="vf-label">How are you arriving at church?<span class="vf-req">*</span></span>
+                  <div class="vf-choices">
+                    <label class="vf-choice"><input type="radio" name="arriving" value="Driving myself"><span>Driving myself</span></label>
+                    <label class="vf-choice"><input type="radio" name="arriving" value="Someone is driving me"><span>Someone is driving me</span></label>
+                    <label class="vf-choice"><input type="radio" name="arriving" value="Rideshare / Taxi"><span>Rideshare / Taxi</span></label>
+                    <label class="vf-choice"><input type="radio" name="arriving" value="Not sure yet"><span>Not sure yet</span></label>
+                  </div>
+                  <span class="vf-err">Please choose one.</span>
+                </div>
+                <div class="vf-reveal" data-show-if="arriving:Driving myself|Someone is driving me" hidden>
+                  <div class="vf-field" data-field="vehicle">
+                    <label class="vf-label" for="vf-vehicle">Vehicle make, model and color</label>
+                    <input class="vf-input" id="vf-vehicle" name="vehicle" type="text" placeholder="e.g. Silver Toyota Camry">
+                  </div>
+                  <div class="vf-field" data-field="plate">
+                    <label class="vf-label" for="vf-plate">License plate</label>
+                    <input class="vf-input" id="vf-plate" name="plate" type="text" placeholder="e.g. ABC-1234" style="text-transform:uppercase">
+                  </div>
+                  <span class="vf-hint vf-full">We’ll use this to hold a reserved spot near the entrance for you.</span>
+                </div>
+                <div class="vf-field" data-field="arriveTime">
+                  <label class="vf-label" for="vf-arriveTime">Estimated arrival time<span class="vf-opt">Optional</span></label>
+                  <input class="vf-input" id="vf-arriveTime" name="arriveTime" type="time">
+                  <span class="vf-hint" id="vf-time-hint"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP: Additional needs -->
+            <div class="vf-step" data-step="needs" data-label="Needs">
+              <div class="vf-step-eyebrow">Step <span class="vf-stepno"></span></div>
+              <h3 class="vf-step-title">Anything we should prepare?</h3>
+              <p class="vf-step-sub">Anything we should have ready in advance so nothing catches you, or us, off guard. All optional.</p>
+              <div class="vf-grid">
+                <div class="vf-field vf-full" data-field="accessibility">
+                  <label class="vf-label" for="vf-accessibility">Accessibility needs</label>
+                  <input class="vf-input" id="vf-accessibility" name="accessibility" type="text" placeholder="e.g. Wheelchair seating, hearing assistance">
+                </div>
+                <div class="vf-field vf-full" data-field="prayer">
+                  <label class="vf-label" for="vf-prayer">Anything we can be praying for you about?</label>
+                  <textarea class="vf-input" id="vf-prayer" name="prayer"></textarea>
+                </div>
+                <div class="vf-field vf-full" data-field="other">
+                  <label class="vf-label" for="vf-other">Anything else that would help us serve you well?</label>
+                  <textarea class="vf-input" id="vf-other" name="other"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP: Review -->
+            <div class="vf-step" data-step="review" data-label="Review">
+              <div class="vf-step-eyebrow">Last step</div>
+              <h3 class="vf-step-title">Look good?</h3>
+              <p class="vf-step-sub">Check your answers, then send them to our team.</p>
+              <div class="vf-review" id="vf-review"></div>
+            </div>
+          </div>
+
+          <div class="vf-nav">
+            <button type="button" class="vf-btn vf-btn-back" id="vf-back" hidden>&larr; Back</button>
+            <span class="vf-saved" id="vf-saved"></span>
+            <button type="submit" class="vf-btn vf-btn-primary" id="vf-next"><span class="vf-spin"></span><span id="vf-next-label">Continue</span></button>
+          </div>
+
+          <div class="vf-success" aria-live="polite">
+            <div class="vf-check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3 id="vf-success-title">We can’t wait to meet you!</h3>
+            <p id="vf-success-text">Thanks for letting us know you’re coming. A member of our team will reach out before your visit.</p>
+            <div class="vf-success-actions">
+              <a class="vf-btn vf-btn-primary" id="vf-cal" href="#" target="_blank" rel="noopener" hidden>Add to Google Calendar</a>
+              <button type="button" class="vf-btn vf-btn-ghost" id="vf-again">Submit another</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -1317,7 +1714,7 @@ footer{
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">Can I watch online instead? <span class="faq-q-icon">+</span></button>
-          <div class="faq-a"><p>Yes! We stream live at <a target="_top" href="https://www.evolvenation.org/home-2">evolvenation.org</a>  every Sunday at 10:30 AM and 12 PM. It's a great way to check us out before you visit in person — no signup needed.</p></div>
+          <div class="faq-a"><p>Yes! We stream live at <a target="_top" href="https://www.evolvenation.org/home-2">evolvenation.org</a>  every Sunday at 9 AM and 10:30 AM. It's a great way to check us out before you visit in person — no signup needed.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">Is there coffee? <span class="faq-q-icon">+</span></button>
@@ -1385,7 +1782,7 @@ const KB = {
     doors: ["8:45 AM", "10:00 AM", "11:30 AM"], // Doors open 15 minutes before each service
     length: "about 75 minutes",
     identical: true,
-    online: "Both live streamed at <a href=\"index.html\">evolvenation.org</a> — no signup required"
+    online: "9 AM and 10:30 AM services live streamed at <a href=\"index.html\">evolvenation.org</a> — no signup required"
   },
   parking: {
     cost: "Free",
@@ -1472,7 +1869,7 @@ function buildReply(msg) {
 
   // ── Online / Stream ──
   if (/\b(online|stream|live\s*stream|watch|virtual|remote|home|youtube|web)\b/.test(m)) {
-    return `Yes! We stream all three Sunday services live at <a href="https://www.evolvenation.org/home-2" target="_blank" style="color:var(--teal)">evolvenation.org</a> — 9 AM, 10:30 AM, and 12 PM. No signup or account needed. It's a great way to check us out before visiting in person!`;
+    return `Yes! We stream live every Sunday at <a href="https://www.evolvenation.org/home-2" target="_blank" style="color:var(--teal)">evolvenation.org</a> — 9 AM and 10:30 AM. No signup or account needed. It's a great way to check us out before visiting in person!`;
   }
 
   // ── Parking ──
@@ -1532,7 +1929,7 @@ function buildReply(msg) {
 
   // ── Worship ──
   if (/\b(worship|music|band|sing|singing|song|songs|contemporary|style|vibe|atmosphere)\b/.test(m)) {
-    return `Worship at Evolve is contemporary and live — a full band, high energy, with lyrics on screen. It runs about 20–25 minutes at the start of each service. Participate as much or as little as you'd like; there's truly no pressure. A lot of people just listen and take it in their first time.`;
+    return `Worship at Evolve is contemporary and live — a full band, high energy, with lyrics on screen. It runs about 20–25 minutes, right after the welcome and announcements. Participate as much or as little as you'd like; there's truly no pressure. A lot of people just listen and take it in their first time.`;
   }
 
   // ── Baptism ──
@@ -1557,7 +1954,7 @@ function buildReply(msg) {
 
   // ── What to expect ──
   if (/\b(expect|like|what happens|what.s it like|what is it like|tell me about|describe|overview)\b/.test(m)) {
-    return `Here's a quick snapshot: arrive early and grab a drink at TRU BRU (the coffee shop on site), then enjoy 20–25 minutes of live contemporary worship followed by a 35–40 minute message from Pastor Ken. The whole service is about 75 minutes. You won't be singled out or pressured in any way — just come and experience it. Evolve Kids is available for children at all services.`;
+    return `Here's a quick snapshot: arrive early and grab a drink at TRU BRU (the coffee shop on site), then the service opens with a welcome and announcements, followed by 20–25 minutes of live contemporary worship, communion, and a 35–40 minute message from Pastor Ken. The whole service is about 75 minutes. You won't be singled out or pressured in any way — just come and experience it. Evolve Kids is available for children at all services.`;
   }
 
   // ── Theology / Beliefs / Denomination ──
@@ -1799,6 +2196,397 @@ function animateCount(el, target, suffix = '') {
   };
   requestAnimationFrame(step);
 }
+
+// ══════════════════════════════════════════════════════════════════
+//  E-NATION VISIT FORM
+//  Answers are sent to the E-Nation Visit Form in Google Forms, so they
+//  land in that form's Responses tab (and its linked Sheet, if any).
+//  Each key below is the Google Forms "entry" id of one question; if a
+//  question is edited or re-created in Google Forms, update its id here.
+// ══════════════════════════════════════════════════════════════════
+const VISIT_FORM = {
+  googleFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfEz-Ssglagi-jKHuwew8tsRRBDFbob_oaYBXj-fD7_nnqFQQ/formResponse',
+  entries: {
+    name: 1888262227, phone: 1810600555, email: 1179135130,
+    visitDate: 550893502, service: 178564544, reasons: 919500840,
+    companions: 1735456781, kids: 767902408, howLong: 1006629609, outOfState: 1227857761,
+    from: 517490799, travelMode: 680173999, flight: 782722072, arriveDate: 1350914951,
+    departDate: 682429997, hotel: 1282767489, stayingSuggest: 1011208790, travelNotes: 38434747,
+    arriving: 69256763, vehicle: 59240919, plate: 447063477, arriveTime: 1257020703,
+    accessibility: 2027996479, prayer: 1536570960, other: 1273999461
+  },
+  draftKey: 'evolveENationVisitDraft'
+};
+
+(function initVisitForm() {
+  const form = document.getElementById('vf-form');
+  if (!form) return;
+  const $ = (sel, root = form) => root.querySelector(sel);
+  const $$ = (sel, root = form) => [...root.querySelectorAll(sel)];
+  const allSteps = $$('.vf-step');
+  const stepsNav = document.getElementById('vf-steps');
+  const backBtn = document.getElementById('vf-back');
+  const nextBtn = document.getElementById('vf-next');
+  const nextLabel = document.getElementById('vf-next-label');
+  const alertBox = document.getElementById('vf-alert');
+  const savedEl = document.getElementById('vf-saved');
+  const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let current = 0;
+
+  // ── values ──
+  function values() {
+    const v = {};
+    $$('input[name],textarea[name]').forEach(el => {
+      if (el.name === 'company') return;
+      if (el.type === 'checkbox') { (v[el.name] = v[el.name] || []); if (el.checked) v[el.name].push(el.value); }
+      else if (el.type === 'radio') { if (el.checked) v[el.name] = el.value; else if (!(el.name in v)) v[el.name] = ''; }
+      else v[el.name] = el.value.trim();
+    });
+    return v;
+  }
+  function setValues(v) {
+    $$('input[name],textarea[name]').forEach(el => {
+      if (!(el.name in v) || el.name === 'company') return;
+      if (el.type === 'checkbox') el.checked = (v[el.name] || []).includes(el.value);
+      else if (el.type === 'radio') el.checked = v[el.name] === el.value;
+      else el.value = v[el.name];
+    });
+  }
+
+  // ── conditional visibility: data-show-if="field:valueA|valueB" or "field:!value" ──
+  function isShown(el, v) {
+    const rule = el.dataset.showIf;
+    if (!rule) return true;
+    const i = rule.indexOf(':');
+    const key = rule.slice(0, i);
+    let want = rule.slice(i + 1);
+    const negate = want.startsWith('!');
+    if (negate) want = want.slice(1);
+    const opts = want.split('|');
+    const have = Array.isArray(v[key]) ? v[key] : [v[key] || ''];
+    const hit = have.some(x => opts.includes(x));
+    return negate ? !hit : hit;
+  }
+  const activeSteps = (v = values()) => allSteps.filter(s => isShown(s, v));
+
+  function refresh() {
+    const v = values();
+    $$('.vf-body [data-show-if]').forEach(el => {
+      if (el.classList.contains('vf-step')) return;
+      el.hidden = !isShown(el, v);
+    });
+    // Personal greeting once we know their first name
+    const first = (v.name || '').split(/\s+/)[0];
+    $$('.vf-hi').forEach(el => el.textContent = first ? `Great to meet you, ${first}!` : 'Great to meet you!');
+    updateDateHelpers(v);
+    renderNav();
+  }
+
+  // ── progress bar ──
+  function renderNav() {
+    const steps = activeSteps();
+    const cur = allSteps[current];
+    const idx = steps.indexOf(cur);
+    stepsNav.innerHTML = steps.map((s, i) =>
+      `<li class="${i < idx ? 'done' : i === idx ? 'current' : ''}"><span>${s.dataset.label}</span></li>`).join('');
+    steps.forEach((s, i) => { const n = $('.vf-stepno', s); if (n) n.textContent = `${i + 1} of ${steps.length}`; });
+    backBtn.hidden = idx <= 0;
+    nextLabel.textContent = cur.dataset.step === 'review' ? 'Send My Visit Info' : 'Continue';
+  }
+
+  function show(step, scroll = true) {
+    allSteps.forEach(s => s.classList.toggle('active', s === step));
+    current = allSteps.indexOf(step);
+    hideAlert();
+    if (step.dataset.step === 'review') buildReview();
+    renderNav();
+    if (scroll) {
+      const top = form.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // ── dates ──
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const pretty = s => parseISO(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+
+  function serviceDay(v) {
+    const r = $$('input[name="service"]').find(x => x.checked);
+    return r && r.dataset.day !== undefined ? Number(r.dataset.day) : null;
+  }
+
+  function updateDateHelpers(v) {
+    const minDay = iso(today());
+    ['visitDate', 'arriveDate', 'departDate'].forEach(n => form.elements[n].min = minDay);
+    form.elements.departDate.min = v.arriveDate || minDay;
+
+    // quick-pick chips: next 4 dates this service meets (Sundays by default)
+    const day = serviceDay(v);
+    const target = day === null ? 0 : day;
+    const chips = [];
+    const d = today();
+    while (chips.length < 4) {
+      if (d.getDay() === target) chips.push(iso(d));
+      d.setDate(d.getDate() + 1);
+    }
+    const qd = document.getElementById('vf-quickdates');
+    const key = chips.join();
+    if (qd.dataset.key !== key) {
+      qd.dataset.key = key;
+      qd.innerHTML = chips.map(c => `<button type="button" data-date="${c}">${parseISO(c).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</button>`).join('');
+    }
+    $$('button', qd).forEach(b => b.classList.toggle('on', b.dataset.date === v.visitDate));
+
+    // warn when the date's weekday doesn't match the chosen service
+    const hint = document.getElementById('vf-date-hint');
+    hint.className = 'vf-hint'; hint.textContent = '';
+    if (v.visitDate) {
+      const wd = parseISO(v.visitDate).getDay();
+      if (day !== null && wd !== day) {
+        hint.className = 'vf-hint warn';
+        hint.textContent = `Heads up: ${pretty(v.visitDate)} is a ${DAY_NAMES[wd]}, but ${v.service} meets on ${DAY_NAMES[day]}s.`;
+      } else {
+        hint.textContent = pretty(v.visitDate);
+      }
+    }
+
+    // arrival-time tip based on the chosen service
+    const tip = document.getElementById('vf-time-hint');
+    const m = /(\d{1,2}):(\d{2}) (AM|PM)/.exec(v.service || '');
+    if (m) {
+      let h = Number(m[1]) % 12 + (m[3] === 'PM' ? 12 : 0), min = Number(m[2]) - 20;
+      if (min < 0) { min += 60; h -= 1; }
+      const t = new Date(2000, 0, 1, h, min);
+      tip.textContent = `Tip: for the ${m[0]} service, aim for about ${t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.`;
+    } else tip.textContent = '';
+  }
+
+  document.getElementById('vf-quickdates').addEventListener('click', e => {
+    const b = e.target.closest('button[data-date]');
+    if (!b) return;
+    form.elements.visitDate.value = b.dataset.date;
+    clearInvalid(form.elements.visitDate);
+    onChange();
+  });
+
+  // ── validation ──
+  const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+  const phoneOk = s => s.replace(/\D/g, '').length >= 7;
+
+  function fieldError(name, v) {
+    const val = v[name];
+    switch (name) {
+      case 'name': return val.length < 2;
+      case 'phone': return !phoneOk(val);
+      case 'email': return !emailOk(val);
+      case 'service': case 'outOfState': case 'travelMode': case 'arriving': return !val;
+      case 'visitDate': case 'arriveDate': return !val;
+      case 'departDate': return !val || (v.arriveDate && val < v.arriveDate);
+      case 'reasons': return !val.length;
+      case 'reasonOther': return !val;
+      case 'from': return !val;
+    }
+    return false;
+  }
+  const REQUIRED = ['name', 'phone', 'email', 'service', 'visitDate', 'reasons', 'reasonOther', 'outOfState',
+                    'from', 'travelMode', 'arriveDate', 'departDate', 'arriving'];
+
+  function validateStep(step) {
+    const v = values();
+    let first = null;
+    $$('[data-field]', step).forEach(f => {
+      const name = f.dataset.field;
+      if (!REQUIRED.includes(name) || f.hidden || f.closest('[hidden]')) { f.classList.remove('invalid'); return; }
+      const bad = fieldError(name, v);
+      f.classList.toggle('invalid', bad);
+      if (bad && !first) first = f;
+    });
+    if (first) {
+      const el = $('input,textarea', first);
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (el && el.type !== 'radio' && el.type !== 'checkbox') setTimeout(() => el.focus({ preventScroll: true }), 300);
+    }
+    return !first;
+  }
+  function clearInvalid(el) {
+    const f = el.closest('[data-field]');
+    if (f && f.classList.contains('invalid') && !fieldError(f.dataset.field, values())) f.classList.remove('invalid');
+  }
+
+  // ── draft saving (this device only) ──
+  let saveTimer;
+  function saveDraft() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(VISIT_FORM.draftKey, JSON.stringify({ v: values(), step: allSteps[current].dataset.step, t: Date.now() }));
+        savedEl.innerHTML = 'Progress saved on this device <button type="button" id="vf-clear">Start over</button>';
+      } catch (e) { /* storage blocked (e.g. private mode): the form still works */ }
+    }, 400);
+  }
+  function clearDraft() { try { localStorage.removeItem(VISIT_FORM.draftKey); } catch (e) {} savedEl.textContent = ''; }
+  savedEl.addEventListener('click', e => {
+    if (e.target.id !== 'vf-clear') return;
+    form.reset(); clearDraft();
+    $$('.invalid').forEach(f => f.classList.remove('invalid'));
+    refresh(); show(allSteps[0]);
+  });
+
+  // ── review ──
+  const LABELS = {
+    name: 'Name', phone: 'Phone', email: 'Email', service: 'Service', visitDate: 'Visit date', reasons: 'What brings you',
+    howLong: 'Part of E-Nation', companions: 'Traveling with', kids: 'Children / teens', outOfState: 'Out of state',
+    from: 'Traveling from', travelMode: 'Getting here by', flight: 'Flight info', arriveDate: 'Arriving', departDate: 'Departing',
+    stayingSuggest: 'Lodging suggestions', hotel: 'Staying at', travelNotes: 'Travel notes',
+    arriving: 'Arriving at church', vehicle: 'Vehicle', plate: 'License plate', arriveTime: 'Arrival time',
+    accessibility: 'Accessibility', prayer: 'Prayer', other: 'Anything else'
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function display(name, v) {
+    const val = v[name];
+    if (name === 'reasons') return val.map(r => r === '__other__' ? (v.reasonOther || 'Other') : r).join(', ');
+    if (/Date$/.test(name) && val) return pretty(val);
+    if (name === 'arriveTime' && val) { const [h, m] = val.split(':'); return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+    if (name === 'plate') return val.toUpperCase();
+    return val;
+  }
+  function buildReview() {
+    const v = values();
+    const html = activeSteps(v).filter(s => s.dataset.step !== 'review').map(s => {
+      const rows = $$('[data-field]', s)
+        .filter(f => f.dataset.field in LABELS && !f.hidden && !f.closest('[hidden]'))
+        .map(f => f.dataset.field)
+        .filter(n => { const x = v[n]; return Array.isArray(x) ? x.length : x; })
+        .map(n => `<dt>${LABELS[n]}</dt><dd>${esc(display(n, v))}</dd>`).join('');
+      return `<div class="vf-review-group"><h4>${s.dataset.label}<button type="button" data-goto="${s.dataset.step}">Edit</button></h4>${rows ? `<dl>${rows}</dl>` : '<dl><dt>Nothing added</dt><dd></dd></dl>'}</div>`;
+    }).join('');
+    document.getElementById('vf-review').innerHTML = html;
+  }
+  document.getElementById('vf-review').addEventListener('click', e => {
+    const b = e.target.closest('[data-goto]');
+    if (b) show(allSteps.find(s => s.dataset.step === b.dataset.goto));
+  });
+
+  // ── send to Google Forms ──
+  function buildPayload(v) {
+    const E = VISIT_FORM.entries, p = new URLSearchParams();
+    const put = (k, val) => { if (val) p.append(`entry.${E[k]}`, val); };
+    const putDate = (k, val) => { if (!val) return; const [y, m, d] = val.split('-'); p.append(`entry.${E[k]}_year`, y); p.append(`entry.${E[k]}_month`, String(+m)); p.append(`entry.${E[k]}_day`, String(+d)); };
+    const outOfState = v.outOfState === 'Yes';
+
+    put('name', v.name); put('phone', v.phone); put('email', v.email);
+    putDate('visitDate', v.visitDate); put('service', v.service);
+    v.reasons.forEach(r => {
+      if (r === '__other__') { p.append(`entry.${E.reasons}`, '__other_option__'); p.append(`entry.${E.reasons}.other_option_response`, v.reasonOther); }
+      else p.append(`entry.${E.reasons}`, r);
+    });
+    put('companions', v.companions); put('kids', v.kids); put('howLong', v.howLong); put('outOfState', v.outOfState);
+    if (outOfState) {
+      put('from', v.from); put('travelMode', v.travelMode);
+      if (v.travelMode === 'Flying') put('flight', v.flight);
+      putDate('arriveDate', v.arriveDate); putDate('departDate', v.departDate);
+      put('stayingSuggest', v.stayingSuggest);
+      if (v.stayingSuggest !== 'Yes, please send some') put('hotel', v.hotel);
+      put('travelNotes', v.travelNotes);
+    }
+    put('arriving', v.arriving);
+    if (/Driving myself|Someone is driving me/.test(v.arriving)) { put('vehicle', v.vehicle); put('plate', v.plate.toUpperCase()); }
+    if (v.arriveTime) { const [h, m] = v.arriveTime.split(':'); p.append(`entry.${E.arriveTime}_hour`, h); p.append(`entry.${E.arriveTime}_minute`, m); }
+    put('accessibility', v.accessibility); put('prayer', v.prayer); put('other', v.other);
+    // Google Forms pages: 0 = about/visit, 1 = travel (out of state only), 2 = getting here, 3 = needs
+    p.append('pageHistory', outOfState ? '0,1,2,3' : '0,2,3');
+    return p;
+  }
+
+  async function submitVisit() {
+    const v = values();
+    if (form.elements.company.value) { finish(v); return; } // bot filled the honeypot: pretend success, send nothing
+    nextBtn.disabled = true; nextBtn.classList.add('loading'); nextLabel.textContent = 'Sending…';
+    try {
+      // Google Forms doesn't allow reading the reply from another site ("no-cors"),
+      // so a network error is the only failure we can detect here.
+      await fetch(VISIT_FORM.googleFormUrl, { method: 'POST', mode: 'no-cors', body: buildPayload(v) });
+      clearDraft();
+      finish(v);
+    } catch (err) {
+      showAlert('We couldn’t send your form. Please check your connection and try again, or email us at <a href="mailto:info@evolvenation.org">info@evolvenation.org</a>.');
+    } finally {
+      nextBtn.disabled = false; nextBtn.classList.remove('loading'); renderNav();
+    }
+  }
+
+  function finish(v) {
+    const first = (v.name || '').split(/\s+/)[0];
+    document.getElementById('vf-success-title').textContent = first ? `See you soon, ${first}!` : 'We can’t wait to meet you!';
+    const when = v.visitDate ? ` on ${pretty(v.visitDate)}` : '';
+    const svc = v.service && v.service !== 'Not sure yet' ? ` for the ${v.service} service` : '';
+    document.getElementById('vf-success-text').textContent =
+      `Thanks for letting us know you’re coming${when}${svc}. A member of our team will reach out before your visit to help you feel right at home.`;
+    const cal = document.getElementById('vf-cal');
+    const m = /(\d{1,2}):(\d{2}) (AM|PM)/.exec(v.service || '');
+    if (v.visitDate && m) {
+      const start = parseISO(v.visitDate);
+      start.setHours(Number(m[1]) % 12 + (m[3] === 'PM' ? 12 : 0), Number(m[2]));
+      const end = new Date(start.getTime() + 75 * 60000);
+      const f = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+        + '&text=' + encodeURIComponent('My visit to Evolve Church')
+        + `&dates=${f(start)}/${f(end)}`
+        + '&location=' + encodeURIComponent('6550 N 76th St, Milwaukee, WI 53223')
+        + '&details=' + encodeURIComponent(`${v.service}. We can't wait to meet you face to face!`);
+      cal.hidden = false;
+    } else cal.hidden = true;
+    form.classList.add('done');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('vf-again').addEventListener('click', () => {
+    form.reset(); form.classList.remove('done'); refresh(); show(allSteps[0]);
+  });
+
+  function showAlert(html) { alertBox.innerHTML = html; alertBox.classList.add('show'); }
+  function hideAlert() { alertBox.classList.remove('show'); }
+
+  // ── navigation ──
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const step = allSteps[current];
+    if (!validateStep(step)) return;
+    if (step.dataset.step === 'review') { submitVisit(); return; }
+    const steps = activeSteps();
+    show(steps[steps.indexOf(step) + 1]);
+    saveDraft();
+  });
+  backBtn.addEventListener('click', () => {
+    const steps = activeSteps();
+    const i = steps.indexOf(allSteps[current]);
+    if (i > 0) show(steps[i - 1]);
+  });
+
+  function onChange(e) {
+    if (e && e.target) clearInvalid(e.target);
+    refresh();
+    saveDraft();
+  }
+  form.addEventListener('input', onChange);
+  form.addEventListener('change', onChange);
+
+  // ── restore a saved draft ──
+  let startStep = allSteps[0];
+  try {
+    const saved = JSON.parse(localStorage.getItem(VISIT_FORM.draftKey) || 'null');
+    if (saved && Date.now() - saved.t < 30 * 864e5) {
+      setValues(saved.v);
+      const s = activeSteps().find(x => x.dataset.step === saved.step);
+      if (s) startStep = s;
+      savedEl.innerHTML = 'Welcome back! We kept your answers. <button type="button" id="vf-clear">Start over</button>';
+    }
+  } catch (e) {}
+  refresh();
+  show(startStep, false);
+})();
 
 // ─── IFRAME HEIGHT REPORTER ──────────────────────────────────────
 // Tells the parent TCC page how tall this content is so the iframe

@@ -42,6 +42,7 @@ SERVICE TIMES (every Sunday, three identical services):
 - 10:30 AM — General service
 - 12:00 PM — Noon service
 Each service runs approximately 75 minutes with the same worship and message.
+ONLINE: The 9:00 AM and 10:30 AM services are streamed live at evolvenation.org (no signup needed).
 
 PARKING & ARRIVAL:
 - Free on-site parking with a parking team to guide you
@@ -77,9 +78,11 @@ COMMUNION: Celebrated regularly during services. Open communion — all are welc
 FIRST VISIT EXPERIENCE (in order):
 1. Parking & Welcome — greeted by parking team, then door greeters
 2. TRU BRU — a coffee shop on site. It is independently run and NOT part of Evolve Church; drinks are purchased there (coffee is not free)
-3. Worship — 20–25 minutes of live contemporary music
-4. Message — relevant, practical teaching from Scripture (~35–40 min)
-5. Connect Table — after service; meet the team, ask questions, get connected
+3. Welcome & Announcements — the service opens here
+4. Worship — 20–25 minutes of live contemporary music
+5. Communion
+6. Message — relevant, practical teaching from Scripture (~35–40 min)
+7. After Service / Connect Table — meet the team, ask questions, get connected
 
 MENS MINISTRY — The Cave of a Thousand Men:
 A brotherhood built on authentic faith, accountability, and purpose. Men gather to grow together and be real with each other. For meeting times, visit evolvenation.org or ask at the Connect Table.
