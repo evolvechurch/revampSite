@@ -928,6 +928,34 @@ footer{
 .hero .hero-content h1 .h1-line{color:#fff !important}
 .hero .hero-content h1 em{color:#dff7fc !important}
 
+/* ══ HERO: CLEAR THE CHURCH-SITE MENU ON EVERY SCREEN ══
+   The church site lays its black menu bar (about 90px tall) over the top of
+   this page. Centering the hero in 100vh put the headline under that bar on
+   short laptop screens, so the hero now always keeps that strip clear and
+   sizes the headline by screen height as well as width. */
+.hero{
+  box-sizing:border-box;
+  min-height:100vh;min-height:100svh;
+  padding:clamp(112px,16vh,160px) 0 clamp(72px,10vh,104px);
+}
+.hero h1{font-size:clamp(2rem,min(8vw,10.5vh),5.5rem)}
+.hero-content::before{margin-bottom:clamp(14px,3vh,28px)}
+.hero-tagline{margin-top:clamp(12px,2.4vh,20px)}
+.hero-actions{margin-top:clamp(24px,5vh,44px)}
+.hero-stats{margin-top:clamp(32px,7vh,72px)}
+@media (max-height:760px){
+  .hero-stats{display:none}
+}
+@media (max-height:620px){
+  .hero-scroll{display:none}
+  .hero{padding-bottom:40px}
+}
+@media (max-width:560px){
+  .hero h1 .h1-line{white-space:normal}
+  .hero-actions{gap:12px}
+  .hero-actions a{flex:1 1 100%;justify-content:center}
+}
+
 /* ══ E-NATION VISIT FORM ══ */
 .vf-section{background:linear-gradient(180deg,var(--white) 0%,var(--off) 100%)}
 .vf-layout{display:grid;grid-template-columns:.9fr 1.4fr;gap:64px;align-items:start}
@@ -2606,7 +2634,7 @@ if (typeof ResizeObserver !== 'undefined') {
 
 
 <div id="evolve-footer-mount"></div>
-<script src="evolveFooter.js?v=20261206"></script>
+<script src="evolveFooter.js?v=20261211"></script>
 
 </body>
 </html>

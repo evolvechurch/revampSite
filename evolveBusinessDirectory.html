@@ -698,6 +698,8 @@ body {
   </div>
 </div>
 
+<div id="evolve-footer-mount"></div>
+
 <script>
 const BUSINESSES = [
   {
@@ -2242,3 +2244,5 @@ window.addEventListener('load', sendHeight);
 window.addEventListener('resize', sendHeight);
 new ResizeObserver(sendHeight).observe(document.body);
 </script>
+<!-- shared site footer: loads after sendHeight() so it can report the new height -->
+<script src="evolveFooter.js?v=20261211"></script>

@@ -1128,6 +1128,128 @@ html.eb-no-scroll body {
 .eb-modal-head :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .eb-modal-head [class*="pills"] > *,.eb-modal-head [class*="pill"]:not([class*="pills"]),.eb-modal-head [class*="chip"]:not([class*="chips"]),.eb-modal-head [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .eb-modal-head :is(a,button)[class*="ghost"],.eb-modal-head :is(a,button)[class*="outline"],.eb-modal-head :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== 12/11 review: full-bleed page, richer blue, a few modern touches ===== */
+
+/* Fill the whole frame: no default 8px body margin letting the church
+   site's black background show around the edges or below short content. */
+html, body { margin: 0; padding: 0; min-height: 100%; background: #ffffff; }
+.eb-wrap { min-height: 100vh; overflow-x: hidden; }
+
+/* Hero: saturated teal instead of a grey-slate wash. The photo is blended by
+   luminosity so it reads as texture in the blue rather than fogging it. */
+.eb-hero {
+  background:
+    radial-gradient(110% 85% at 12% 0%, rgba(110,214,235,0.55) 0%, transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(12,72,92,0.55) 0%, transparent 60%),
+    linear-gradient(135deg, #34aecb 0%, #1e6d84 58%, #17596d 100%) !important;
+  padding-top: clamp(124px, 14vw, 164px);
+  padding-bottom: clamp(96px, 12vw, 148px);
+  min-height: clamp(440px, 56vw, 640px);
+}
+.eb-hero-bg { opacity: 0.30; mix-blend-mode: luminosity; }
+.eb-hero::before {
+  background: linear-gradient(to bottom,
+    rgba(14,74,92,0.45) 0%,
+    rgba(30,109,132,0.30) 50%,
+    rgba(14,74,92,0.55) 100%);
+}
+.eb-hero::after {
+  content: '';
+  position: absolute;
+  width: clamp(280px, 45vw, 620px);
+  aspect-ratio: 1;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(223,247,252,0.18);
+  box-shadow: 0 0 0 clamp(28px, 4vw, 56px) rgba(223,247,252,0.04);
+  z-index: 1;
+  pointer-events: none;
+  animation: ebHalo 9s ease-in-out infinite;
+}
+@keyframes ebHalo {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: .9; }
+  50%      { transform: translate(-50%, -50%) scale(1.06); opacity: .55; }
+}
+.eb-hero-title { text-shadow: 0 6px 30px rgba(8,48,62,0.35); }
+.eb-hero-sub { font-weight: 400; text-shadow: 0 2px 14px rgba(8,48,62,0.55); }
+.eb-hero-eyebrow, .eb-hero-super { text-shadow: 0 2px 10px rgba(8,48,62,0.5); }
+
+/* Intro: a floating card that overlaps the bottom of the hero */
+.eb-intro {
+  background: transparent;
+  border-bottom: 0;
+  padding-top: 0;
+  padding-bottom: clamp(16px, 3vw, 28px);
+  margin-top: clamp(-72px, -6vw, -44px);
+  position: relative;
+  z-index: 3;
+}
+.eb-intro-inner {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: clamp(26px, 4vw, 44px) clamp(22px, 4vw, 52px);
+  box-shadow: 0 24px 60px rgba(14,62,78,0.16), 0 2px 6px rgba(14,62,78,0.06);
+  border-top: 4px solid #42B9D2;
+}
+
+/* One consistent light teal for tinted sections (was a lavender blue) */
+.eb-accordion-section { background: #eef8fb; }
+.eb-accordion { border-color: rgba(30,109,132,0.14); box-shadow: 0 10px 30px rgba(14,62,78,0.06); }
+.eb-accordion-item { border-bottom-color: rgba(30,109,132,0.10); }
+.eb-accordion-trigger:hover { background: rgba(66,185,210,0.06); }
+
+/* Belief cards: softer, rounder, with a teal number chip */
+.eb-belief-card {
+  border-color: rgba(30,109,132,0.12);
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(14,62,78,0.04);
+}
+.eb-belief-card:hover {
+  border-color: rgba(66,185,210,0.45);
+  box-shadow: 0 18px 44px rgba(14,62,78,0.12);
+}
+.eb-belief-num {
+  display: inline-block;
+  opacity: 1;
+  color: #1e6d84;
+  background: rgba(66,185,210,0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.eb-belief-card .eb-scripture { border-top-color: rgba(30,109,132,0.12); }
+
+/* Mission / Vision / Passion banner: same treatment as the hero */
+.eb-image-banner {
+  background: linear-gradient(135deg, #34aecb 0%, #1e6d84 60%, #17596d 100%) !important;
+}
+.eb-image-banner-bg { opacity: 0.38; mix-blend-mode: luminosity; }
+.eb-image-banner-overlay {
+  background: linear-gradient(135deg, rgba(30,109,132,0.25) 0%, rgba(14,74,92,0.65) 100%);
+}
+
+/* Culture values: glassy tiles */
+.eb-values-section {
+  background:
+    radial-gradient(80% 60% at 0% 0%, rgba(110,214,235,0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #34aecb 0%, #1e6d84 60%, #17596d 100%) !important;
+}
+.eb-value-item {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.18);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+}
+.eb-value-item:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.40);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-hero::after { animation: none; }
+}
 </style>
 
 <div class="eb-wrap">
@@ -1552,7 +1674,7 @@ html.eb-no-scroll body {
 </div>
 
 <div id="evolve-footer-mount"></div>
-<script src="evolveFooter.js?v=20261206"></script>
+<script src="evolveFooter.js?v=20261211"></script>
 
 <script>
 // --- IFRAME HEIGHT REPORTER ---

@@ -68,18 +68,53 @@
     animation:rise .9s ease backwards;
   }
   .eyebrow{
-    display:block;
+    display:inline-flex;
+    align-items:center;
+    gap:clamp(.6rem, 1.6vw, 1rem);
     font-family:'Montserrat', sans-serif;
     font-weight:600;
-    font-size:.72rem;
-    letter-spacing:.34em;
+    font-size:clamp(.9rem, 1.5vw, 1.2rem);
+    letter-spacing:.3em;
     text-transform:uppercase;
     color:#dff7fc;
   }
+  /* the words shimmer: a light sweep runs across them every few seconds */
+  .eyebrow .ew{
+    background:linear-gradient(100deg, #dff7fc 0%, #dff7fc 40%, #ffffff 50%, #8ee0f2 56%, #dff7fc 64%, #dff7fc 100%);
+    background-size:250% 100%;
+    background-position:100% 0;
+    -webkit-background-clip:text;
+            background-clip:text;
+    color:transparent;
+    text-shadow:0 0 18px rgba(142,224,242,0.25);
+    animation:shimmer 5s 1.4s ease-in-out infinite;
+  }
+  .eyebrow .dot{
+    width:.38em; height:.38em;
+    border-radius:50%;
+    background:#8ee0f2;
+    box-shadow:0 0 0 0 rgba(142,224,242,0.6);
+    animation:beat 2.4s 1s ease-out infinite;
+  }
+  /* thin lines grow out from both sides */
+  .eyebrow::before,
+  .eyebrow::after{
+    content:"";
+    width:clamp(26px, 5vw, 64px);
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(223,247,252,0.85));
+    transform-origin:right;
+    animation:line 1.1s .5s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .eyebrow::after{
+    background:linear-gradient(90deg, rgba(223,247,252,0.85), transparent);
+    transform-origin:left;
+  }
   .tagline{
-    margin:.5rem 0 0;
-    font-size:1rem;
+    margin:.6rem 0 0;
+    font-size:clamp(1rem, 1.4vw, 1.12rem);
     color:var(--ink-dim);
+    animation:rise .9s .25s ease backwards;
   }
 
   .foot{
@@ -203,6 +238,9 @@
   @keyframes ping{ from{ transform:scale(1); opacity:.75; } to{ transform:scale(1.7); opacity:0; } }
   @keyframes fade{ from{ opacity:0; } }
   @keyframes rise{ from{ opacity:0; transform:translateY(-10px); } }
+  @keyframes shimmer{ 0%{ background-position:100% 0; } 45%,100%{ background-position:0 0; } }
+  @keyframes beat{ 0%{ box-shadow:0 0 0 0 rgba(142,224,242,0.6); } 70%,100%{ box-shadow:0 0 0 .7em rgba(142,224,242,0); } }
+  @keyframes line{ from{ transform:scaleX(0); opacity:0; } }
 
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{ animation:none !important; transition:none !important; }
@@ -210,6 +248,8 @@
 
   @media (max-width:600px){
     :root{ --w:94vw; }
+    .eyebrow{ letter-spacing:.22em; }
+    .eyebrow::before, .eyebrow::after{ display:none; }
     .desc{ display:none; }          /* no room for the sentences at phone size */
     .name{ font-size:46px; }
   }
@@ -221,7 +261,7 @@
   <div class="bg" aria-hidden="true"></div>
 
   <header class="brand">
-    <span class="eyebrow">Evolve Nation &middot; Milwaukee</span>
+    <span class="eyebrow"><span class="ew">Evolve Nation</span><span class="dot" aria-hidden="true"></span><span class="ew">Milwaukee</span></span>
     <p class="tagline">Choose where you'd like to begin.</p>
   </header>
 
@@ -282,7 +322,7 @@
         </g>
 
         <!-- GIVE, in the open center -->
-        <a class="give" href="https://pushpay.com/g/evolvenation?fnd=5AdLKlwoRKROWeb1iQq-AQ&amp;r=No&amp;lang=en&amp;src=qrcode" target="_top" aria-label="Give online">
+        <a class="give" href="https://www.evolvenation.org/giving" target="_top" aria-label="Give">
           <circle class="halo2" cx="500" cy="380" r="138"/>
           <circle class="halo1" cx="500" cy="380" r="124"/>
           <circle class="ping"  cx="500" cy="380" r="112"/>

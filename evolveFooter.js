@@ -37,7 +37,9 @@
       ".ef-in .ef-reveal:nth-child(3){transition-delay:.16s;}" +
       ".ef-in .ef-reveal:nth-child(4){transition-delay:.24s;}" +
 
-      ".ef-logo{display:inline-block;height:60px;width:auto;margin:0 0 18px;}" +
+      ".ef-logo-link{display:inline-block;transition:transform .25s ease,opacity .25s ease;}" +
+      ".ef-logo-link:hover{transform:translateY(-2px);opacity:.9;}" +
+      ".ef-logo{display:block;height:60px;width:auto;margin:0 0 18px;}" +
 
       ".ef-addr{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.88);margin:0 0 22px;}" +
       ".ef-addr a{color:rgba(255,255,255,0.88);transition:color .2s ease;}" +
@@ -102,7 +104,9 @@
         '<div class="ef-grid">' +
 
           '<div class="ef-col ef-reveal">' +
-            '<img class="ef-logo" src="https://media.thechurchcoassets.com/accounts/5782/fc5e70e2-1d2d-4702-9d85-16fc7fc33efd-imported-asset__largepreview__.webp" alt="Evolve Church">' +
+            '<a class="ef-logo-link" href="https://www.evolvenation.org/home-2" target="' + TOP + '" aria-label="Evolve Church home">' +
+              '<img class="ef-logo" src="https://media.thechurchcoassets.com/accounts/5782/fc5e70e2-1d2d-4702-9d85-16fc7fc33efd-imported-asset__largepreview__.webp" alt="Evolve Church">' +
+            '</a>' +
             '<p class="ef-addr">' +
               '6550 N 76th St<br>Milwaukee, WI 53223<br>' +
               '<a href="tel:4145104131">414-510-4131</a><br>' +
