@@ -19,7 +19,7 @@
     style.textContent =
       "@import url('https://fonts.googleapis.com/css2?family=Dynalight&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap');" +
 
-      ".ef-footer{position:relative;font-family:'Barlow',sans-serif;background:#1e6d84;color:#ffffff;padding:72px 24px 0;overflow:hidden;width:100%;box-sizing:border-box;}" +
+      ".ef-footer{position:relative;font-family:'Barlow',sans-serif;line-height:normal;text-align:left;background:#1e6d84;color:#ffffff;padding:72px 24px 0;overflow:hidden;width:100%;box-sizing:border-box;}" +
       ".ef-footer *{box-sizing:border-box;}" +
       ".ef-footer a{text-decoration:none;}" +
 
