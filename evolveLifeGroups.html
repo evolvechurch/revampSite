@@ -845,6 +845,11 @@
       .cards-grid { grid-template-columns: 1fr; }
       .stats-inner { gap: 1rem; }
       .results-label { display: none; }
+      /* Long titles ("Life Groups for Multicultural") can't fit on one line
+         at phone widths; nowrap pushed the page ~120px wider than the screen. */
+      .section-head { flex-wrap: wrap; gap: .4rem .8rem; }
+      .section-title { white-space: normal; min-width: 0; }
+      .section-rule { display: none; }
     }
   
 /* ===== Get Connected scheme: hero / call-to-action bands ===== */
