@@ -1,9 +1,16 @@
+<!DOCTYPE html>
 <!-- Evolve Church — Grieving Ministry ("Have You Lost Someone?")
      TCC Custom HTML fragment. No html/body wrappers, no fixed/sticky, no 100vh.
      Global sendHeight() reports iframe height and is shared with evolveFooter.js. -->
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Page base: the page loads full-screen inside TCC's iframe. Without these the
+   browser's default 8px body margin and transparent canvas let the TCC page
+   behind the iframe show through around the edges. */
+html,body{margin:0;padding:0;background:#ffffff;}
+body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
 
 .egm-root{
   --teal:#42B9D2;
@@ -58,13 +65,13 @@
     radial-gradient(900px 500px at 22% 40%, rgba(14,62,78,0.3), transparent 70%),
     linear-gradient(180deg, rgba(14,62,78,0.55) 0%, rgba(14,62,78,0.35) 40%, rgba(14,62,78,0.92) 100%);
 }
-.egm-hero__inner{position:relative;padding:0 0 64px;width:100%;}
+.egm-hero__inner{position:relative;padding-bottom:64px;width:100%;}
 .egm-eyebrow{
   font-family:var(--font-display);
   text-transform:uppercase;
-  letter-spacing:.42em;
+  letter-spacing:4px;
   font-weight:600;
-  font-size:.86rem;
+  font-size:13px;
   color:#328da0;
   margin-bottom:14px;
   padding-left:4px;
@@ -72,7 +79,7 @@
 .egm-script{
   font-family:var(--font-accent);
   color:#328da0;
-  font-weight:300;
+  font-weight:400;
   font-size:clamp(2rem,6vw,3.4rem);
   line-height:1;
   display:block;
@@ -91,7 +98,7 @@
 }
 .egm-hero p{
   font-family:var(--font-body);
-  font-weight:300;
+  font-weight:400;
   color:#ffffff;
   font-size:clamp(1.02rem,2.1vw,1.28rem);
   max-width:52ch;
@@ -126,8 +133,8 @@
 .egm-section--tight{padding:56px 0;}
 .egm-kicker{
   font-family:var(--font-display);
-  text-transform:uppercase;letter-spacing:.34em;font-weight:600;
-  color:#328da0;font-size:.82rem;margin-bottom:16px;
+  text-transform:uppercase;letter-spacing:4px;font-weight:600;
+  color:#328da0;font-size:13px;margin-bottom:16px;
   display:flex;align-items:center;gap:14px;
 }
 .egm-kicker::before{content:"";width:34px;height:1px;background:var(--teal);opacity:.6;}
@@ -136,7 +143,7 @@
   font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.02;margin-bottom:20px;
 }
 .egm-lead{
-  font-family:var(--font-body);font-weight:300;color:#4a5d6a;
+  font-family:var(--font-body);font-weight:400;color:#4a5d6a;
   font-size:clamp(1.02rem,2vw,1.18rem);max-width:66ch;
 }
 
@@ -163,7 +170,7 @@
 @keyframes egmFlicker{0%,100%{opacity:.85;transform:scale(1);}45%{opacity:1;transform:scale(1.12);}70%{opacity:.9;transform:scale(.98);}}
 .egm-verse__stage{min-height:170px;display:flex;flex-direction:column;justify-content:center;}
 .egm-verse__text{
-  font-family:var(--font-body);font-weight:300;
+  font-family:var(--font-body);font-weight:400;
   font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.4;
   max-width:24ch;margin:0 auto 16px;
   transition:opacity .7s ease;
