@@ -1,6 +1,16 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
 <!-- Evolve Teens Page -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+  /* Page base: the page loads full-screen inside TCC's iframe. Without a doctype
+     and these rules the browser uses quirks mode, a default 8px body margin and a
+     transparent canvas, so the TCC page behind the iframe shows through around the
+     edges, and anything outside the page root falls back to Times New Roman. */
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { font-family: 'Open Sans', sans-serif; color: #1a2a34; -webkit-font-smoothing: antialiased; }
+
 
   #et-root {
     --teal: #42B9D2;
