@@ -51,7 +51,7 @@
       ".ef-social a:hover{background:#ffffff;color:#1e6d84;transform:translateY(-4px) rotate(-4deg);box-shadow:0 12px 24px rgba(7,30,38,0.28);}" +
       ".ef-social svg{width:19px;height:19px;}" +
 
-      ".ef-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;font-size:12.5px;color:#dff7fc;margin:0 0 18px;}" +
+      ".ef-col h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;font-size:12.5px;color:#dff7fc;margin:0 0 18px;}" +
       ".ef-col ul{list-style:none;margin:0;padding:0;}" +
       ".ef-col li{margin-bottom:12px;}" +
       ".ef-col a{position:relative;font-size:14.5px;color:rgba(255,255,255,0.9);transition:color .2s ease;}" +
@@ -76,6 +76,35 @@
     document.head.appendChild(style);
   }
 
+  /* ---- Sitewide accessibility: every page loads this file ---- */
+  if (!document.getElementById('evolve-a11y-styles')) {
+    var a11y = document.createElement('style');
+    a11y.id = 'evolve-a11y-styles';
+    var REVEALS = ':is(.reveal,.reveal-l,.reveal-r,.fade-in,.ec-reveal,.disc-reveal,.dt-reveal,.fw-reveal,.egm-reveal,.kd-reveal,.ng-reveal,.eb-reveal,.eb-reveal-left,.eb-reveal-right,.sw-reveal,.et-reveal,.vol-card)';
+    a11y.textContent =
+      /* keyboard focus ring: white + dark so it shows on any background */
+      ":focus-visible{outline:3px solid #ffffff !important;outline-offset:2px !important;box-shadow:0 0 0 7px #07141a !important;}" +
+      "@media (prefers-reduced-motion:reduce){" +
+        "*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important;}" +
+        REVEALS + "{opacity:1 !important;transform:none !important;}" +
+      "}" +
+      /* added below only if scroll reveals never fire */
+      "html.evolve-show-all " + REVEALS + "{opacity:1 !important;transform:none !important;}";
+    document.head.appendChild(a11y);
+
+    // Safety net: if something on screen is still invisible well after load,
+    // the reveal script did not run, so show everything.
+    var checkReveals = function () {
+      var stuck = Array.prototype.some.call(document.querySelectorAll(REVEALS), function (el) {
+        var b = el.getBoundingClientRect();
+        var mid = b.top + Math.min(b.height, window.innerHeight) / 2;
+        return b.height > 0 && mid > 0 && mid < window.innerHeight * 0.8 && getComputedStyle(el).opacity === '0';
+      });
+      if (stuck || !window.IntersectionObserver) document.documentElement.classList.add('evolve-show-all');
+    };
+    setTimeout(checkReveals, 3000);
+  }
+
   var year = new Date().getFullYear();
   var TOP = '_top'; // links break out of the iframe to the real TCC site
 
@@ -93,7 +122,7 @@
   };
 
   function icon(name, set) {
-    return '<svg viewBox="0 0 24 24" fill="currentColor">' + (set[name] || '') + '</svg>';
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">' + (set[name] || '') + '</svg>';
   }
 
   var html =
@@ -110,17 +139,17 @@
             '<p class="ef-addr">' +
               '6550 N 76th St<br>Milwaukee, WI 53223<br>' +
               '<a href="tel:4145104131">414-510-4131</a><br>' +
-              '<a href="mailto:info@evolvenation.org">info@evolvenation.org</a>' +
+              '<a href="mailto:connect@evolvenation.org">connect@evolvenation.org</a>' +
             '</p>' +
             '<div class="ef-social">' +
-              '<a href="https://facebook.com/evolvenation" target="_blank" rel="noopener" aria-label="Facebook">' + icon('facebook', ICONS) + '</a>' +
-              '<a href="https://instagram.com/evolvenation" target="_blank" rel="noopener" aria-label="Instagram">' + icon('instagram', ICONS) + '</a>' +
-              '<a href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener" aria-label="YouTube">' + icon('youtube', ICONS) + '</a>' +
+              '<a href="https://facebook.com/evolvenationmke" target="_blank" rel="noopener" aria-label="Evolve Church on Facebook (@evolvenationmke)">' + icon('facebook', ICONS) + '</a>' +
+              '<a href="https://instagram.com/evolvenationmke" target="_blank" rel="noopener" aria-label="Evolve Church on Instagram (@evolvenationmke)">' + icon('instagram', ICONS) + '</a>' +
+              '<a href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener" aria-label="Evolve Church on YouTube (@evolvenationmke)">' + icon('youtube', ICONS) + '</a>' +
             '</div>' +
           '</div>' +
 
           '<div class="ef-col ef-reveal">' +
-            '<h4>About</h4>' +
+            '<h2>About</h2>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/planyourvisit" target="' + TOP + '">Plan a Visit</a></li>' +
               '<li><a href="https://www.evolvenation.org/staff" target="' + TOP + '">Meet the Staff</a></li>' +
@@ -130,7 +159,7 @@
           '</div>' +
 
           '<div class="ef-col ef-reveal">' +
-            '<h4>Ministries</h4>' +
+            '<h2>Ministries</h2>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/evolve-kids-2" target="' + TOP + '">Kids</a></li>' +
               '<li><a href="https://www.evolvenation.org/evolve-teens-2" target="' + TOP + '">Teens</a></li>' +
@@ -143,7 +172,7 @@
           '</div>' +
 
           '<div class="ef-col ef-reveal">' +
-            '<h4>Get Involved</h4>' +
+            '<h2>Get Involved</h2>' +
             '<ul>' +
               '<li><a href="https://www.evolvenation.org/events-2" target="' + TOP + '">Events</a></li>' +
               '<li><a href="https://www.evolvenation.org/volunteer-2" target="' + TOP + '">Volunteer</a></li>' +
@@ -156,7 +185,7 @@
 
             
        '<div class="ef-actions">' +
-          '<a class="ef-action" href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener">' + icon('play', ACTION_ICONS) + ' Watch Online</a>' +
+          '<a class="ef-action" href="https://www.evolvenation.org/church-online" target="' + TOP + '">' + icon('play', ACTION_ICONS) + ' Watch Online</a>' +
           '<a class="ef-action" href="https://www.evolvenation.org/giving" target="' + TOP + '">' + icon('heart', ACTION_ICONS) + ' Give</a>' +
         /* ----    '<a class="ef-action ef-action--solid" href="https://www.evolvenation.org/planyourvisit" target="' + TOP + '">' + icon('pin', ACTION_ICONS) + ' Plan Your Visit</a>' +   ---- */
         /*----  '<a class="ef-action" href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener">' + icon('play', ACTION_ICONS) + ' Watch Online</a>' + -----*/

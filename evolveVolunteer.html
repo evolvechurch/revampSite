@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Volunteer – Evolve Nation</title>
+<title>Volunteer | Evolve Church</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Montserrat:wght@400;600;700;800&display=swap');
 
@@ -74,7 +74,7 @@ body {
   color: #dff7fc;
   letter-spacing: .2em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   opacity: 0;
   animation: fadeUp .7s .3s ease forwards;
 }
@@ -136,7 +136,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   opacity: .55;
   animation: fadeIn 1.2s 1.2s ease forwards;
   opacity: 0;
@@ -485,7 +485,7 @@ body {
 
   <div class="hero__content">
     <span class="hero__eyebrow">Be the Church</span>
-    <h1 class="hero__title">Volunteer<br><span>With Us</span></h1>
+    <h1 class="hero__title">Volunteer <br><span>With Us</span></h1>
     <p class="hero__sub">Your gifts, your story, your time all matter. Serving at Evolve is how we live out the Gospel and make God's love real for someone else.</p>
     <a href="#teams" class="hero__cta">
       Find your team
@@ -548,7 +548,7 @@ body {
   <div class="next-step">
     <span class="next-step__tag">Go Public</span>
     <h3 class="next-step__title">Baptism</h3>
-    <a href="/connect/baptism" class="next-step__link">
+    <a href="https://www.evolvenation.org/knowing-jesus" target="_top" class="next-step__link" aria-label="Learn more about baptism">
       Learn More
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
@@ -556,7 +556,7 @@ body {
   <div class="next-step">
     <span class="next-step__tag">Follow Jesus Together</span>
     <h3 class="next-step__title">Life Groups</h3>
-    <a href="/connect/life-groups" class="next-step__link">
+    <a href="https://www.evolvenation.org/life-groups" target="_top" class="next-step__link">
       Find a Group
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
@@ -564,7 +564,7 @@ body {
   <div class="next-step">
     <span class="next-step__tag">You're Not Alone</span>
     <h3 class="next-step__title">Plan Your Visit</h3>
-    <a href="/connect/plan-your-visit" class="next-step__link">
+    <a href="https://www.evolvenation.org/planyourvisit" target="_top" class="next-step__link">
       Get Ready
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
@@ -716,7 +716,7 @@ function buildCards(filter) {
       <div class="vol-card__body">
         <h3 class="vol-card__name">${team.name}</h3>
         <p class="vol-card__desc">${team.desc}</p>
-        <a href="${team.formUrl}" class="vol-card__btn">
+        <a href="${team.formUrl}" target="_blank" rel="noopener" class="vol-card__btn" aria-label="I'm interested in ${team.name}">
           I'm Interested
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -777,7 +777,7 @@ document.querySelectorAll('.js-count').forEach(el => statsObserver.observe(el));
 
 <!-- ══ FOOTER ══════════════════════════════════════════ -->
 <div id="evolve-footer-mount"></div>
-<script src="evolveFooter.js?v=20261213"></script>
+<script src="evolveFooter.js?v=20261227"></script>
 
 </body>
 </html>

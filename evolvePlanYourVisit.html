@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Plan Your Visit — Evolve Church</title>
+<title>Plan Your Visit | Evolve Church</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -592,7 +592,13 @@ footer{
 
 
 /* ══ 3-COLUMN TIME GRID ══ */
-.time-grid-3{grid-template-columns:repeat(3,1fr)!important}
+.time-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.time-grid-3 .tc-time{font-size:1.35rem;white-space:nowrap}
+.time-grid-3 .time-card-btn{padding:18px 12px}
+@media(max-width:640px){
+  .time-grid-3{grid-template-columns:1fr!important}
+  .time-grid-3 .tc-time{font-size:1.75rem}
+}
 .tc-meta{
   font-size:.82rem;color:var(--muted);font-style:normal;
   margin-bottom:20px;font-weight:300;
@@ -1099,7 +1105,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
     </div>
   </div>
   <div class="hero-content">
-    <h1><span class="h1-line">Plan Your Visit</span><span class="h1-line">Starts <em>Here</em></span></h1>
+    <h1><span class="h1-line">Plan Your Visit</span> <span class="h1-line">Starts <em>Here</em></span></h1>
     <p class="hero-tagline">We've thought of everything so you don't have to. Whether it's your first time or your hundredth — you belong at Evolve.</p>
     <div class="hero-actions">
       <a href="#planner" class="btn-hero">
@@ -1129,7 +1135,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
       <div class="planner-sidebar reveal-l">
         <div class="planner-intro">
           <div class="sec-label">Step by Step</div>
-          <h2 class="sec-h">Everything<br>You Need to<br><em>Know</em></h2>
+          <h2 class="sec-h">Everything <br>You Need to <br><em>Know</em></h2>
           <p class="sec-p" style="margin-top:16px">Tap each topic to get all the info you need — zero searching required.</p>
         </div>
         <div class="step-nav">
@@ -1269,7 +1275,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
     <div class="vf-layout">
       <div class="vf-intro reveal-l">
         <div class="sec-label">E-Nation Visit Form</div>
-        <h2 class="sec-h">From Online<br>to <em>In Person</em></h2>
+        <h2 class="sec-h">From Online <br>to <em>In Person</em></h2>
         <p class="vf-lead">We can’t wait to welcome our E-Nation family from online to in person!</p>
         <p class="vf-copy">If you’re part of <strong>E-Nation</strong> and planning a trip to Evolve Church, complete our <strong>E-Nation Visit Form</strong> before you arrive. This helps our team learn more about you, when you’re coming, who may be traveling with you, and how we can prepare to make your visit intentional and welcoming.</p>
         <p class="vf-copy">Whether it’s your first time visiting, you’re returning to Evolve, or you’re coming to be baptized, we want you to feel at home from the moment you arrive.</p>
@@ -1537,7 +1543,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
   <div class="sec-inner">
     <div class="expect-intro reveal">
       <div class="sec-label" style="justify-content:center">Your Visit</div>
-      <h2 class="sec-h">A Look Inside<br>Your <em>First Sunday</em></h2>
+      <h2 class="sec-h">A Look Inside <br>Your <em>First Sunday</em></h2>
       <p class="sec-p">From the parking lot to the final song — here's exactly what your morning looks like at Evolve.</p>
     </div>
     <div class="sunday-cards">
@@ -1582,7 +1588,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
   <div class="photo-break-overlay"></div>
   <div class="photo-break-content reveal">
     <div class="photo-break-eyebrow">This Is Evolve</div>
-    <h2 class="photo-break-title">A Community<br><span>Built for You</span></h2>
+    <h2 class="photo-break-title">A Community <br><span>Built for You</span></h2>
     <p class="photo-break-sub">Real people. Real faith. Every Sunday morning in Milwaukee — and you're always welcome.</p>
   </div>
 </div>
@@ -1593,7 +1599,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
     <div class="chat-layout">
       <div class="reveal-l">
         <div class="sec-label">Got Questions?</div>
-        <h2 class="sec-h light">Ask Anything.<br><em>Get Answers</em><br>Instantly.</h2>
+        <h2 class="sec-h light">Ask Anything. <br><em>Get Answers</em> <br>Instantly.</h2>
         <p class="sec-p light" style="margin-top:16px">Our AI assistant knows everything about Evolve. Tap a question below or type your own — no waiting, no phone calls.</p>
         <div class="chat-bubbles">
           <div class="chat-suggestion" onclick="sendSuggestion('What time are services?')">
@@ -1636,8 +1642,8 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
             <button class="qr-btn" onclick="sendSuggestion('Can I watch online?')">Watch Online</button>
           </div>
           <div class="chat-input-area">
-            <input class="chat-input" id="chat-input" type="text" placeholder="Type a question..." onkeydown="if(event.key==='Enter')sendMessage()"/>
-            <button class="chat-send" onclick="sendMessage()">
+            <input class="chat-input" id="chat-input" aria-label="Ask the Evolve Assistant a question" type="text" placeholder="Type a question..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+            <button class="chat-send" type="button" aria-label="Send question" onclick="sendMessage()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </button>
           </div>
@@ -1653,7 +1659,7 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
     <div class="kids-layout">
       <div class="reveal-l">
         <div class="sec-label">Evolve Kids</div>
-        <h2 class="sec-h light">They'll Look Forward<br>to <em>Sunday</em> Too</h2>
+        <h2 class="sec-h light">They'll Look Forward <br>to <em>Sunday</em> Too</h2>
         <p class="sec-p light" style="margin-top:16px">Evolve Kids is a world-class children's ministry built on the belief that kids can have a genuine encounter with God — in their own language.</p>
         <div class="kids-features">
           <div class="kf-item">
@@ -1714,10 +1720,10 @@ textarea.vf-input{min-height:92px;resize:vertical;line-height:1.6}
     <div class="faq-layout">
       <div class="faq-sticky reveal-l">
         <div class="sec-label">FAQs</div>
-        <h2 class="sec-h">Still<br>Have<br><em>Questions?</em></h2>
+        <h2 class="sec-h">Still <br>Have <br><em>Questions?</em></h2>
         <div class="faq-cta">
-          <a href="mailto:info@evolvenation.org" class="faq-cta-card">
-            <div class="fcc-text"><h4>Email Us</h4><p>info@evolvenation.org</p></div>
+          <a href="mailto:connect@evolvenation.org" class="faq-cta-card">
+            <div class="fcc-text"><h4>Email Us</h4><p>connect@evolvenation.org</p></div>
           </a>
           <a href="#chat" class="faq-cta-card">
             <div class="fcc-text"><h4>Ask Our AI</h4><p>Instant answers above</p></div>
@@ -1801,7 +1807,7 @@ const KB = {
     name: "Evolve Church",
     website: "evolvenation.org",
     location: "Milwaukee, WI",
-    email: "info@evolvenation.org",
+    email: "connect@evolvenation.org",
     phone: null,
     socials: "@evolvenation on Facebook, Instagram, YouTube, and Spotify"
   },
@@ -1834,7 +1840,7 @@ const KB = {
   },
   leadership: {
     leadPastor: "Pastor Ken",
-    note: "Evolve has a full pastoral and ministry leadership team alongside Pastor Ken. For a complete staff directory, visit <a href=\"evolveMeetTheStaff.html\">Meet the Staff</a> or email info@evolvenation.org."
+    note: "Evolve has a full pastoral and ministry leadership team alongside Pastor Ken. For a complete staff directory, visit <a href=\"evolveMeetTheStaff.html\">Meet the Staff</a> or email connect@evolvenation.org."
   },
   worship: {
     style: "Contemporary live band, high-energy, lyrics on screen",
@@ -1872,7 +1878,7 @@ const KB = {
   ],
   giving: "Via Pushpay (online), in-person offering, or text. Guests are never pressured to give.",
   prayer: "Submit a prayer request at evolvenation.org or speak to a team member after service.",
-  baptism: "Evolve practices believer's baptism. Talk to a team member or email info@evolvenation.org to learn more."
+  baptism: "Evolve practices believer's baptism. Talk to a team member or email connect@evolvenation.org to learn more."
 };
 
 function buildReply(msg) {
@@ -1880,7 +1886,7 @@ function buildReply(msg) {
   // Cave of a Thousand Men — Men's Ministry
   if (m.includes('cave') || m.includes("men's ministry") || m.includes('mens ministry') || (m.includes('men') && m.includes('group'))) {
     chatCtx.lastTopic = 'mensministry';
-    return '<strong>The Cave of a Thousand Men</strong> is Evolve\'s men\'s ministry — a brotherhood built on authentic faith, accountability, and purpose. It\'s a space for men to grow together and be real with each other. For meeting times and events, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or ask at the Connect Table after service.';
+    return '<strong>Cave of a Thousand Men</strong> is Evolve\'s men\'s ministry — a brotherhood built on authentic faith, accountability, and purpose. It\'s a space for men to grow together and be real with each other. For meeting times and events, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or ask at the Connect Table after service.';
   }
 
   // Women's Ministry
@@ -1927,7 +1933,7 @@ function buildReply(msg) {
 
   // ── Volunteer ──
   if (/\b(volunteer|serve|serving|team|ministry team|get involved|help out)\b/.test(m)) {
-    return `We'd love to have you serve at Evolve! There are volunteer opportunities across all of our ministry areas. The best way to get started is to stop by the <strong>Connect Table</strong> after any Sunday service, or reach out at <a href="mailto:info@evolvenation.org" style="color:var(--teal)">info@evolvenation.org</a>.`;
+    return `We'd love to have you serve at Evolve! There are volunteer opportunities across all of our ministry areas. The best way to get started is to stop by the <strong>Connect Table</strong> after any Sunday service, or reach out at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
   }
 
   // ── Dress code ──
@@ -1947,7 +1953,7 @@ function buildReply(msg) {
 
   // ── Pastors / Staff / Leadership ──
   if (/\b(pastor|pastors|staff|leader|leaders|leadership|who runs|team|who is|who.s in charge|minister|ministers)\b/.test(m)) {
-    return `Our lead pastor is <strong>Pastor Ken</strong>, who preaches every Sunday with practical, scripture-based messages designed for real life. Evolve also has a full team of pastors and ministry leaders across all departments. For a complete staff directory, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or email <a href="mailto:info@evolvenation.org" style="color:var(--teal)">info@evolvenation.org</a>.`;
+    return `Our lead pastor is <strong>Pastor Ken</strong>, who preaches every Sunday with practical, scripture-based messages designed for real life. Evolve also has a full team of pastors and ministry leaders across all departments. For a complete staff directory, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or email <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
   }
 
   // ── Message / Sermon / Preaching ──
@@ -1962,7 +1968,7 @@ function buildReply(msg) {
 
   // ── Baptism ──
   if (/\b(bapti|baptism|baptize|baptized|water)\b/.test(m)) {
-    return `Evolve practices <strong>believer's baptism</strong> — a public declaration of your faith in Jesus. If you're interested in being baptized or want to learn more, talk to one of our team members after service or email us at <a href="mailto:info@evolvenation.org" style="color:var(--teal)">info@evolvenation.org</a>.`;
+    return `Evolve practices <strong>believer's baptism</strong> — a public declaration of your faith in Jesus. If you're interested in being baptized or want to learn more, talk to one of our team members after service or email us at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
   }
 
   // ── Communion ──
@@ -1987,12 +1993,12 @@ function buildReply(msg) {
 
   // ── Theology / Beliefs / Denomination ──
   if (/\b(believe|beliefs|theology|doctrine|denominat|christian|non.?denom|faith|holy spirit|trinity|salvation|saved|born again)\b/.test(m)) {
-    return `Evolve is a <strong>non-denominational Christian church</strong>. We believe the Bible is the inspired Word of God, in the Trinity (Father, Son, and Holy Spirit), in salvation through faith in Jesus Christ, and in the gifts of the Holy Spirit. Baptism and communion are part of our practice. For deeper theological questions, our pastoral team would love to connect with you — email <a href="mailto:info@evolvenation.org" style="color:var(--teal)">info@evolvenation.org</a>.`;
+    return `Evolve is a <strong>non-denominational Christian church</strong>. We believe the Bible is the inspired Word of God, in the Trinity (Father, Son, and Holy Spirit), in salvation through faith in Jesus Christ, and in the gifts of the Holy Spirit. Baptism and communion are part of our practice. For deeper theological questions, our pastoral team would love to connect with you — email <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
   }
 
   // ── Contact / Email ──
   if (/\b(contact|reach|email|phone|call|get in touch|talk to someone)\b/.test(m)) {
-    return `The best way to reach us is by email at <a href="mailto:info@evolvenation.org" style="color:var(--teal)">info@evolvenation.org</a>. You can also connect with us on social media at <strong>@evolvenation</strong> on Facebook, Instagram, and YouTube, or visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> for more info.`;
+    return `The best way to reach us is by email at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>. You can also connect with us on social media at <strong>@evolvenation</strong> on Facebook, Instagram, and YouTube, or visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> for more info.`;
   }
 
   // ── Social Media ──
@@ -2016,7 +2022,7 @@ function buildReply(msg) {
   }
 
   // ── Default fallback ──
-  return `Great question! I want to make sure you get the right answer. For details on that, your best bet is to visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or email us directly at <a href="mailto:info@evolvenation.org" style="color:var(--teal)">info@evolvenation.org</a> — our team responds quickly and would love to help!`;
+  return `Great question! I want to make sure you get the right answer. For details on that, your best bet is to visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or email us directly at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a> — our team responds quickly and would love to help!`;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -2131,7 +2137,7 @@ async function sendMessage() {
     await addMsg(reply, true);
   } catch(e) {
     hideTyping();
-    await addMsg("Something went wrong — please try again or email us at <a href='mailto:info@evolvenation.org' style='color:var(--teal)'>info@evolvenation.org</a>.", true);
+    await addMsg("Something went wrong — please try again or email us at <a href='mailto:connect@evolvenation.org' style='color:var(--teal)'>connect@evolvenation.org</a>.", true);
   }
   input.disabled = false;
   document.querySelector('.chat-send').disabled = false;
@@ -2540,7 +2546,7 @@ const VISIT_FORM = {
       clearDraft();
       finish(v);
     } catch (err) {
-      showAlert('We couldn’t send your form. Please check your connection and try again, or email us at <a href="mailto:info@evolvenation.org">info@evolvenation.org</a>.');
+      showAlert('We couldn’t send your form. Please check your connection and try again, or email us at <a href="mailto:connect@evolvenation.org">connect@evolvenation.org</a>.');
     } finally {
       nextBtn.disabled = false; nextBtn.classList.remove('loading'); renderNav();
     }
@@ -2634,7 +2640,7 @@ if (typeof ResizeObserver !== 'undefined') {
 
 
 <div id="evolve-footer-mount"></div>
-<script src="evolveFooter.js?v=20261213"></script>
+<script src="evolveFooter.js?v=20261227"></script>
 
 </body>
 </html>

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<meta charset="UTF-8">
 <!-- Evolve Church — Grieving Ministry ("Have You Lost Someone?")
      TCC Custom HTML fragment. No html/body wrappers, no fixed/sticky, no 100vh.
      Global sendHeight() reports iframe height and is shared with evolveFooter.js. -->
@@ -65,7 +66,8 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
     radial-gradient(900px 500px at 22% 40%, rgba(14,62,78,0.3), transparent 70%),
     linear-gradient(180deg, rgba(14,62,78,0.55) 0%, rgba(14,62,78,0.35) 40%, rgba(14,62,78,0.92) 100%);
 }
-.egm-hero__inner{position:relative;padding-bottom:64px;width:100%;}
+/* top room clears the church-site menu bar laid over this page */
+.egm-hero__inner{position:relative;padding-top:clamp(128px,14vw,152px);padding-bottom:64px;width:100%;}
 .egm-eyebrow{
   font-family:var(--font-display);
   text-transform:uppercase;
@@ -217,7 +219,7 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
   border:1px solid var(--line);border-radius:14px;padding:50px clamp(26px,5vw,54px);
 }
 .egm-assure__grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 46px;margin-top:34px;}
-.egm-assure__item h4{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-size:1.16rem;font-weight:600;margin-bottom:6px;color:#328da0;}
+.egm-assure__item h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-size:1.16rem;font-weight:600;margin-bottom:6px;color:#328da0;}
 .egm-assure__item p{font-size:.94rem;color:#4a5d6a;}
 
 /* ---------- REACH OUT ---------- */
@@ -347,11 +349,11 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
       <p class="egm-lead">You don't need to have the right words. Reach out in whatever way is easiest, and someone from our care team will follow up with you.</p>
       <div class="egm-cta-row" style="justify-content:center;">
         <a class="egm-btn egm-btn--solid" href="https://evolvenation.ccbchurch.com/goto/forms/37/responses/new" target="_top">Fill Out a Connect Card</a>
-        <a class="egm-btn egm-btn--ghost" href="mailto:info@evolvenation.org?subject=Grieving%20Ministry%20Support">Email Our Care Team</a>
+        <a class="egm-btn egm-btn--ghost" href="mailto:connect@evolvenation.org?subject=Grieving%20Ministry%20Support">Email Our Care Team</a>
       </div>
       <!-- <div class="egm-contact">
         <a href="tel:14145104131">414-510-4131</a>
-        <a href="mailto:info@evolvenation.org">info@evolvenation.org</a>
+        <a href="mailto:connect@evolvenation.org">connect@evolvenation.org</a>
         <span>6550 N 76th St, Milwaukee WI 53223</span>
       </div> -->
     </div>
@@ -424,7 +426,7 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
   var assureEl = document.getElementById('egmAssure');
   if(assureEl){
     assureEl.innerHTML = ASSURE.map(function(a){
-      return '<div class="egm-assure__item"><h4>'+a.title+'</h4><p>'+a.body+'</p></div>';
+      return '<div class="egm-assure__item"><h3>'+a.title+'</h3><p>'+a.body+'</p></div>';
     }).join('');
   }
 
@@ -490,4 +492,4 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
 })();
 </script>
 
-<script src="evolveFooter.js?v=20261213"></script>
+<script src="evolveFooter.js?v=20261227"></script>

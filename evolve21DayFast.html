@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 Day Fast | Evolve Church</title>
+<!-- Evolve Church: 21 Day Fast
+     Embedded in TCC by iframe. No fixed/sticky positioning, no vh units.
+
+     EACH YEAR, UPDATE TWO THINGS:
+       1. FAST_START in the script near the bottom (shows the dates and the current day)
+       2. The message between "YEARLY MESSAGE START" and "YEARLY MESSAGE END" -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Open+Sans:wght@400;600;700&display=swap');
+
+html,body{margin:0;padding:0;background:#ffffff;}
+body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:antialiased;}
+
+.fd-root{
+  --teal:#42B9D2;
+  --teal-mid:#2A8FA8;
+  --teal-dk:#1e6d84;
+  --ink:#1a2a34;
+  --soft:#4a5d6a;
+  --tint:#f3f8fa;
+  --line:rgba(66,185,210,.28);
+  --head:'Barlow Condensed',sans-serif;
+  --accent:'Montserrat',sans-serif;
+  width:100%;line-height:1.7;font-size:16px;
+}
+.fd-root *{box-sizing:border-box;margin:0;padding:0;}
+.fd-root [hidden]{display:none !important;}
+.fd-wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+.fd-root h2{
+  font-family:var(--head);font-weight:700;text-transform:uppercase;
+  font-size:clamp(2rem,4.6vw,3rem);line-height:1.04;letter-spacing:.01em;text-wrap:balance;
+}
+.fd-root a:focus-visible,.fd-root button:focus-visible,.fd-root input:focus-visible,.fd-root summary:focus-visible{
+  outline:3px solid var(--teal);outline-offset:3px;
+}
+
+/* ---------- buttons ---------- */
+.fd-btns{display:flex;flex-wrap:wrap;gap:14px;}
+.fd-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 30px;
+  border-radius:999px;border:1px solid #fff;background:#fff;color:var(--teal-dk);
+  font-family:var(--head);font-weight:600;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.fd-btn:hover{transform:translateY(-2px);}
+.fd-btn--line{background:transparent;color:#fff;border-color:rgba(255,255,255,.75);}
+.fd-btn--line:hover{background:#fff;color:var(--teal-dk);}
+
+/* ---------- hero ---------- */
+.fd-hero{position:relative;overflow:hidden;background:#12475a;color:#fff;min-height:620px;display:flex;align-items:flex-end;}
+.fd-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;}
+.fd-hero__shade{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(11,52,66,.93) 0%,rgba(14,62,78,.74) 42%,rgba(14,62,78,.1) 80%),
+    linear-gradient(0deg,rgba(14,62,78,.55) 0%,rgba(14,62,78,0) 45%);
+}
+.fd-hero__in{position:relative;width:100%;padding-top:120px;padding-bottom:72px;}
+.fd-hero h1{
+  font-family:var(--head);font-weight:700;text-transform:uppercase;
+  font-size:clamp(4.6rem,12vw,8.4rem);line-height:.86;letter-spacing:-.005em;margin-bottom:24px;
+}
+.fd-hero h1 span{display:block;color:#dff7fc;}
+.fd-hero__sub{max-width:32em;font-size:clamp(1.02rem,2vw,1.18rem);margin-bottom:30px;}
+.fd-dates{
+  display:inline-block;font-family:var(--accent);font-weight:600;font-size:.98rem;line-height:1.5;
+  padding-left:14px;border-left:3px solid var(--teal);margin-bottom:24px;
+}
+
+/* ---------- message ---------- */
+.fd-msg{padding:88px 0;}
+.fd-msg__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px 72px;}
+.fd-msg h2 span{color:#328da0;}
+.fd-msg p + p{margin-top:18px;}
+.fd-msg p{color:var(--soft);max-width:62ch;}
+.fd-msg p:first-child{color:var(--ink);font-size:1.12rem;}
+
+/* ---------- teal bands ---------- */
+.fd-band{background:linear-gradient(135deg,#2A8FA8 0%,#1e6d84 60%);color:#fff;padding:64px 0;}
+.fd-live{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center;}
+.fd-live__time{font-family:var(--head);font-weight:700;font-size:clamp(4.4rem,10vw,6.6rem);line-height:.85;white-space:nowrap;}
+.fd-live__time small{font-size:.4em;margin-left:.12em;color:#dff7fc;}
+.fd-live h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:8px;}
+.fd-live p{max-width:50ch;}
+
+/* ---------- food guide ---------- */
+.fd-food{padding:88px 0 80px;}
+.fd-food__top{max-width:680px;margin-bottom:30px;}
+.fd-food__top p{color:var(--soft);margin-top:12px;}
+.fd-search{position:relative;max-width:680px;}
+.fd-search label{display:block;font-weight:600;margin-bottom:8px;}
+.fd-search input{
+  width:100%;height:60px;padding:0 96px 0 24px;border-radius:999px;border:2px solid var(--teal);background:#fff;
+  font-family:'Open Sans',sans-serif;font-size:1.06rem;color:var(--ink);-webkit-appearance:none;appearance:none;
+}
+.fd-search input::placeholder{color:#5f7481;}
+.fd-search input::-webkit-search-cancel-button{display:none;}
+.fd-clear{
+  position:absolute;right:10px;bottom:9px;height:42px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;
+  background:#e2f3f7;color:#17586b;font-family:var(--head);font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
+}
+.fd-results{margin-top:22px;max-width:680px;}
+.fd-results ul{list-style:none;border-top:1px solid var(--line);}
+.fd-results li{display:flex;align-items:center;gap:18px;padding:13px 4px;border-bottom:1px solid var(--line);}
+.fd-results li small{display:block;color:var(--soft);font-size:.88rem;line-height:1.5;}
+.fd-tag{
+  flex:0 0 74px;text-align:center;border-radius:999px;padding:4px 0;border:2px solid var(--teal-dk);
+  font-family:var(--head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.92rem;line-height:1.4;
+}
+.fd-tag--yes{background:var(--teal-dk);color:#fff;}
+.fd-tag--no{background:#fff;color:var(--ink);border-color:var(--ink);}
+.fd-none{background:var(--tint);border-radius:16px;padding:20px 24px;}
+.fd-none a{color:var(--teal-dk);font-weight:600;}
+
+.fd-two{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:48px;align-items:start;}
+.fd-card{border-radius:20px;padding:36px 34px;}
+.fd-card--yes{background:#e6f5f9;}
+.fd-card--no{background:#fff;border:1px solid #c9d8de;}
+.fd-card h3{font-family:var(--head);font-weight:700;font-size:1.75rem;line-height:1.1;text-transform:uppercase;margin-bottom:18px;}
+.fd-card h4{font-family:var(--head);font-weight:600;font-size:1.2rem;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;margin:26px 0 12px;}
+.fd-list{list-style:none;}
+.fd-list li{position:relative;padding:7px 0 7px 32px;line-height:1.55;}
+.fd-list li small{display:block;color:var(--soft);font-size:.88rem;}
+.fd-list li::before{content:"";position:absolute;}
+.fd-card--yes li::before{left:4px;top:11px;width:7px;height:13px;border:solid var(--teal-dk);border-width:0 3px 3px 0;transform:rotate(42deg);}
+.fd-card--no li::before{left:0;top:19px;width:16px;height:3px;background:#6d828d;border-radius:2px;}
+
+/* full lists */
+.fd-lists{margin-top:64px;}
+.fd-lists > h3{font-family:var(--head);font-weight:700;font-size:1.75rem;line-height:1.1;text-transform:uppercase;margin-bottom:18px;}
+.fd-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+.fd-tab{
+  min-height:46px;padding:8px 24px;border-radius:999px;border:1px solid var(--teal-mid);background:#fff;color:var(--teal-dk);cursor:pointer;
+  font-family:var(--head);font-weight:600;font-size:1rem;letter-spacing:.07em;text-transform:uppercase;transition:background .2s ease,color .2s ease;
+}
+.fd-tab[aria-selected="true"]{background:var(--teal-dk);border-color:var(--teal-dk);color:#fff;}
+.fd-cols{list-style:none;columns:4 200px;column-gap:32px;}
+.fd-cols li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5;}
+.fd-cols li small{display:block;color:var(--soft);font-size:.88rem;}
+.fd-panel h4{font-family:var(--head);font-weight:600;font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em;margin:26px 0 6px;}
+.fd-panel h4:first-child{margin-top:0;}
+
+/* ---------- questions ---------- */
+.fd-faq{background:var(--tint);padding:84px 0;}
+.fd-faq__grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:32px 64px;align-items:start;}
+.fd-faq__side p{color:var(--soft);margin-top:14px;max-width:34ch;}
+.fd-faq__side a{color:var(--teal-dk);font-weight:600;}
+.fd-q{border-bottom:1px solid #c5dde4;}
+.fd-q:first-child{border-top:1px solid #c5dde4;}
+.fd-q summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:18px 4px;font-weight:600;font-size:1.04rem;line-height:1.45;
+}
+.fd-q summary::-webkit-details-marker{display:none;}
+.fd-q summary::after{
+  content:"";flex:0 0 10px;height:10px;margin-right:6px;border:solid var(--teal-dk);border-width:0 2.5px 2.5px 0;
+  transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;
+}
+.fd-q[open] summary::after{transform:translateY(3px) rotate(225deg);}
+.fd-q p{padding:0 44px 22px 4px;color:var(--soft);max-width:64ch;}
+
+/* ---------- closing ---------- */
+.fd-end{text-align:center;padding:76px 0;}
+.fd-end p{max-width:46ch;margin:12px auto 28px;}
+.fd-end .fd-btns{justify-content:center;}
+
+@media (max-width:860px){
+  .fd-msg__grid,.fd-two,.fd-faq__grid{grid-template-columns:1fr;}
+  .fd-live{grid-template-columns:1fr;gap:20px;}
+}
+@media (max-width:600px){
+  .fd-hero{min-height:600px;}
+  .fd-hero__img{height:350px;bottom:auto;object-position:62% 50%;}
+  .fd-hero__shade{background:linear-gradient(180deg,rgba(18,71,90,.15) 0,rgba(18,71,90,.2) 210px,#12475a 350px);}
+  .fd-hero__in{padding-top:312px;padding-bottom:48px;}
+  .fd-msg,.fd-food,.fd-faq{padding:60px 0;}
+  .fd-card{padding:28px 22px;}
+  .fd-btns .fd-btn{width:100%;}
+  .fd-tabs{gap:8px;}
+  .fd-tab{flex:1 1 auto;padding:8px 14px;}
+  .fd-cols{columns:2 130px;column-gap:22px;}
+  .fd-cols--long{columns:1;}
+  .fd-q p{padding-right:8px;}
+}
+@media (prefers-reduced-motion:reduce){.fd-root *{transition:none !important;}}
+</style>
+</head>
+<body>
+
+<div class="fd-root">
+
+  <!-- HERO -->
+  <header class="fd-hero">
+    <img class="fd-hero__img" src="Under%2010MB%20Images/prayer%281%29.jpg" alt="" onerror="this.style.display='none'">
+    <div class="fd-hero__shade"></div>
+    <div class="fd-wrap fd-hero__in">
+      <h1>21 Day <span>Fast</span></h1>
+      <div class="fd-dates" id="fdDates" hidden></div>
+      <p class="fd-hero__sub">We enter our corporate fast united in faith, expectation, and obedience. Here is what to eat, what to avoid, and how to join us each morning.</p>
+      <div class="fd-btns">
+        <a class="fd-btn" href="#fd-food">See the Food Guide</a>
+        <a class="fd-btn fd-btn--line" href="#fd-faq">Common Questions</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- YEARLY MESSAGE START -->
+  <section class="fd-msg">
+    <div class="fd-wrap fd-msg__grid">
+      <h2>This year, God is calling us into <span>Capacity</span></h2>
+      <div>
+        <p>As we step into 2027, we carry with us what God built in us last year: Collab. We learned to walk together with Him and with one another, and we saw that we are stronger when we move as one. Now He is preparing us to hold more.</p>
+        <p>This year, God is calling us into Capacity. Fasting makes room. When we set aside what normally fills us, we give God space to stretch our faith, deepen our prayer life, and grow our ability to carry what He has for us. As we enter our corporate fast, we do so united in faith, expectation, and obedience, believing that He will enlarge us for what is ahead.</p>
+        <p>Come ready to make room. Together, we will seek Him, listen for His voice, and trust Him to fill what we open to Him.</p>
+      </div>
+    </div>
+  </section>
+  <!-- YEARLY MESSAGE END -->
+
+  <!-- MORNING DEVOTION -->
+  <section class="fd-band">
+    <div class="fd-wrap fd-live">
+      <div class="fd-live__time">7:00<small>AM</small></div>
+      <div>
+        <h2>Join us every morning</h2>
+        <p>During the fast, our Senior Pastor, Pastor Ken, shares a brief devotion and an encouraging word on Facebook and YouTube. These moments are designed to strengthen your faith, sharpen your focus, and keep us connected as we journey together.</p>
+      </div>
+      <div class="fd-btns">
+        <a class="fd-btn" href="https://www.youtube.com/@evolvenationmke/streams" target="_blank" rel="noopener">YouTube</a>
+        <a class="fd-btn fd-btn--line" href="https://www.facebook.com/evolvenationmke" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD GUIDE -->
+  <section class="fd-food" id="fd-food">
+    <div class="fd-wrap">
+      <div class="fd-food__top">
+        <h2>Can I eat that?</h2>
+        <p>Search for a food or drink, or read through the full guide below.</p>
+      </div>
+      <div class="fd-search">
+        <label for="fdSearch">Food or drink</label>
+        <input id="fdSearch" type="search" autocomplete="off" placeholder="Try popcorn or honey">
+        <button class="fd-clear" id="fdClear" type="button" hidden>Clear</button>
+      </div>
+      <div class="fd-results" id="fdResults" aria-live="polite"></div>
+
+      <div class="fd-two">
+        <div class="fd-card fd-card--yes">
+          <h3>What you can have</h3>
+          <ul class="fd-list">
+            <li>Cooked vegetables</li>
+            <li>Raw, uncooked or sun dried fruits</li>
+            <li>Nuts and seeds <small>Almonds, pecans, peanuts, seeds, etc. Unsalted and unflavored.</small></li>
+            <li>Quinoa</li>
+            <li>Guacamole and salsa dip <small>Must be made with only fruits and veggies</small></li>
+            <li>All natural nut butter <small>Peanut butter, almond butter, etc.</small></li>
+            <li>100% fruit juices and vegetable juices</li>
+            <li>Tea and black coffee</li>
+            <li>Natural oils <small>Olive, avocado, grapeseed or sunflower</small></li>
+          </ul>
+        </div>
+        <div class="fd-card fd-card--no">
+          <h3>What to avoid</h3>
+          <ul class="fd-list">
+            <li>Meat or dairy</li>
+            <li>Vegan meat substitutes</li>
+            <li>Oats, breads or rice</li>
+            <li>Beans</li>
+            <li>Juices with added sugars</li>
+            <li>Flavored water</li>
+            <li>Frying or breading</li>
+          </ul>
+          <h4>Starches</h4>
+          <ul class="fd-list">
+            <li>Potatoes and sweet potatoes</li>
+            <li>Lentils</li>
+            <li>Chickpeas</li>
+            <li>Pasta</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fd-lists">
+        <h3>Ideas for your grocery list</h3>
+        <div class="fd-tabs" role="tablist" aria-label="Grocery ideas">
+          <button class="fd-tab" type="button" role="tab" id="fdT0" aria-controls="fdP0" aria-selected="true">Raw Fruits</button>
+          <button class="fd-tab" type="button" role="tab" id="fdT1" aria-controls="fdP1" aria-selected="false" tabindex="-1">Cooked Vegetables</button>
+          <button class="fd-tab" type="button" role="tab" id="fdT2" aria-controls="fdP2" aria-selected="false" tabindex="-1">Juices</button>
+        </div>
+        <div class="fd-panel" role="tabpanel" id="fdP0" aria-labelledby="fdT0"></div>
+        <div class="fd-panel" role="tabpanel" id="fdP1" aria-labelledby="fdT1" hidden></div>
+        <div class="fd-panel" role="tabpanel" id="fdP2" aria-labelledby="fdT2" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="fd-faq" id="fd-faq">
+    <div class="fd-wrap fd-faq__grid">
+      <div class="fd-faq__side">
+        <h2>Common questions</h2>
+        <p>If you are pregnant, take medication or have a health condition, talk with your doctor before you change how you eat.</p>
+        <p>Still not sure about something? Email <a href="mailto:connect@evolvenation.org?subject=21%20Day%20Fast%20Question">connect@evolvenation.org</a>.</p>
+      </div>
+      <div>
+        <details class="fd-q"><summary>Is there a time of day when we can't eat?</summary><p>No, this isn't an intermittent fast. There are no time constraints.</p></details>
+        <details class="fd-q"><summary>Are all fruits and vegetables allowed?</summary><p>No starchy vegetables like potatoes or sweet potatoes.</p></details>
+        <details class="fd-q"><summary>Can we use seasonings, sauces, or vinaigrettes?</summary><p>Yes, you can use all-natural seasonings like pink Himalayan salt, garlic powder, onion powder, pepper, paprika, etc. For sauces and vinaigrettes, they must be fresh and free from additives or added sugars.</p></details>
+        <details class="fd-q"><summary>Can we use canola or olive oil for sautéing veggies?</summary><p>Use only natural oils like olive, avocado, grapeseed, or sunflower oil.</p></details>
+        <details class="fd-q"><summary>Can we use an air fryer?</summary><p>Yes, air fryers are allowed as they're a form of baking or roasting.</p></details>
+        <details class="fd-q"><summary>What drinks are allowed?</summary><p>Water, fresh juices, smoothies, and natural teas are fine as long as they're unprocessed and contain no additives or added sugars.</p></details>
+        <details class="fd-q"><summary>Are bottled juices or smoothies allowed?</summary><p>Bottled juices and smoothies are okay as long as they have no additives or added sugars.</p></details>
+        <details class="fd-q"><summary>What types of milk are allowed?</summary><p>Unsweetened nut milks (almond, cashew, oat, etc.) are fine.</p></details>
+        <details class="fd-q"><summary>Can we have seeds and nuts?</summary><p>Yes, unaltered seeds and unsalted, unflavored nuts are allowed. 100% nut butters are also fine.</p></details>
+        <details class="fd-q"><summary>Can we have popcorn?</summary><p>No, popcorn is not allowed.</p></details>
+        <details class="fd-q"><summary>What sweeteners can we use?</summary><p>Agave or raw organic honey.</p></details>
+        <details class="fd-q"><summary>Can we use broths?</summary><p>Only veggie broths (low-sodium) are allowed. No beef or chicken broth.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="fd-band fd-end">
+    <div class="fd-wrap">
+      <h2>Need prayer during the fast?</h2>
+      <p>Send us your request and our team will pray with you.</p>
+      <div class="fd-btns">
+        <a class="fd-btn" href="https://evolvenation.ccbchurch.com/goto/forms/149/responses/new" target="_blank" rel="noopener">Share a Prayer Request</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- shared site footer -->
+<div id="evolve-footer-mount"></div>
+
+<script>
+  /* iframe height reporting: must stay above evolveFooter.js */
+  function sendHeight(){
+    window.parent.postMessage({ type:'iframeHeight', height:document.documentElement.scrollHeight }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  setTimeout(sendHeight, 300);
+  setTimeout(sendHeight, 1000);
+  if('ResizeObserver' in window){ new ResizeObserver(sendHeight).observe(document.body); }
+</script>
+
+<script>
+(function(){
+  /* First day of the fast as 'YYYY-MM-DD'. Leave '' to hide the dates.
+     The hero shows the date range, then "Day 5 of 21" while the fast is on. */
+  var FAST_START = '';
+
+  var FRUITS = ['Apples','Oranges','Bananas','Strawberries','Blueberries','Raspberries','Blackberries','Grapes (red/green/black)','Kiwi','Pineapple','Mango','Papaya','Watermelon','Cantaloupe','Honeydew melon','Cherries','Plums','Nectarines','Peaches','Pears','Pomegranates','Guava','Dragon fruit','Passion fruit','Lychee','Persimmons','Figs','Dates','Grapefruit','Avocado'];
+  var VEG = ['Steamed broccoli','Sautéed spinach','Grilled zucchini','Roasted Brussels sprouts','Steamed green beans','Boiled carrots','Roasted cauliflower','Stir-fried bok choy','Grilled asparagus','Sautéed mushrooms','Roasted bell peppers','Braised cabbage','Smashed butternut squash','Grilled eggplant','Steamed peas','Boiled corn on the cob','Stewed okra','Ratatouille (eggplant, zucchini, peppers, tomatoes)','Roasted beets','Blanched kale','Boiled collard greens','Grilled artichokes'];
+  var JUICES = [
+    ['Fruit juices', ['Orange juice','Apple juice','Pineapple juice','Mango juice','Grape juice','Watermelon juice','Pomegranate juice','Cranberry juice','Peach juice','Guava juice']],
+    ['Vegetable juices', ['Carrot juice','Beetroot juice','Celery juice','Tomato juice','Cucumber juice']],
+    ['Combination juices', ['Green juice (spinach, kale, cucumber, green apple, celery)','Tropical juice (pineapple, mango, orange)','Detox juice (lemon, ginger, cucumber, parsley, apple)','Immunity juice (carrot, orange, ginger, turmeric)','Berry blend (blueberry, strawberry, raspberry)']]
+  ];
+
+  /* Search-only rules: [allowed, name, note, extra search words] */
+  var RULES = [
+    [0,'Popcorn','',''],
+    [0,'Potatoes','Starch','french fries chips'],
+    [0,'Sweet potatoes','Starch','yams'],
+    [0,'Lentils','Starch',''],
+    [0,'Chickpeas','Starch','garbanzo hummus'],
+    [0,'Pasta','Starch','noodles spaghetti macaroni'],
+    [0,'Meat','','beef chicken pork turkey steak bacon sausage'],
+    [0,'Dairy','','milk cheese yogurt cream butter'],
+    [0,'Vegan meat substitutes','',''],
+    [0,'Oats','','oatmeal granola'],
+    [0,'Bread','','toast bagel tortilla'],
+    [0,'Rice','',''],
+    [0,'Beans','','black beans pinto kidney'],
+    [0,'Juices with added sugars','',''],
+    [0,'Flavored water','',''],
+    [0,'Fried or breaded food','Air frying is fine','frying'],
+    [0,'Beef or chicken broth','','stock'],
+    [1,'Nuts','Unsalted and unflavored','almonds pecans peanuts cashews walnuts'],
+    [1,'Seeds','Unaltered','sunflower pumpkin chia'],
+    [1,'Quinoa','',''],
+    [1,'Guacamole and salsa','Made with only fruits and veggies','dip'],
+    [1,'Nut butter','All natural, 100% nut butter','peanut butter almond butter'],
+    [1,'100% fruit or vegetable juice','No additives or added sugars',''],
+    [1,'Smoothies','No additives or added sugars',''],
+    [1,'Water','',''],
+    [1,'Tea','Natural, no added sugars',''],
+    [1,'Black coffee','',''],
+    [1,'Natural oils','Olive, avocado, grapeseed or sunflower','cooking oil'],
+    [1,'Unsweetened nut milk','Almond, cashew, oat, etc.','milk'],
+    [1,'Agave','Sweetener','sugar'],
+    [1,'Raw organic honey','Sweetener','sugar'],
+    [1,'Low-sodium veggie broth','','vegetable stock'],
+    [1,'All-natural seasonings','Pink Himalayan salt, garlic powder, onion powder, pepper, paprika, etc.','spices'],
+    [1,'Fresh sauces and vinaigrettes','No additives or added sugars','salad dressing'],
+    [1,'Air fried food','Air fryers count as baking or roasting','air fryer']
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* "Name (detail)" becomes a name with the detail on its own line */
+  function split(s){
+    var m = s.match(/^(.*?) \((.*)\)$/);
+    return m ? { name:m[1], note:m[2] } : { name:s, note:'' };
+  }
+  function item(s){
+    var p = split(s);
+    return '<li>' + p.name + (p.note ? ' <small>' + p.note + '</small>' : '') + '</li>';
+  }
+  function list(a, cls){ return '<ul class="fd-cols ' + (cls || '') + '">' + a.map(item).join('') + '</ul>'; }
+
+  $('fdP0').innerHTML = list(FRUITS);
+  $('fdP1').innerHTML = list(VEG);
+  $('fdP2').innerHTML = JUICES.map(function(g, i){ return '<h4>' + g[0] + '</h4>' + list(g[1], i === 2 ? 'fd-cols--long' : ''); }).join('');
+
+  /* ---------- tabs ---------- */
+  var tabs = [].slice.call(document.querySelectorAll('.fd-tab'));
+  function pick(i, focus){
+    tabs.forEach(function(t, n){
+      t.setAttribute('aria-selected', n === i ? 'true' : 'false');
+      t.tabIndex = n === i ? 0 : -1;
+      $('fdP' + n).hidden = n !== i;
+    });
+    if(focus) tabs[i].focus();
+    sendHeight();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(i); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(d){ e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
+    });
+  });
+
+  /* ---------- search ---------- */
+  function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%]+/g, ' ').trim(); }
+  function stem(w){ return w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) : w.length > 4 && /oes$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w.length > 4 && /y$/.test(w) ? w.slice(0, -1) : w; }
+
+  var FOODS = RULES.map(function(r){ return { ok:!!r[0], name:r[1], note:r[2], more:r[3] }; });
+  function add(a, kind){ a.forEach(function(s){ var p = split(s); FOODS.push({ ok:true, name:p.name, note:p.note || kind, more:p.note }); }); }
+  add(FRUITS, 'Raw fruit'); add(VEG, 'Cooked vegetable');
+  JUICES.forEach(function(g){ add(g[1], '100% juice, no added sugars'); });
+  FOODS.forEach(function(f){
+    f.main = norm(f.name).split(' ');
+    f.all = f.main.concat(norm(f.more).split(' '));
+  });
+
+  function find(q){
+    var words = norm(q).split(' ').filter(Boolean).map(stem);
+    if(!words.length) return [];
+    /* whole word, start of a word, or (4+ letters) anywhere in a word */
+    function whole(x, w){ return stem(x) === w; }
+    function part(x, w){ return x.indexOf(w) === 0 || (w.length > 3 && x.indexOf(w) > 0); }
+    function hit(list, test){ return words.every(function(w){ return list.some(function(x){ return test(x, w); }); }); }
+    return FOODS.filter(function(f){ return hit(f.all, part); })
+      .map(function(f, i){ return { f:f, s:(hit(f.main, whole) ? 0 : hit(f.all, whole) ? 100 : 200) + f.main.length + i / 1000 }; })
+      .sort(function(a, b){ return a.s - b.s; })
+      .slice(0, 6).map(function(x){ return x.f; });
+  }
+
+  var input = $('fdSearch'), out = $('fdResults'), clear = $('fdClear');
+  function search(){
+    var q = input.value.trim();
+    clear.hidden = !q;
+    if(q.length < 2){ out.innerHTML = ''; sendHeight(); return; }
+    var hits = find(q);
+    out.innerHTML = hits.length
+      ? '<ul>' + hits.map(function(f){
+          return '<li><span class="fd-tag fd-tag--' + (f.ok ? 'yes">Yes' : 'no">Avoid') + '</span><span>' + f.name + (f.note ? '<small>' + f.note + '</small>' : '') + '</span></li>';
+        }).join('') + '</ul>'
+      : '<p class="fd-none">That one isn\u2019t in our guide. Check it against the lists below, or email <a href="mailto:connect@evolvenation.org?subject=21%20Day%20Fast%20Question">connect@evolvenation.org</a>.</p>';
+    sendHeight();
+  }
+  input.addEventListener('input', search);
+  clear.addEventListener('click', function(){ input.value = ''; search(); input.focus(); });
+
+  /* ---------- dates ---------- */
+  function showDates(){
+    var m = FAST_START.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return;
+    var DAY = 864e5, start = Date.UTC(+m[1], m[2] - 1, +m[3]);
+    var fmt = function(t){ return new Date(t).toLocaleDateString('en-US', { month:'long', day:'numeric', timeZone:'UTC' }); };
+    /* today's date in Milwaukee */
+    var t = new Date().toLocaleDateString('en-CA', { timeZone:'America/Chicago' }).split('-');
+    var n = Math.round((Date.UTC(+t[0], t[1] - 1, +t[2]) - start) / DAY) + 1;
+    $('fdDates').textContent = fmt(start) + ' to ' + fmt(start + 20 * DAY) + (n >= 1 && n <= 21 ? '. Today is day ' + n + ' of 21.' : '');
+    $('fdDates').hidden = false;
+  }
+  showDates();
+
+  /* ---------- jump links ---------- */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.fd-root a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      $(a.getAttribute('href').slice(1)).scrollIntoView({ behavior:calm ? 'auto' : 'smooth', block:'start' });
+    });
+  });
+})();
+</script>
+
+<script src="evolveFooter.js?v=20261227"></script>
+</body>
+</html>

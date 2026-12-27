@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Events — Evolve Church</title>
+<title>Events | Evolve Church</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap');
 
@@ -86,8 +86,8 @@ body {
     to bottom,
     rgba(14,62,78,0.25) 0%,
     rgba(14,62,78,0.1) 35%,
-    rgba(14,62,78,0.55) 65%,
-    rgba(255,255,255,.1) 100%
+    rgba(14,62,78,0.6) 60%,
+    rgba(14,62,78,0.8) 100%
   );
 }
 /* teal atmospheric tint */
@@ -115,7 +115,7 @@ body {
 }
 .hero-content h1 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(56px, 9vw, 112px);
+  font-size: clamp(40px, 11vw, 112px);
   font-weight: 800; line-height: 0.88;
   letter-spacing: -0.025em; text-transform: uppercase;
   color: #1a2a34;
@@ -419,7 +419,7 @@ body {
 .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
 .btn-ghost {
   display: inline-flex; align-items: center; gap: 7px;
-  background: transparent; color: #328da0;
+  background: transparent; color: #1e6d84;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 12px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
@@ -514,7 +514,7 @@ body {
 }
 .video-section-header h2 span {
   font-family: 'Montserrat', sans-serif; font-weight: 400;
-  color: #328da0; font-size: 1.05em;
+  color: #1e6d84; font-size: 1.05em;
 }
 .video-section-header p {
   font-size: 13px; color: #4a5d6a; max-width: 280px; line-height: 1.6;
@@ -578,13 +578,13 @@ body {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 9px; font-weight: 600;
   letter-spacing: 0.18em; text-transform: uppercase;
-  color: #328da0; margin-bottom: 4px; display: block;
+  color: #dff7fc; margin-bottom: 4px; display: block;
 }
 .video-caption .vc-title {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 15px; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.02em;
-  color: #1a2a34; line-height: 1.2;
+  color: #ffffff; line-height: 1.2;
 }
 .video-thumb.side .video-caption .vc-title { font-size: 12px; }
 
@@ -796,7 +796,7 @@ body {
         <span class="eyebrow-line"></span>
         <span class="eyebrow-text">Evolve Church · Milwaukee, WI</span>
       </div>
-      <h1>What's<br><span>happening</span></h1>
+      <h1>What's <br><span>happening</span></h1>
       <p class="hero-sub">Every event is an opportunity to grow, connect, and be part of something bigger than yourself.</p>
     </div>
     <div class="hero-scroll-cue">
@@ -858,12 +858,10 @@ body {
         </div>
         <div class="video-grid">
           <!-- Main featured video -->
-          <div class="video-thumb main" onclick="openVideo('latest')">
+          <div class="video-thumb main" role="button" tabindex="0" aria-label="Play video: Sunday Service" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openVideo('latest')">
             <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Latest message" loading="lazy">
             <div class="video-play-overlay">
-              <div class="play-btn">
-
-              </div>
+              <div class="play-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#07141a"><path d="M6 4l14 8-14 8z"/></svg></div>
             </div>
             <div class="video-caption">
               <span class="vc-tag">Latest Message</span>
@@ -872,24 +870,20 @@ body {
           </div>
           <!-- Side videos -->
           <div class="video-side-stack">
-            <div class="video-thumb side" onclick="openVideo('worship')">
+            <div class="video-thumb side" role="button" tabindex="0" aria-label="Play video: Live Worship Recap" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openVideo('worship')">
               <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Worship night" loading="lazy" style="object-position:center 10%">
               <div class="video-play-overlay">
-                <div class="play-btn">
-
-                </div>
+                <div class="play-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#07141a"><path d="M6 4l14 8-14 8z"/></svg></div>
               </div>
               <div class="video-caption">
                 <span class="vc-tag">Worship Night</span>
                 <div class="vc-title">Live Worship Recap</div>
               </div>
             </div>
-            <div class="video-thumb side" onclick="openVideo('community')">
+            <div class="video-thumb side" role="button" tabindex="0" aria-label="Play video: Life Groups Highlight" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openVideo('community')">
               <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Community" loading="lazy" style="object-position:center 70%">
               <div class="video-play-overlay">
-                <div class="play-btn">
-
-                </div>
+                <div class="play-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#07141a"><path d="M6 4l14 8-14 8z"/></svg></div>
               </div>
               <div class="video-caption">
                 <span class="vc-tag">Community</span>
@@ -912,7 +906,7 @@ body {
           <p>Have a question about an event? Want to get more involved? We'd love to hear from you.</p>
         </div>
         <div class="cta-buttons">
-          <a href="mailto:info@evolvenation.org" class="btn-primary">
+          <a href="mailto:connect@evolvenation.org" class="btn-primary">
 
             Get in Touch
           </a>
@@ -963,7 +957,7 @@ const SAMPLE_EVENTS = [
   { id:1, name:"Sunday Worship Service", date:"2026-06-07", time:"9:00 AM – 12:00 PM", location:"6550 N 76th St, Milwaukee", description:"Join us for one of our three Sunday morning services at 9:00 AM, 10:30 AM, or 12:00 PM. Come as you are — this is a space for everyone.", tags:["Worship","Weekly"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:2, name:"Life Groups Kickoff", date:"2026-06-14", time:"6:00 PM – 8:00 PM", location:"Evolve Church", description:"Kick off a new season of Life Groups. Whether you're new or returning, come find a group that's right for you.", tags:["Life Groups","Community"], link:"https://www.evolvenation.org/life-groups", featured:false },
   { id:3, name:"Evolve Teens Summer Hangout", date:"2026-06-21", time:"4:00 PM – 7:00 PM", location:"Evolve Church", description:"A summer hangout for teens — games, food, and real conversations. All middle and high school students welcome.", tags:["Teens","Youth"], link:"https://www.evolvenation.org/evolve-teens-2" },
-  { id:4, name:"Cave of a Thousand Men", date:"2026-06-28", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"The Cave is a men's gathering built around brotherhood, growth, and accountability. Come ready for real talk.", tags:["Men's Ministry"], link:"https://www.evolvenation.org/cave" },
+  { id:4, name:"Cave of a Thousand Men", date:"2026-06-28", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"Cave of a Thousand Men is a men's gathering built around brotherhood, growth, and accountability. Come ready for real talk.", tags:["Men's Ministry"], link:"https://www.evolvenation.org/cave" },
   { id:5, name:"Baptism Sunday", date:"2026-07-05", time:"10:30 AM Service", location:"6550 N 76th St, Milwaukee", description:"Celebrate new life with us! If you've decided to follow Jesus and want to take the step of baptism, sign up and make it official.", tags:["Baptism","Milestone"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:6, name:"Evolving Singles Mixer", date:"2026-07-12", time:"6:30 PM – 9:00 PM", location:"Evolve Church", description:"A relaxed evening for single adults to connect, share a meal, and build community.", tags:["Singles","Community"], link:"https://www.evolvenation.org/evolving-singles" },
   { id:7, name:"Evolve Kids VBS", date:"2026-07-20", time:"9:00 AM – 12:00 PM", location:"Evolve Church", description:"Vacation Bible School for kids ages 4–12. A week of stories, crafts, games, and Jesus. Registration required.", tags:["Kids","VBS"], link:"https://www.evolvenation.org/evolve-kids-2" },
@@ -1231,7 +1225,7 @@ setTimeout(sendHeight, 1000);
 
 <!-- ═══ FOOTER ═══ -->
 <div id="evolve-footer-mount"></div>
-<script src="evolveFooter.js?v=20261213"></script>
+<script src="evolveFooter.js?v=20261227"></script>
 
 </body>
 </html>

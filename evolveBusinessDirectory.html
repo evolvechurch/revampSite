@@ -1,3 +1,4 @@
+<meta charset="UTF-8">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap');
 
@@ -661,11 +662,11 @@ body {
     <div class="controls-section">
       <div class="search-wrap">
 
-        <input type="text" id="searchInput" class="search-input" placeholder="Search businesses, owners, or services…" autocomplete="off">
+        <input type="text" id="searchInput" aria-label="Search businesses, owners, or services" class="search-input" placeholder="Search businesses, owners, or services…" autocomplete="off">
         <button class="search-clear" id="searchClear" aria-label="Clear search">&#10005;</button>
       </div>
       <div class="industry-select-wrap">
-        <select id="industrySelect" class="industry-select"></select>
+        <select id="industrySelect" aria-label="Filter by industry" class="industry-select"></select>
       </div>
     </div>
     <div class="active-chip-row">
@@ -2119,7 +2120,13 @@ const BUSINESSES = [
   },
 ];
 
-BUSINESSES.sort((a, b) => a.industry.localeCompare(b.industry));
+// Listings with no industry still show, but never create an "undefined" filter option.
+BUSINESSES.forEach(b => { b.industry = (b.industry || '').trim(); });
+BUSINESSES.sort((a, b) => (a.industry || '\uffff').localeCompare(b.industry || '\uffff'));
+
+function escAttr(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
 
 function buildCard(biz) {
   const socials = [
@@ -2134,7 +2141,7 @@ function buildCard(biz) {
   return `<div class="biz-card" data-industry="${biz.industry}">
     <div class="biz-card-top"></div>
     <div class="biz-card-body">
-      <div class="biz-industry-tag">${biz.industry}</div>
+      ${biz.industry ? `<div class="biz-industry-tag">${biz.industry}</div>` : ''}
       <div class="biz-name">${biz.name}</div>
       <div class="biz-owner">Proprietor: <span>${biz.owner}</span></div>
       ${biz.tagline ? `<div class="biz-tagline">${biz.tagline}</div>` : ''}
@@ -2148,14 +2155,14 @@ function buildCard(biz) {
         <div class="biz-sep"></div>
         <div class="biz-social-label">Follow on</div>
         <div class="biz-socials">
-          ${socials.map(s=>`<a class="biz-social-btn ${s.key}" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
+          ${socials.map(s=>`<a class="biz-social-btn ${s.key}" href="${s.url}" target="_blank" rel="noopener" aria-label="${escAttr(biz.name)} on ${s.label}">${s.label}</a>`).join('')}
         </div>` : ''}
     </div>
   </div>`;
 }
 
 function getIndustries() {
-  return ['All', ...[...new Set(BUSINESSES.map(b=>b.industry))].sort()];
+  return ['All', ...[...new Set(BUSINESSES.map(b=>b.industry).filter(Boolean))].sort()];
 }
 
 let activeIndustry = 'All';
@@ -2245,4 +2252,4 @@ window.addEventListener('resize', sendHeight);
 new ResizeObserver(sendHeight).observe(document.body);
 </script>
 <!-- shared site footer: loads after sendHeight() so it can report the new height -->
-<script src="evolveFooter.js?v=20261213"></script>
+<script src="evolveFooter.js?v=20261227"></script>
