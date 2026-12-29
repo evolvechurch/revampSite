@@ -8,7 +8,7 @@
      Embedded in TCC by iframe. No fixed/sticky positioning, no vh units.
 
      EACH YEAR, UPDATE TWO THINGS:
-       1. FAST_START in the script near the bottom (shows the dates and the current day)
+       1. FAST_START in the script near the bottom (runs the dates, countdown and day tracker)
        2. The message between "YEARLY MESSAGE START" and "YEARLY MESSAGE END" -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Open+Sans:wght@400;600;700&display=swap');
@@ -75,9 +75,31 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:ant
 .fd-hero h1 span{display:block;color:#dff7fc;}
 .fd-hero__sub{max-width:32em;font-size:clamp(1.02rem,2vw,1.18rem);margin-bottom:30px;}
 .fd-dates{
-  display:inline-block;font-family:var(--accent);font-weight:600;font-size:.98rem;line-height:1.5;
+  display:inline-block;font-family:var(--accent);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.4;
   padding-left:14px;border-left:3px solid var(--teal);margin-bottom:24px;
 }
+
+/* countdown before the fast, day tracker during it */
+.fd-timer{max-width:500px;margin:-2px 0 28px;}
+.fd-timer__label{font-family:var(--head);font-weight:600;font-size:1.25rem;line-height:1.2;letter-spacing:.05em;text-transform:uppercase;color:#dff7fc;margin-bottom:10px;}
+.fd-clock{display:grid;grid-template-columns:repeat(4,1fr);}
+.fd-unit + .fd-unit{border-left:1px solid rgba(255,255,255,.28);padding-left:18px;}
+.fd-digits{display:flex;overflow:hidden;font-family:var(--head);font-weight:700;font-size:clamp(3.5rem,7vw,5.2rem);line-height:1;}
+.fd-digits i{font-style:normal;display:block;width:.5em;text-align:center;}
+.fd-digits i.fd-roll{animation:fdRoll .45s cubic-bezier(.2,.8,.2,1);}
+@keyframes fdRoll{from{transform:translateY(-70%);opacity:0;}to{transform:none;opacity:1;}}
+.fd-unit--sec .fd-digits{color:#6fd6ec;}
+.fd-unit small{display:block;font-size:.88rem;line-height:1.4;margin-top:4px;}
+.fd-day{font-family:var(--head);font-weight:700;font-size:clamp(3.2rem,7vw,4.8rem);line-height:.95;text-transform:uppercase;}
+.fd-day span{font-size:.45em;margin-left:.25em;color:#dff7fc;}
+.fd-bars{display:grid;grid-template-columns:repeat(21,1fr);gap:4px;margin:14px 0;}
+.fd-bars i{height:22px;border-radius:3px;background:rgba(255,255,255,.22);transform-origin:bottom;}
+.fd-bars i.on{background:#6fd6ec;animation:fdGrow .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n) * 45ms);}
+.fd-bars i.now{background:#fff;animation:fdGrow .5s cubic-bezier(.2,.8,.2,1) backwards,fdPulse 1.8s ease-in-out 1.5s infinite;animation-delay:calc(var(--n) * 45ms),1.5s;}
+@keyframes fdGrow{from{transform:scaleY(0);}}
+@keyframes fdPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);}50%{box-shadow:0 0 0 5px rgba(255,255,255,0);}}
+.fd-cheer{font-weight:600;font-size:1.08rem;line-height:1.5;}
+.fd-next{font-variant-numeric:tabular-nums;}
 
 /* ---------- message ---------- */
 .fd-msg{padding:88px 0;}
@@ -186,6 +208,8 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:ant
   .fd-hero__shade{background:linear-gradient(180deg,rgba(18,71,90,.15) 0,rgba(18,71,90,.2) 210px,#12475a 350px);}
   .fd-hero__in{padding-top:312px;padding-bottom:48px;}
   .fd-msg,.fd-food,.fd-faq{padding:60px 0;}
+  .fd-unit + .fd-unit{padding-left:12px;}
+  .fd-bars{gap:3px;}
   .fd-card{padding:28px 22px;}
   .fd-btns .fd-btn{width:100%;}
   .fd-tabs{gap:8px;}
@@ -194,7 +218,7 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:ant
   .fd-cols--long{columns:1;}
   .fd-q p{padding-right:8px;}
 }
-@media (prefers-reduced-motion:reduce){.fd-root *{transition:none !important;}}
+@media (prefers-reduced-motion:reduce){.fd-root *{transition:none !important;animation:none !important;}}
 </style>
 </head>
 <body>
@@ -208,6 +232,7 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:ant
     <div class="fd-wrap fd-hero__in">
       <h1>21 Day <span>Fast</span></h1>
       <div class="fd-dates" id="fdDates" hidden></div>
+      <div class="fd-timer" id="fdTimer" hidden></div>
       <p class="fd-hero__sub">We enter our corporate fast united in faith, expectation, and obedience. Here is what to eat, what to avoid, and how to join us each morning.</p>
       <div class="fd-btns">
         <a class="fd-btn" href="#fd-food">See the Food Guide</a>
@@ -363,9 +388,11 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:ant
 
 <script>
 (function(){
-  /* First day of the fast as 'YYYY-MM-DD'. Leave '' to hide the dates.
-     The hero shows the date range, then "Day 5 of 21" while the fast is on. */
-  var FAST_START = '';
+  /* First day of the fast as 'YYYY-MM-DD'. Leave '' to hide the dates and timer.
+     Before the fast: countdown to midnight, Milwaukee time.
+     During the fast: "Day 5 of 21", progress bars, time until the next 7 AM devotion.
+     After the fast: a closing line. */
+  var FAST_START = '2027-01-04';
 
   var FRUITS = ['Apples','Oranges','Bananas','Strawberries','Blueberries','Raspberries','Blackberries','Grapes (red/green/black)','Kiwi','Pineapple','Mango','Papaya','Watermelon','Cantaloupe','Honeydew melon','Cherries','Plums','Nectarines','Peaches','Pears','Pomegranates','Guava','Dragon fruit','Passion fruit','Lychee','Persimmons','Figs','Dates','Grapefruit','Avocado'];
   var VEG = ['Steamed broccoli','Sautéed spinach','Grilled zucchini','Roasted Brussels sprouts','Steamed green beans','Boiled carrots','Roasted cauliflower','Stir-fried bok choy','Grilled asparagus','Sautéed mushrooms','Roasted bell peppers','Braised cabbage','Smashed butternut squash','Grilled eggplant','Steamed peas','Boiled corn on the cob','Stewed okra','Ratatouille (eggplant, zucchini, peppers, tomatoes)','Roasted beets','Blanched kale','Boiled collard greens','Grilled artichokes'];
@@ -492,19 +519,87 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;-webkit-font-smoothing:ant
   input.addEventListener('input', search);
   clear.addEventListener('click', function(){ input.value = ''; search(); input.focus(); });
 
-  /* ---------- dates ---------- */
-  function showDates(){
+  /* ---------- dates, countdown and day tracker ---------- */
+  /* [last day it shows, message] */
+  var CHEERS = [
+    [1, 'Today we begin, and we begin together.'],
+    [7, 'Keep going. You are not doing this alone.'],
+    [14, 'Look how far you have come. Stay with it.'],
+    [20, 'The finish is in sight. Keep making room for God.'],
+    [21, 'Last day. Finish strong!']
+  ];
+  var DAY = 864e5, HOUR = 36e5;
+
+  /* the moment a Milwaukee calendar day (given as a UTC midnight) reaches this hour */
+  function central(day, hour){
+    var t = day + (hour + 6) * HOUR;
+    var h = +new Date(t).toLocaleString('en-US', { timeZone:'America/Chicago', hour:'2-digit', hourCycle:'h23' });
+    return h === hour ? t : t - HOUR; /* daylight saving */
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function startTimer(){
     var m = FAST_START.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if(!m) return;
-    var DAY = 864e5, start = Date.UTC(+m[1], m[2] - 1, +m[3]);
+    var first = Date.UTC(+m[1], m[2] - 1, +m[3]);
     var fmt = function(t){ return new Date(t).toLocaleDateString('en-US', { month:'long', day:'numeric', timeZone:'UTC' }); };
-    /* today's date in Milwaukee */
-    var t = new Date().toLocaleDateString('en-CA', { timeZone:'America/Chicago' }).split('-');
-    var n = Math.round((Date.UTC(+t[0], t[1] - 1, +t[2]) - start) / DAY) + 1;
-    $('fdDates').textContent = fmt(start) + ' to ' + fmt(start + 20 * DAY) + (n >= 1 && n <= 21 ? '. Today is day ' + n + ' of 21.' : '');
+    var a = fmt(first).split(' '), z = fmt(first + 20 * DAY).split(' ');
+    $('fdDates').textContent = a.join(' ') + (a[0] === z[0] ? '-' + z[1] : ' to ' + z.join(' '));
     $('fdDates').hidden = false;
+
+    var box = $('fdTimer'), begins = central(first, 0), view = '';
+
+    function show(name, html){
+      if(view === name) return;
+      view = name; box.innerHTML = html; box.hidden = false; sendHeight();
+    }
+    function digits(id, n){
+      var el = $(id), s = pad(n), old = el.getAttribute('data-v') || '';
+      if(s === old) return;
+      el.setAttribute('data-v', s);
+      el.innerHTML = s.split('').map(function(c, i){
+        return '<i' + (old && old.charAt(i) !== c ? ' class="fd-roll"' : '') + '>' + c + '</i>';
+      }).join('');
+    }
+    function unit(id, name, cls){
+      return '<div class="fd-unit ' + (cls || '') + '"><div class="fd-digits" id="' + id + '"></div><small>' + name + '</small></div>';
+    }
+
+    function tick(){
+      var now = Date.now();
+      setTimeout(tick, 1000 - now % 1000 + 5);
+
+      if(now < begins){
+        var left = Math.ceil((begins - now) / 1000);
+        show('before', '<div class="fd-timer__label">We begin in</div><div class="fd-clock" role="timer">' +
+          unit('fdD', 'Days') + unit('fdH', 'Hours') + unit('fdM', 'Minutes') + unit('fdS', 'Seconds', 'fd-unit--sec') + '</div>');
+        digits('fdD', Math.floor(left / 86400));
+        digits('fdH', Math.floor(left / 3600) % 24);
+        digits('fdM', Math.floor(left / 60) % 60);
+        digits('fdS', left % 60);
+        return;
+      }
+
+      var d = new Date(now).toLocaleDateString('en-CA', { timeZone:'America/Chicago' }).split('-');
+      var today = Date.UTC(+d[0], d[1] - 1, +d[2]), n = Math.round((today - first) / DAY) + 1;
+      if(n > 21){
+        show('after', '<p class="fd-cheer">21 days complete. Thank you for fasting with us!</p>');
+        return;
+      }
+
+      var bars = '';
+      for(var i = 1; i <= 21; i++) bars += '<i style="--n:' + i + '"' + (i < n ? ' class="on"' : i === n ? ' class="now"' : '') + '></i>';
+      show('day' + n, '<div class="fd-day">Day ' + n + '<span>of 21</span></div><div class="fd-bars" aria-hidden="true">' + bars + '</div>' +
+        '<p class="fd-cheer">' + CHEERS.filter(function(c){ return n <= c[0]; })[0][1] + '</p><p class="fd-next" id="fdNext"></p>');
+
+      var next = central(today, 7);
+      if(now >= next) next = n < 21 ? central(today + DAY, 7) : 0;
+      var s = Math.ceil((next - now) / 1000);
+      $('fdNext').textContent = next ? 'Next morning devotion in ' + Math.floor(s / 3600) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) : '';
+    }
+    tick();
   }
-  showDates();
+  startTimer();
 
   /* ---------- jump links ---------- */
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
