@@ -474,15 +474,31 @@ body {
 .hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .hero [class*="pills"] > *,.hero [class*="pill"]:not([class*="pills"]),.hero [class*="chip"]:not([class*="chips"]),.hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .hero :is(a,button)[class*="ghost"],.hero :is(a,button)[class*="outline"],.hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.hero{display:block;height:auto;min-height:0;padding:clamp(112px,13vw,140px) 0 72px;background:linear-gradient(135deg,#42B9D2 0%,#1e6d84 100%)}
+.hero__title{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1}
+.section-label{padding-top:72px}
+.teams{max-width:1000px;margin:0 auto;padding:36px 40px 72px;text-align:center}
+.teams__list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.teams__list a{display:block;padding:16px 14px;border:1px solid rgba(66,185,210,.35);border-radius:10px;color:#1e6d84;font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s}
+.teams__list a:hover,.teams__list a:focus-visible{background:#1e6d84;color:#fff}
+.teams__note{margin-top:20px;color:#4a5d6a}
+.vol-photos{overflow:hidden;padding:0 0 72px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.vol-photos__track{display:flex;width:max-content;animation:volPhotoScroll 45s linear infinite}
+.vol-photos:hover .vol-photos__track{animation-play-state:paused}
+.vol-photo{flex-shrink:0;width:380px;height:260px;margin-right:18px;border-radius:18px;overflow:hidden;background:#f3f8fa}
+.vol-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes volPhotoScroll{to{transform:translateX(-50%)}}
+@media (max-width:760px){.teams__list{grid-template-columns:1fr 1fr}.teams{padding-left:20px;padding-right:20px}.vol-photo{width:250px;height:180px;margin-right:12px;border-radius:14px}}
+@media (max-width:600px){.hero{height:auto}.teams__list a{font-size:1.1rem;padding:14px 8px}}
+@media (prefers-reduced-motion:reduce){.vol-photos__track{animation:none}}
 </style>
 </head>
 <body>
 
 <!-- ══ HERO ══════════════════════════════════════════ -->
 <section class="hero">
-  <div class="hero__bg"></div>
-  <div class="hero__overlay"></div>
-
   <div class="hero__content">
     <span class="hero__eyebrow">Be the Church</span>
     <h1 class="hero__title">Volunteer <br><span>With Us</span></h1>
@@ -493,10 +509,6 @@ body {
     </a>
   </div>
 
-  <div class="hero__scroll">
-    <span>Scroll</span>
-    <div class="hero__scroll-line"></div>
-  </div>
 </section>
 
 <!-- ══ INTRO ══════════════════════════════════════════ -->
@@ -507,7 +519,7 @@ body {
 
   <div class="intro__stats">
     <div class="stat">
-      <span class="stat__num js-count" data-target="18">0</span>
+      <span class="stat__num js-count" data-target="17">0</span>
       <span class="stat__label">Ministry Teams</span>
     </div>
     <div class="stat">
@@ -528,19 +540,14 @@ body {
   <div class="section-label__line"></div>
 </div>
 
-<!-- Filter bar -->
-<div class="filter-bar">
-  <button class="filter-btn active" data-filter="all">All Teams</button>
-  <button class="filter-btn" data-filter="worship">Worship &amp; Experience</button>
-  <button class="filter-btn" data-filter="community">Community</button>
-  <button class="filter-btn" data-filter="ministry">Ministry</button>
-  <button class="filter-btn" data-filter="ops">Operations</button>
-</div>
+<section class="teams">
+  <ul class="teams__list" id="teamsList"></ul>
+  <p class="teams__note">Choose a team to open its interest form.</p>
+</section>
 
-<section class="cards-section">
-  <div class="cards-grid" id="cardsGrid">
-    <!-- Cards injected by JS -->
-  </div>
+<!-- ══ PHOTO BAR (hidden until VOL_PHOTOS has photos) ══ -->
+<section class="vol-photos" id="volPhotos" aria-label="Evolve volunteers" hidden>
+  <div class="vol-photos__track" id="volPhotosTrack"></div>
 </section>
 
 <!-- ══ NEXT STEPS ══════════════════════════════════════ -->
@@ -574,183 +581,102 @@ body {
 
 <!-- ══ JAVASCRIPT ══════════════════════════════════════ -->
 <script>
-const IMG = 'https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg';
-
 const TEAMS = [
   {
     name: 'Altar Helpers',
-    category: 'worship',
-    badge: 'Worship',
-    desc: 'Support moments of prayer and response at the altar and help facilitate powerful encounters with God during services.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/47/responses/new'
   },
   {
     name: 'Ambassadors',
-    category: 'community',
-    badge: 'Community',
-    desc: 'Be the first face people see. Represent the heart of Evolve by welcoming guests and helping them feel right at home.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/48/responses/new'
   },
   {
     name: 'Counters',
-    category: 'ops',
-    badge: 'Operations',
-    desc: 'Handle post-service financial counting with integrity and accuracy. A quiet but critical part of what keeps us going.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/227/responses/new'
   },
   {
     name: 'EVS',
-    category: 'ops',
-    badge: 'Operations',
-    desc: 'Keep our facility clean, welcoming, and ready for every service. Great things happen in spaces that are well cared for.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/49/responses/new'
   },
   {
     name: 'Evolve Apparel',
-    category: 'community',
-    badge: 'Community',
-    desc: 'Manage and distribute Evolve merchandise and branded gear, helping the church family represent with pride.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/50/responses/new'
   },
   {
     name: 'Evolve Community',
-    category: 'community',
-    badge: 'Community',
-    desc: 'Help plan and execute events that deepen relationships and strengthen our church family throughout the year.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/60/responses/new'
   },
   {
     name: 'Evolving Minds',
-    category: 'ministry',
-    badge: 'Ministry',
-    desc: 'Support our mental health and wellness ministry and help create spaces where people can grow whole in mind, body, and spirit.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/51/responses/new'
   },
   {
     name: 'Evolve Teens',
-    category: 'ministry',
-    badge: 'Ministry',
-    desc: 'Invest in the next generation. Walk alongside middle and high schoolers as they discover their identity in Christ.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/62/responses/new'
   },
   {
     name: 'Evolve Kids',
-    category: 'ministry',
-    badge: 'Ministry',
-    desc: 'Step into the joy of helping kids know God\'s love. Volunteer with Evolve Kids and make a real impact, one child at a time.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/61/responses/new'
   },
   {
     name: 'Greeters',
-    category: 'community',
-    badge: 'Community',
-    desc: 'Be the smile at the door. Greeters help every person who walks in feel seen, valued, and genuinely welcomed.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/33/responses/new'
   },
   {
     name: 'Healthcare Ministry',
-    category: 'ministry',
-    badge: 'Ministry',
-    desc: 'Use your medical expertise to serve the congregation and community where faith and calling come together.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/53/responses/new'
   },
   {
     name: 'Lobby Management',
-    category: 'ops',
-    badge: 'Operations',
-    desc: 'Keep our lobby and common areas running smoothly before, during, and after services for an excellent guest experience.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/56/responses/new'
   },
   {
     name: 'Outreach',
-    category: 'ministry',
-    badge: 'Ministry',
-    desc: 'Bring hope to Milwaukee and beyond. Join our Outreach team to meet real needs and share God\'s love in the community.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/202/responses/new'
   },
   {
     name: 'Production',
-    category: 'worship',
-    badge: 'Worship',
-    desc: 'Use your technical talents for the Kingdom. Run cameras, lighting, graphics, and audio to create a powerful worship experience.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/57/responses/new'
   },
   {
     name: 'Parking Lot',
-    category: 'community',
-    badge: 'Community',
-    desc: 'First impressions start in the parking lot. Help guests arrive safely and feel welcomed before they even step inside.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/58/responses/new'
   },
   {
     name: 'Social Media',
-    category: 'ops',
-    badge: 'Operations',
-    desc: 'Help tell the Evolve story online. Create content, engage followers, and extend our reach to people far and near.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/63/responses/new'
   },
   {
     name: 'Stage Crew',
-    category: 'worship',
-    badge: 'Worship',
-    desc: 'Support our worship team by setting up, breaking down, and making sure every service runs exactly as it should.',
     formUrl: 'https://evolvenation.ccbchurch.com/goto/forms/46/responses/new'
   },
 ];
 
-// ── Build cards ───────────────────────────────────────
-const grid = document.getElementById('cardsGrid');
+// ── Team names ───────────────────────────────────────
+document.getElementById('teamsList').innerHTML = TEAMS
+  .slice().sort((a, b) => a.name.localeCompare(b.name))
+  .map(t => `<li><a href="${t.formUrl}" target="_blank" rel="noopener">${t.name}</a></li>`)
+  .join('');
 
-function buildCards(filter) {
-  grid.innerHTML = '';
-  const filtered = filter === 'all' ? TEAMS : TEAMS.filter(t => t.category === filter);
-  filtered.forEach((team, i) => {
-    const card = document.createElement('article');
-    card.className = 'vol-card';
-    card.dataset.category = team.category;
-    card.innerHTML = `
-      <div class="vol-card__img">
-        <img src="${IMG}" alt="${team.name}" loading="lazy" />
-        <span class="vol-card__badge">${team.badge}</span>
-      </div>
-      <div class="vol-card__body">
-        <h3 class="vol-card__name">${team.name}</h3>
-        <p class="vol-card__desc">${team.desc}</p>
-        <a href="${team.formUrl}" target="_blank" rel="noopener" class="vol-card__btn" aria-label="I'm interested in ${team.name}">
-          I'm Interested
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>`;
-    grid.appendChild(card);
-
-    // staggered entrance
-    setTimeout(() => card.classList.add('visible'), 60 * (i % 9));
-  });
-  observeCards();
-}
-
-buildCards('all');
-
-// ── Filter buttons ────────────────────────────────────
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    buildCards(btn.dataset.filter);
-  });
-});
-
-// ── Intersection observer for card reveal ─────────────
-function observeCards() {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.vol-card:not(.visible)').forEach(c => io.observe(c));
+// ── Photo bar: add or swap photo links here ───────────
+const VOL_PHOTOS = [
+  'https://media.thechurchcoassets.com/accounts/5782/a6adb375-6047-4155-8c5b-0883fac3a12b-./DSC07093__largepreview__.webp',
+  'https://media.thechurchcoassets.com/accounts/5782/448fac37-33c0-427a-b5b4-0ce24fef190a-./DSC05171__largepreview__.webp',
+  'https://media.thechurchcoassets.com/accounts/5782/21a6b214-3be7-455a-9b40-987020bc9e9c-./KTN_7525__largepreview__.webp',
+  'https://media.thechurchcoassets.com/accounts/5782/3ed362f4-88a9-4a6d-bcf7-563f3402d10e-./Z52_0400__largepreview__.webp',
+  'https://media.thechurchcoassets.com/accounts/5782/6e103a20-e634-433d-8d86-9fdf615b923f-./DSC04942__largepreview__.webp',
+  'https://media.thechurchcoassets.com/accounts/5782/dd2ca2a3-9f66-44c6-82cb-11bd45dc1f65-./DSC04024__largepreview__.webp',
+  'https://media.thechurchcoassets.com/accounts/5782/41ce2c73-84d0-404d-9ccd-e026979aae82-./DSC07075__largepreview__.webp'
+];
+if (VOL_PHOTOS.length) {
+  const track = document.getElementById('volPhotosTrack');
+  // Repeat until one set is wider than any screen, then double it for a seamless loop
+  let set = [];
+  while (set.length < 8) set = set.concat(VOL_PHOTOS);
+  track.innerHTML = set.concat(set).map((src, i) =>
+    `<div class="vol-photo"><img loading="${i < 4 ? 'eager' : 'lazy'}" src="${src}" alt="${i < VOL_PHOTOS.length ? 'Evolve volunteers' : ''}" onerror="this.style.display='none'"></div>`).join('');
+  track.style.animationDuration = (set.length * 6) + 's';
+  document.getElementById('volPhotos').hidden = false;
 }
 
 // ── Count-up stats ────────────────────────────────────

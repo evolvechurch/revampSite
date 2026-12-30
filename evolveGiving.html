@@ -201,6 +201,15 @@ em,i,cite,blockquote,q,address{font-style:normal !important}
 .gv-contact :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .gv-contact [class*="pills"] > *,.gv-contact [class*="pill"]:not([class*="pills"]),.gv-contact [class*="chip"]:not([class*="chips"]),.gv-contact [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .gv-contact :is(a,button)[class*="ghost"],.gv-contact :is(a,button)[class*="outline"],.gv-contact :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.gv-hero::after{content:none}
+.gv-hero-inner{padding:clamp(112px,13vw,140px) 20px 72px}
+.gv-cards{grid-template-columns:repeat(4,1fr);gap:22px}
+.gv-card h3{font-size:25px}
+.gv-card-body{padding:22px 20px 24px}
+@media (max-width:1000px){.gv-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.gv-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -208,7 +217,6 @@ em,i,cite,blockquote,q,address{font-style:normal !important}
 
   <!-- HERO -->
   <section class="gv-hero">
-    <img class="gv-hero-bg" src="https://media.thechurchcoassets.com/accounts/5782/8f958184-d7f1-456b-a685-8d275e580138-./EC-Sunday-Next-DA-0164__largepreview__.webp" alt="" onerror="this.style.display='none'">
     <div class="gv-hero-inner">
       <div class="gv-eyebrow">Giving</div>
       <h1>Give Generously. <br><span>Change a City.</span></h1>
@@ -245,7 +253,7 @@ em,i,cite,blockquote,q,address{font-style:normal !important}
       <div class="gv-center">
         <div class="gv-eyebrow">Where your gift goes</div>
         <h2 class="gv-h2" style="margin-top:10px">Choose Where to Give</h2>
-        <p class="gv-lead" style="margin-top:14px">Give to the general fund or direct your gift to a specific ministry. Every dollar goes to work in our church and our city.</p>
+        <p class="gv-lead" style="margin-top:14px">Choose the fund or ministry you want to support. Every dollar goes to work in our church and our city.</p>
       </div>
       <div class="gv-cards" id="gv-cards"></div>
     </div>
@@ -364,24 +372,22 @@ var GV_IMG = [
 
 /* link: leave '' to use GV_GENERAL_LINK until the ministry link is ready */
 var GV_MINISTRIES = [
-  { featured: true, tag: 'Tithes and Offerings', title: 'General Fund', img: GV_IMG[1], link: '',
-    text: 'Your tithes and offerings support everything we do as a church, from Sunday Worship Experiences to outreach across the city.' },
-  { tag: 'Ages Birth to 5th Grade', title: 'Evolve Kids', img: GV_IMG[0], link: '',
-    text: 'Safe, fun and Jesus-centered environments where kids learn who God is and who He made them to be.' },
-  { tag: 'Middle and High School', title: 'NextGen and Teens', img: GV_IMG[2], link: '',
-    text: 'Mentoring, discipleship and community that help teens build real faith and lead with purpose.' },
-  { tag: 'Housing', title: 'Single Parent Housing Initiative', img: GV_IMG[1], link: '',
-    text: 'Helping single parents secure stable, affordable housing so their families can grow and thrive.' },
-  { tag: 'Wellness', title: 'Mental Health', img: GV_IMG[0], link: '',
-    text: 'Support, care and resources for anyone carrying anxiety, depression or the weight of a hard season.' },
-  { tag: 'Care', title: 'Grieving Ministry', img: GV_IMG[2], link: '',
-    text: 'Walking alongside families through loss with prayer, presence and practical support.' },
-  { tag: 'Men', title: 'Cave of a Thousand Men', img: GV_IMG[1], link: '',
-    text: 'Building men of faith who lead their homes, show up for their communities and stand together.' },
-  { tag: 'Young Adults', title: 'FRWD', img: GV_IMG[0], link: '',
-    text: 'A community for young adults to grow in faith, find friendship and move forward with purpose.' },
-  { tag: 'Missions', title: 'Outreach and Missions', img: GV_IMG[2], link: '',
-    text: 'Serving our neighbors in Milwaukee and partnering with efforts that bring hope around the world.' }
+  { tag: 'Worship', title: 'Tithes', img: GV_IMG[1], link: '',
+    text: 'Honor God with the first of what He has given you and support everything we do as a church.' },
+  { tag: 'Generosity', title: 'Offering', img: GV_IMG[0], link: '',
+    text: 'Give above your tithe to help us reach more people and meet needs as they come up.' },
+  { tag: 'Kids and Teens', title: 'Youth Ministry', img: GV_IMG[2], link: '',
+    text: 'Mentoring, discipleship and community that help young people build real faith.' },
+  { tag: 'Missions', title: 'Outreach', img: GV_IMG[1], link: '',
+    text: 'Serving our neighbors in Milwaukee and sharing hope beyond our walls.' },
+  { tag: 'Community', title: 'Evolve Community', img: GV_IMG[0], link: '',
+    text: 'Local partnerships and events that meet real needs across our city.' },
+  { tag: 'Building', title: 'Mission Fund: Debt Freedom', img: GV_IMG[2], link: '',
+    text: 'Help our church become debt free so more of every gift goes to ministry.' },
+  { tag: 'Housing', title: 'Single Parent Housing', img: GV_IMG[1], link: '',
+    text: 'Helping single parents secure stable, affordable housing so their families can thrive.' },
+  { tag: 'College', title: 'College Ministry', img: GV_IMG[0], link: '',
+    text: 'Faith, friendship and community for students during their college years.' }
 ];
 
 /* video: YouTube video ID. Leave '' to show a Coming Soon slot. */
@@ -429,7 +435,7 @@ function sendHeight() {
       '<div class="gv-card-body">' +
         '<h3>' + esc(m.title) + '</h3>' +
         '<p>' + esc(m.text) + '</p>' +
-        '<a class="gv-btn ' + (m.featured ? 'gv-btn-gold' : 'gv-btn-teal') + '" href="' + esc(link) + '" target="_top">Give to ' + esc(m.featured ? 'the General Fund' : m.title) + '</a>' +
+        '<a class="gv-btn ' + (m.featured ? 'gv-btn-gold' : 'gv-btn-teal') + '" href="' + esc(link) + '" target="_top" aria-label="Give: ' + esc(m.title) + '">Give</a>' +
       '</div></article>';
   }).join('');
 

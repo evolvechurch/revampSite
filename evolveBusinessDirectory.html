@@ -626,6 +626,17 @@ body {
 .dir-hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .dir-hero [class*="pills"] > *,.dir-hero [class*="pill"]:not([class*="pills"]),.dir-hero [class*="chip"]:not([class*="chips"]),.dir-hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .dir-hero :is(a,button)[class*="ghost"],.dir-hero :is(a,button)[class*="outline"],.dir-hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.dir-hero{padding:clamp(112px,13vw,140px) 24px 64px}
+.dir-hero h1{letter-spacing:.02em}
+.disclaimer-band{padding:32px 24px}
+.disclaimer-inner{max-width:1072px}
+.disclaimer-head{font-size:.95rem;letter-spacing:.08em;margin-bottom:8px}
+.disclaimer-text{font-size:.85rem}
+.controls-section{padding-top:48px}
+.form-desc a{color:#328da0}
+.dir-hero h1 span{background:none;-webkit-text-fill-color:currentColor;animation:none}
 </style>
 
 <!-- ══ HERO ══════════════════════════════════════════════ -->
@@ -687,6 +698,7 @@ body {
       <div class="form-eyebrow">Join the Directory</div>
       <div class="form-title">List Your <span>Business</span></div>
       <p class="form-desc">Are you an Evolve member who owns or operates a business? Submit your information below to be featured in our Business Directory. Submissions are reviewed before publishing.</p>
+      <p class="form-desc">Already listed? Email <a href="mailto:connect@evolvenation.org?subject=Business%20Directory%20update">connect@evolvenation.org</a> to update or remove your listing.</p>
     </div>
     <div class="form-frame-wrap">
       <iframe
@@ -1916,7 +1928,7 @@ const BUSINESSES = [
     phone: "414-552-0806",
     email: "renaelhood@skynnsugar.com",
     website: "https://skynnsugar.com",
-    tagline: "Re'Nae's Skyn & Sugar provides hair removal services using sugar paste — an all natural alternative to wax.",
+    tagline: "Re'Nae's Skyn & Sugar provides hair removal services using sugar paste, an all natural alternative to wax.",
     facebook: null,
     instagram: null,
     tiktok: null,

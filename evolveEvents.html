@@ -777,6 +777,72 @@ body {
   .event-card.featured.open .event-expanded { padding: 18px 18px 22px; }
   .event-desc { max-width: none; }
 }
+
+/* ===== Website Notes 12/29: standard header + calendar grid ===== */
+.hero-banner{height:auto;background:linear-gradient(135deg,#42B9D2 0%,#1e6d84 100%);text-align:center}
+.hero-content{position:static;max-width:860px;margin:0 auto;padding:clamp(112px,13vw,140px) 24px 72px}
+.hero-eyebrow{justify-content:center;margin-bottom:14px}
+.eyebrow-line{display:none}
+.eyebrow-text{font-size:14px}
+.hero-content h1{font-size:clamp(2.8rem,8vw,5.4rem);line-height:.95;text-shadow:none;letter-spacing:0}
+.hero-content h1 span{display:inline;font:inherit}
+.hero-sub{margin:18px auto 0;max-width:560px}
+.content-wrap{padding-top:56px}
+.cal-head{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:24px}
+.cal-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;text-transform:uppercase;color:#1a2a34;min-width:8.5em;text-align:center;line-height:1}
+.cal-title span{color:#328da0}
+.cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(66,185,210,.5);background:#fff;color:#1e6d84;font-size:20px;cursor:pointer;flex-shrink:0}
+.cal-nav:hover:not(:disabled){background:#1e6d84;color:#fff}
+.cal-nav:disabled{opacity:.35;cursor:default}
+.cal{border:1px solid #d5e6eb;border-radius:12px;overflow:hidden;background:#d5e6eb}
+.cal-dow,.cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.cal-week{margin-top:1px}
+.cal-dow{background:#1e6d84}
+.cal-dow span{padding:10px 4px;text-align:center;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.cal-day{background:#fff;min-height:118px;padding:8px}
+.cal-day.is-blank{background:#f3f8fa}
+.cal-num{display:block;font-size:14px;font-weight:600;color:#4a5d6a;margin-bottom:6px}
+.is-today .cal-num{width:26px;height:26px;margin:-4px 0 4px -4px;line-height:26px;border-radius:50%;background:#1e6d84;color:#fff;text-align:center}
+.cal-chip{display:block;width:100%;text-align:left;border:0;border-radius:8px;background:#e6f6fa;color:#1a2a34;padding:0 0 7px;margin-bottom:6px;overflow:hidden;cursor:pointer;font-family:'Open Sans',sans-serif}
+.cal-chip:hover,.cal-chip[aria-expanded="true"]{background:#c9edf5}
+.cal-chip:focus-visible,.cal-item-btn:focus-visible,.cal-nav:focus-visible{outline:2px solid #1e6d84;outline-offset:2px}
+.cal-chip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cal-chip-name{display:block;padding:7px 8px 0;font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.cal-chip-time{display:block;padding:2px 8px 0;font-size:12px;color:#4a5d6a}
+.cal-panel{display:grid;grid-template-columns:minmax(0,380px) 1fr;background:#fff;margin-top:1px;border-top:3px solid #42B9D2;scroll-margin:24px}
+.cal-panel:not(:has(.cal-panel-img)){grid-template-columns:1fr}
+.cal-panel-img{width:100%;height:100%;max-height:420px;object-fit:contain;background:#f3f8fa;display:block}
+.cal-panel-body{position:relative;padding:28px 64px 28px 28px}
+.cal-panel-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#f3f8fa;color:#1a2a34;font-size:16px;cursor:pointer}
+.cal-panel-date{color:#328da0;font-weight:700;font-size:14px}
+.cal-panel h3{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:800;line-height:1.05;color:#1a2a34;margin:6px 0}
+.cal-panel-loc{color:#4a5d6a;font-size:14px;margin-bottom:12px}
+.cal-panel .event-desc{font-size:15px;max-width:none}
+.cal-list{display:none}
+.cal-none{text-align:center;margin-top:20px;color:#4a5d6a}
+@media (max-width:680px){
+  .cal-day{min-height:48px;padding:6px 2px;text-align:center}
+  .cal-num,.is-today .cal-num{margin:0 auto}
+  .cal-chip{display:none}
+  .cal-day.has-events::after{content:'';display:block;width:7px;height:7px;border-radius:50%;background:#42B9D2;margin:3px auto 0}
+  .cal-dow span{font-size:13px;letter-spacing:0}
+  .cal-head{gap:6px}
+  .cal-title{min-width:0;flex:1}
+  .cal-list{display:block;margin-top:20px}
+  .cal-item{border-bottom:1px solid #d5e6eb}
+  .cal-item-btn{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;background:none;border:0;text-align:left;cursor:pointer;color:#1a2a34;font-family:'Open Sans',sans-serif}
+  .cal-item-date{width:42px;text-align:center;font-size:12px;color:#4a5d6a;flex-shrink:0}
+  .cal-item-date b{display:block;font-size:22px;line-height:1.1;color:#1e6d84}
+  .cal-item-text{flex:1;min-width:0;overflow-wrap:anywhere}
+  .cal-item-text strong{display:block;font-size:16px;line-height:1.3}
+  .cal-item-text small{font-size:13px;color:#4a5d6a}
+  .cal-item img{width:64px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0}
+  .cal-panel{grid-template-columns:1fr}
+  .cal-panel-body{padding:20px 16px 24px}
+  .cal-panel h3{padding-right:40px}
+}
+.photo-strip-item.labeled::before{color:#fff;font-size:13px}
+.photo-strip-item img{filter:none}
 </style>
 </head>
 <body>
@@ -787,10 +853,6 @@ body {
 
   <!-- ════ HERO BANNER ════ -->
   <div class="hero-banner">
-    <img class="hero-banner-img"
-      src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg"
-      alt="Evolve Church community" loading="eager">
-    <div class="hero-banner-overlay"></div>
     <div class="hero-content">
       <div class="hero-eyebrow">
         <span class="eyebrow-line"></span>
@@ -799,22 +861,13 @@ body {
       <h1>What's <br><span>happening</span></h1>
       <p class="hero-sub">Every event is an opportunity to grow, connect, and be part of something bigger than yourself.</p>
     </div>
-    <div class="hero-scroll-cue">
-      <span>Scroll</span>
-
-    </div>
   </div>
-
-  <!-- ════ MONTH TABS ════ -->
-  <nav class="month-nav-wrap" style="padding-top:40px">
-    <div class="month-nav" id="monthNav"></div>
-  </nav>
 
   <!-- ════ MAIN CONTENT ════ -->
   <main class="content-wrap">
 
     <div class="error-banner" id="errorBanner">
-      <strong>Couldn't load live events.</strong> Showing preview data — connect the Cloudflare Worker to display real events.
+      <strong>Couldn't load live events.</strong> Please check back soon, or email connect@evolvenation.org.
     </div>
 
     <div id="eventsRoot">
@@ -827,79 +880,24 @@ body {
     <!-- ── PHOTO MOSAIC STRIP ── -->
     <div class="photo-strip reveal" id="photoStrip">
       <div class="photo-strip-item labeled" data-label="Life at Evolve">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Evolve Church community" loading="lazy">
+        <img src="https://media.thechurchcoassets.com/accounts/5782/fcb023a2-2f52-4f52-85d6-6a8041c1d12b-./DSC08632__largepreview__.webp" alt="Three people showing off their Disciple jerseys" loading="lazy">
       </div>
       <div class="photo-strip-item">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Evolve Church worship" loading="lazy" style="object-position:center 20%">
+        <img src="https://media.thechurchcoassets.com/accounts/5782/497b4574-a381-4315-8a92-151beba613b7-./DSC09916__largepreview__.webp" alt="Children singing on stage" loading="lazy">
       </div>
       <div class="photo-strip-item">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Evolve Church community" loading="lazy" style="object-position:center 80%">
+        <img src="https://media.thechurchcoassets.com/accounts/5782/1db979ca-2029-425f-bc3b-c192db10e63f-./KTN_5399__largepreview__.webp" alt="A full crowd at an Evolve gathering" loading="lazy">
       </div>
       <div class="photo-strip-item">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Evolve Church gathering" loading="lazy" style="object-position:right center">
+        <img src="https://media.thechurchcoassets.com/accounts/5782/448fac37-33c0-427a-b5b4-0ce24fef190a-./DSC05171__largepreview__.webp" alt="Volunteers serving a meal" loading="lazy">
       </div>
       <div class="photo-strip-item">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Evolve Church kids" loading="lazy" style="object-position:left center">
-      </div>
-    </div>
-
-    <!-- ── VIDEO SECTION ── -->
-    <div class="video-section reveal">
-      <div class="video-section-inner">
-        <div class="video-section-header">
-          <div>
-            <h2>Watch &amp; <span>experience</span></h2>
-            <p style="margin-top:8px;font-size:13px;color:#4a5d6a">Catch a message or relive a moment from our services and events.</p>
-          </div>
-          <a href="https://www.evolvenation.org/sermons" class="btn-ghost" target="_blank">
-            All Sermons
-
-          </a>
-        </div>
-        <div class="video-grid">
-          <!-- Main featured video -->
-          <div class="video-thumb main" role="button" tabindex="0" aria-label="Play video: Sunday Service" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openVideo('latest')">
-            <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Latest message" loading="lazy">
-            <div class="video-play-overlay">
-              <div class="play-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#07141a"><path d="M6 4l14 8-14 8z"/></svg></div>
-            </div>
-            <div class="video-caption">
-              <span class="vc-tag">Latest Message</span>
-              <div class="vc-title">Sunday Service — Watch Now</div>
-            </div>
-          </div>
-          <!-- Side videos -->
-          <div class="video-side-stack">
-            <div class="video-thumb side" role="button" tabindex="0" aria-label="Play video: Live Worship Recap" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openVideo('worship')">
-              <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Worship night" loading="lazy" style="object-position:center 10%">
-              <div class="video-play-overlay">
-                <div class="play-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#07141a"><path d="M6 4l14 8-14 8z"/></svg></div>
-              </div>
-              <div class="video-caption">
-                <span class="vc-tag">Worship Night</span>
-                <div class="vc-title">Live Worship Recap</div>
-              </div>
-            </div>
-            <div class="video-thumb side" role="button" tabindex="0" aria-label="Play video: Life Groups Highlight" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="openVideo('community')">
-              <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="Community" loading="lazy" style="object-position:center 70%">
-              <div class="video-play-overlay">
-                <div class="play-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#07141a"><path d="M6 4l14 8-14 8z"/></svg></div>
-              </div>
-              <div class="video-caption">
-                <span class="vc-tag">Community</span>
-                <div class="vc-title">Life Groups Highlight</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <img src="https://media.thechurchcoassets.com/accounts/5782/4b193496-fd79-4bee-999f-0f7a6818a6dc-./IMG_9004__largepreview__.webp" alt="A smiling guest at an Evolve event" loading="lazy">
       </div>
     </div>
 
     <!-- ── STAY CONNECTED ── -->
     <div class="stay-connected reveal">
-      <div class="stay-connected-bg">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="" aria-hidden="true" loading="lazy">
-      </div>
       <div class="stay-connected-inner">
         <div class="stay-connected-text">
           <h3>Stay <span>connected</span></h3>
@@ -920,28 +918,6 @@ body {
   </main>
 </div>
 
-<!-- ── VIDEO MODAL ── -->
-<div class="video-modal" id="videoModal" onclick="closeVideo(event)">
-  <div class="video-modal-inner">
-    <button class="video-modal-close" onclick="closeModal()">
-
-      Close
-    </button>
-    <div class="video-modal-frame" id="videoFrame">
-      <div class="video-modal-placeholder">
-        <img src="https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg" alt="">
-        <div class="video-modal-placeholder-text">
-          <p id="videoModalLabel">Latest Message</p>
-          <a href="https://www.youtube.com/@evolvenationmke/" target="_blank">
-
-            Watch on YouTube
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
 // ─────────────────────────────
 // CONFIG
@@ -954,14 +930,14 @@ const IMG = 'https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9
 // SAMPLE DATA
 // ─────────────────────────────
 const SAMPLE_EVENTS = [
-  { id:1, name:"Sunday Worship Service", date:"2026-06-07", time:"9:00 AM – 12:00 PM", location:"6550 N 76th St, Milwaukee", description:"Join us for one of our three Sunday morning services at 9:00 AM, 10:30 AM, or 12:00 PM. Come as you are — this is a space for everyone.", tags:["Worship","Weekly"], link:"https://www.evolvenation.org", featured:true, image:IMG },
+  { id:1, name:"Sunday Worship Service", date:"2026-06-07", time:"9:00 AM – 12:00 PM", location:"6550 N 76th St, Milwaukee", description:"Join us for one of our three Sunday morning services at 9:00 AM, 10:30 AM, or 12:00 PM. Come as you are. This is a space for everyone.", tags:["Worship","Weekly"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:2, name:"Life Groups Kickoff", date:"2026-06-14", time:"6:00 PM – 8:00 PM", location:"Evolve Church", description:"Kick off a new season of Life Groups. Whether you're new or returning, come find a group that's right for you.", tags:["Life Groups","Community"], link:"https://www.evolvenation.org/life-groups", featured:false },
-  { id:3, name:"Evolve Teens Summer Hangout", date:"2026-06-21", time:"4:00 PM – 7:00 PM", location:"Evolve Church", description:"A summer hangout for teens — games, food, and real conversations. All middle and high school students welcome.", tags:["Teens","Youth"], link:"https://www.evolvenation.org/evolve-teens-2" },
+  { id:3, name:"Evolve Teens Summer Hangout", date:"2026-06-21", time:"4:00 PM – 7:00 PM", location:"Evolve Church", description:"A summer hangout for teens: games, food, and real conversations. All middle and high school students welcome.", tags:["Teens","Youth"], link:"https://www.evolvenation.org/evolve-teens-2" },
   { id:4, name:"Cave of a Thousand Men", date:"2026-06-28", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"Cave of a Thousand Men is a men's gathering built around brotherhood, growth, and accountability. Come ready for real talk.", tags:["Men's Ministry"], link:"https://www.evolvenation.org/cave" },
   { id:5, name:"Baptism Sunday", date:"2026-07-05", time:"10:30 AM Service", location:"6550 N 76th St, Milwaukee", description:"Celebrate new life with us! If you've decided to follow Jesus and want to take the step of baptism, sign up and make it official.", tags:["Baptism","Milestone"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:6, name:"Evolving Singles Mixer", date:"2026-07-12", time:"6:30 PM – 9:00 PM", location:"Evolve Church", description:"A relaxed evening for single adults to connect, share a meal, and build community.", tags:["Singles","Community"], link:"https://www.evolvenation.org/evolving-singles" },
   { id:7, name:"Evolve Kids VBS", date:"2026-07-20", time:"9:00 AM – 12:00 PM", location:"Evolve Church", description:"Vacation Bible School for kids ages 4–12. A week of stories, crafts, games, and Jesus. Registration required.", tags:["Kids","VBS"], link:"https://www.evolvenation.org/evolve-kids-2" },
-  { id:8, name:"Prayer & Worship Night", date:"2026-07-25", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"An evening set aside for prayer, worship, and seeking God together. No agenda — just presence.", tags:["Prayer","Worship"], link:"https://www.evolvenation.org" },
+  { id:8, name:"Prayer & Worship Night", date:"2026-07-25", time:"7:00 PM – 9:00 PM", location:"Evolve Church", description:"An evening set aside for prayer, worship, and seeking God together. No agenda, just presence.", tags:["Prayer","Worship"], link:"https://www.evolvenation.org" },
   { id:9, name:"Back to School Bash", date:"2026-08-09", time:"12:00 PM – 4:00 PM", location:"Evolve Church", description:"We're sending kids back to school with backpacks, supplies, and a whole lot of love. Free and open to the community.", tags:["Community","Outreach"], link:"https://www.evolvenation.org", featured:true, image:IMG },
   { id:10, name:"Discipleship Interest Night", date:"2026-08-19", time:"6:30 PM – 8:00 PM", location:"Evolve Church", description:"Curious about discipleship? Come hear what it means to grow deeper in your faith.", tags:["Discipleship","Growth"], link:"https://www.evolvenation.org/discipleship-2" }
 ];
@@ -986,191 +962,165 @@ function groupByMonth(events) {
   Object.values(groups).forEach(g => g.events.sort((a,b) => a._parsed - b._parsed));
   return Object.entries(groups).sort(([a],[b]) => a.localeCompare(b)).map(([,v]) => v);
 }
-function escAttr(s) { return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
-
 // ─────────────────────────────
 // RENDER
 // ─────────────────────────────
+let calMonths = [];   // every month from the first event to the last
+let calIndex  = 0;    // month on screen
+let calByKey  = {};   // "2027-0" -> events
+let calOpen   = null; // { day, id } shown in the detail panel
+
+const monthKey = (y, m) => y + '-' + m;
+
 function renderPage(events) {
-  const groups = groupByMonth(events);
+  const groups = groupByMonth((events || []).filter(ev => ev && ev.date && !isNaN(parseDate(ev.date))));
   if (!groups.length) { renderEmpty(); return; }
 
-  const nav  = document.getElementById('monthNav');
+  calByKey = {};
+  let uid = 0;
+  groups.forEach(g => {
+    g.events.forEach(ev => ev._id = uid++);
+    calByKey[monthKey(g.year, g.month)] = g.events;
+  });
+
+  const first = groups[0], last = groups[groups.length - 1];
+  calMonths = [];
+  for (let y = first.year, m = first.month; y < last.year || (y === last.year && m <= last.month);) {
+    calMonths.push({ year: y, month: m });
+    if (++m > 11) { m = 0; y++; }
+  }
+
+  // Open on the month of the next upcoming event
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const next = groups.flatMap(g => g.events).find(ev => ev._parsed >= today);
+  calIndex = next ? calMonths.findIndex(c => c.year === next._parsed.getFullYear() && c.month === next._parsed.getMonth()) : 0;
+  calOpen = null;
+  renderMonth();
+}
+
+function renderMonth() {
+  const { year, month } = calMonths[calIndex];
+  const events = calByKey[monthKey(year, month)] || [];
+  const today = new Date();
+  const isToday = d => d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+  const lead = new Date(year, month, 1).getDay();
+  const total = new Date(year, month + 1, 0).getDate();
+  const weeks = Math.ceil((lead + total) / 7);
+
+  let grid = '';
+  for (let w = 0; w < weeks; w++) {
+    grid += '<div class="cal-week">';
+    for (let i = 0; i < 7; i++) {
+      const d = w * 7 + i - lead + 1;
+      if (d < 1 || d > total) { grid += '<div class="cal-day is-blank"></div>'; continue; }
+      const list = events.filter(ev => ev._parsed.getDate() === d);
+      grid += `<div class="cal-day${list.length ? ' has-events' : ''}${isToday(d) ? ' is-today' : ''}" data-day="${d}">
+        <span class="cal-num">${d}</span>${list.map(renderChip).join('')}</div>`;
+    }
+    grid += '</div>';
+  }
+
   const root = document.getElementById('eventsRoot');
-  nav.innerHTML = '';
-  root.innerHTML = '';
+  root.innerHTML = `
+    <div class="cal-head">
+      <button class="cal-nav" id="calPrev" aria-label="Previous month" ${calIndex === 0 ? 'disabled' : ''}>&#8592;</button>
+      <h2 class="cal-title" aria-live="polite">${MONTHS[month]} <span>${year}</span></h2>
+      <button class="cal-nav" id="calNext" aria-label="Next month" ${calIndex === calMonths.length - 1 ? 'disabled' : ''}>&#8594;</button>
+    </div>
+    <div class="cal">
+      <div class="cal-dow">${DAYS.map(d => `<span>${d}</span>`).join('')}</div>
+      ${grid}
+    </div>
+    ${events.length ? '' : '<p class="cal-none">No events this month.</p>'}
+    <div class="cal-list">${events.map(renderListItem).join('')}</div>`;
 
-  groups.forEach((group, idx) => {
-    const tabId = `month-${idx}`;
-
-    const tab = document.createElement('button');
-    tab.className = 'month-tab' + (idx === 0 ? ' active' : '');
-    tab.dataset.target = tabId;
-    tab.textContent = MONTHS[group.month].slice(0,3).toUpperCase() + " '" + String(group.year).slice(-2);
-    tab.addEventListener('click', () => switchMonth(tabId));
-    nav.appendChild(tab);
-
-    const section = document.createElement('div');
-    section.className = 'month-section' + (idx === 0 ? ' visible' : '');
-    section.id = tabId;
-    section.innerHTML = `
-      <div class="month-header">
-        <span class="month-label">${MONTHS[group.month]}</span>
-        <span class="month-year">${group.year}</span>
-        <span class="month-count">${group.events.length} Event${group.events.length!==1?'s':''}</span>
-      </div>
-      <div class="events-list">
-        ${group.events.map(ev => ev.featured ? renderFeaturedCard(ev) : renderRowCard(ev)).join('')}
-      </div>
-    `;
-    root.appendChild(section);
-  });
-
-  // Wire toggles
-  document.querySelectorAll('.event-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const wasOpen = card.classList.contains('open');
-      document.querySelectorAll('.event-card.open').forEach(c => c.classList.remove('open'));
-      if (!wasOpen) card.classList.add('open');
-    });
-  });
-
-  // Stagger first month
-  requestAnimationFrame(() => {
-    document.querySelectorAll('#month-0 .event-card').forEach((c, i) => {
-      c.style.opacity = '0';
-      c.style.transform = 'translateY(12px)';
-      c.style.transition = `opacity 0.35s ease ${i*0.06}s, transform 0.35s ease ${i*0.06}s`;
-      requestAnimationFrame(() => { c.style.opacity='1'; c.style.transform='translateY(0)'; });
-    });
-  });
+  document.getElementById('calPrev').onclick = () => { calIndex--; calOpen = null; renderMonth(); };
+  document.getElementById('calNext').onclick = () => { calIndex++; calOpen = null; renderMonth(); };
+  root.querySelectorAll('[data-event]').forEach(btn =>
+    btn.addEventListener('click', () => toggleEvent(+btn.dataset.event, btn)));
 }
 
-function renderFeaturedCard(ev) {
-  const d = ev._parsed;
-  const tags = (ev.tags||[]).map(t=>`<span class="event-tag">${t}</span>`).join('');
-  return `
-    <div class="event-card featured">
-      <div class="event-main">
-        <div class="event-featured-img">
-          <img src="${ev.image||IMG}" alt="${ev.name}" loading="lazy">
-        </div>
-        <div class="event-info-side">
-          <div class="event-date-block">
-            <span class="event-date-day">${d.getDate()}</span>
-            <div class="event-date-right">
-              <span class="event-date-dow">${DAYS[d.getDay()]}</span>
-              <span class="event-date-month">${MONTHS[ev._parsed.getMonth()].slice(0,3)}</span>
-            </div>
-          </div>
-          <div class="event-name">${ev.name}</div>
-          <div class="event-meta">
-            ${ev.time?`<span class="event-meta-item">${ev.time}</span>`:''}
-            ${ev.location?`<span class="event-meta-item">${ev.location}</span>`:''}
-          </div>
-          ${tags?`<div class="event-tags">${tags}</div>`:''}
-        </div>
-      </div>
-      <div class="event-arrow">
-
-      </div>
-      <div class="event-expanded">
-        ${ev.description?`<p class="event-desc">${ev.description}</p>`:''}
-        <div class="event-actions">
-          ${ev.link?`<a href="${ev.link}" target="_blank" class="btn-primary">Learn More</a>`:''}
-          <button class="btn-ghost" onclick="addToCalendar(event,'${escAttr(ev.name)}','${ev.date}','${escAttr(ev.location||'')}','${escAttr(ev.time||'')}')">Add to Calendar</button>
-        </div>
-      </div>
-    </div>`;
+function renderChip(ev) {
+  return `<button class="cal-chip" data-event="${ev._id}" aria-expanded="false">
+    ${ev.image ? `<img src="${ev.image}" alt="" loading="lazy">` : ''}
+    <span class="cal-chip-name">${ev.name}</span>
+    ${ev.time ? `<span class="cal-chip-time">${ev.time}</span>` : ''}</button>`;
 }
 
-function renderRowCard(ev) {
+// Phones: the grid shows a dot on event days, and the names are listed under it
+function renderListItem(ev) {
+  return `<div class="cal-item"><button class="cal-item-btn" data-event="${ev._id}" aria-expanded="false">
+    <span class="cal-item-date"><b>${ev._parsed.getDate()}</b>${DAYS[ev._parsed.getDay()]}</span>
+    <span class="cal-item-text"><strong>${ev.name}</strong>${ev.time ? `<small>${ev.time}</small>` : ''}</span>
+    ${ev.image ? `<img src="${ev.image}" alt="" loading="lazy">` : ''}</button></div>`;
+}
+
+function renderPanel(ev) {
   const d = ev._parsed;
-  const tags = (ev.tags||[]).map(t=>`<span class="event-tag">${t}</span>`).join('');
-  return `
-    <div class="event-card">
-      <div class="event-main">
-        <div class="event-date-block">
-          <span class="event-date-day">${d.getDate()}</span>
-          <span class="event-date-dow">${DAYS[d.getDay()]}</span>
-        </div>
-        <div class="event-body">
-          <div class="event-name">${ev.name}</div>
-          <div class="event-meta">
-            ${ev.time?`<span class="event-meta-item">${ev.time}</span>`:''}
-            ${ev.location?`<span class="event-meta-item">${ev.location}</span>`:''}
-          </div>
-          ${tags?`<div class="event-tags">${tags}</div>`:''}
-        </div>
-        <div class="event-arrow"></div>
+  return `<div class="cal-panel" id="calPanel">
+    ${ev.image ? `<img class="cal-panel-img" src="${ev.image}" alt="${ev.name.replace(/"/g, '&quot;')}">` : ''}
+    <div class="cal-panel-body">
+      <button class="cal-panel-close" aria-label="Close event details">&#10005;</button>
+      <p class="cal-panel-date">${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}${ev.time ? ' &middot; ' + ev.time : ''}</p>
+      <h3>${ev.name}</h3>
+      ${ev.location ? `<p class="cal-panel-loc">${ev.location}</p>` : ''}
+      ${ev.description ? `<p class="event-desc">${ev.description}</p>` : ''}
+      <div class="event-actions">
+        ${ev.link ? `<a href="${ev.link}" target="_blank" rel="noopener" class="btn-primary">Learn More</a>` : ''}
+        <button class="btn-ghost" id="calAdd">Add to Calendar</button>
       </div>
-      <div class="event-expanded">
-        ${ev.description?`<p class="event-desc">${ev.description}</p>`:''}
-        <div class="event-actions">
-          ${ev.link?`<a href="${ev.link}" target="_blank" class="btn-primary">Learn More</a>`:''}
-          <button class="btn-ghost" onclick="addToCalendar(event,'${escAttr(ev.name)}','${ev.date}','${escAttr(ev.location||'')}','${escAttr(ev.time||'')}')">Add to Calendar</button>
-        </div>
-      </div>
-    </div>`;
+    </div></div>`;
+}
+
+function toggleEvent(id, btn) {
+  const wasOpen = calOpen === id;
+  const old = document.getElementById('calPanel');
+  if (old) old.remove();
+  document.querySelectorAll('[data-event][aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  calOpen = null;
+  if (wasOpen) return;
+  calOpen = id;
+  btn.setAttribute('aria-expanded', 'true');
+  const ev = Object.values(calByKey).flat().find(e => e._id === id);
+  // Details open right under the week (or list row) that was clicked
+  btn.closest('.cal-week, .cal-item').insertAdjacentHTML('afterend', renderPanel(ev));
+  const panel = document.getElementById('calPanel');
+  panel.querySelector('.cal-panel-close').onclick = () => { toggleEvent(id, btn); btn.focus(); };
+  panel.querySelector('#calAdd').onclick = () => addToCalendar(ev);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function renderEmpty() {
   document.getElementById('eventsRoot').innerHTML = `
     <div class="empty-state">
-
       <h3>No upcoming events</h3>
-      <p>Check back soon — something great is always in the works.</p>
+      <p>Check back soon. Something great is always in the works.</p>
     </div>`;
-}
-
-function switchMonth(id) {
-  document.querySelectorAll('.month-section').forEach(s => s.classList.remove('visible'));
-  document.querySelectorAll('.month-tab').forEach(t => t.classList.remove('active'));
-  const section = document.getElementById(id);
-  const tab = document.querySelector(`[data-target="${id}"]`);
-  if (section) section.classList.add('visible');
-  if (tab)    tab.classList.add('active');
-  if (section) {
-    section.querySelectorAll('.event-card').forEach((c,i) => {
-      c.style.opacity='0'; c.style.transform='translateY(10px)';
-      c.style.transition=`opacity 0.3s ease ${i*0.05}s, transform 0.3s ease ${i*0.05}s`;
-      requestAnimationFrame(()=>{ c.style.opacity='1'; c.style.transform='translateY(0)'; });
-    });
-  }
 }
 
 // ─────────────────────────────
 // CALENDAR
 // ─────────────────────────────
-function addToCalendar(e, name, date, location, time) {
-  e.stopPropagation();
-  const d   = new Date(date + 'T09:00:00');
-  const end = new Date(date + 'T10:30:00');
-  const fmt = dt => dt.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(name)}&dates=${fmt(d)}/${fmt(end)}&location=${encodeURIComponent(location)}&details=${encodeURIComponent('Evolve Church · '+time)}`, '_blank');
+function addToCalendar(ev) {
+  const p = n => String(n).padStart(2, '0');
+  const day = d => d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  // Read "9:00 AM – 12:00 PM" style times; without one, make it an all-day event
+  const times = [...String(ev.time || '').matchAll(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m/gi)]
+    .map(m => (m[1] % 12 + (m[3].toLowerCase() === 'p' ? 12 : 0)) * 60 + +(m[2] || 0));
+  let dates;
+  if (times.length) {
+    const start = new Date(ev._parsed); start.setHours(0, times[0], 0, 0);
+    const end = new Date(ev._parsed); end.setHours(0, times.length < 2 ? times[0] + 90 : times[1] + (times[1] < times[0] ? 1440 : 0), 0, 0);
+    const at = d => day(d) + 'T' + p(d.getHours()) + p(d.getMinutes()) + '00';
+    dates = at(start) + '/' + at(end);
+  } else {
+    const end = new Date(ev._parsed); end.setDate(end.getDate() + 1);
+    dates = day(ev._parsed) + '/' + day(end);
+  }
+  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.name) +
+    '&dates=' + dates + '&ctz=America/Chicago&location=' + encodeURIComponent(ev.location || '') +
+    '&details=' + encodeURIComponent('Evolve Church' + (ev.time ? ' · ' + ev.time : '')), '_blank');
 }
-
-// ─────────────────────────────
-// VIDEO MODAL
-// ─────────────────────────────
-const videoLabels = {
-  latest:    'Latest Message — Evolve Church',
-  worship:   'Worship Night Recap',
-  community: 'Life Groups Community Highlight'
-};
-function openVideo(type) {
-  document.getElementById('videoModalLabel').textContent = videoLabels[type] || 'Watch';
-  document.getElementById('videoModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeVideo(e) {
-  if (e.target === document.getElementById('videoModal')) closeModal();
-}
-function closeModal() {
-  document.getElementById('videoModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 // ─────────────────────────────
 // FETCH / INIT

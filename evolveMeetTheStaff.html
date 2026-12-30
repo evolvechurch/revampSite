@@ -668,6 +668,31 @@ html, body { background: #ffffff; }
 .ms-card-featured :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .ms-card-featured [class*="pills"] > *,.ms-card-featured [class*="pill"]:not([class*="pills"]),.ms-card-featured [class*="chip"]:not([class*="chips"]),.ms-card-featured [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .ms-card-featured :is(a,button)[class*="ghost"],.ms-card-featured :is(a,button)[class*="outline"],.ms-card-featured :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.ms-hero{padding:clamp(112px,13vw,140px) 24px 64px}
+.ms-hero-eyebrow{font-size:12px;letter-spacing:.2em;margin-bottom:14px}
+.ms-hero-title{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:1px;line-height:1.05;margin-bottom:0}
+.ms-hero-script{display:inline;font-size:1em;letter-spacing:inherit;line-height:inherit}
+.ms-hero-sub{font-size:17px;line-height:1.6;max-width:560px;margin-top:16px}
+.ms-section{padding:56px 24px}
+.ms-section-header-label{font-size:12px;letter-spacing:.2em}
+.ms-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.ms-card-featured{grid-template-columns:220px 1fr}
+.ms-card-featured .ms-img-wrap{min-height:0;aspect-ratio:3/4}
+.ms-card-featured .ms-card-content{padding:28px 36px}
+.ms-card-featured .ms-card-bio{font-size:16px;margin-top:10px}
+.ms-card-title{font-size:12px;letter-spacing:.1em;line-height:1.4}
+@media (max-width:680px){
+  .ms-hero{padding:104px 20px 52px}
+  .ms-card-featured{grid-template-columns:1fr}
+  .ms-card-featured .ms-img-wrap{width:200px;max-width:200px;margin:24px auto 0}
+  .ms-card-featured .ms-card-content{padding:22px 22px 28px;text-align:center}
+  .ms-card-featured .ms-card-divider{margin:14px auto}
+  .ms-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .ms-card-content{padding:14px}
+  .ms-card-name{font-size:15px}
+}
 </style>
 
 <div class="ms-wrap">
@@ -676,10 +701,7 @@ html, body { background: #ffffff; }
     <div class="ms-hero-orb ms-hero-orb-1"></div>
     <div class="ms-hero-orb ms-hero-orb-2"></div>
     <div class="ms-hero-eyebrow">The People Behind the Mission</div>
-    <h1 class="ms-hero-title">
-      Meet the
-      <span class="ms-hero-script">Team</span>
-    </h1>
+    <h1 class="ms-hero-title"> Meet the <span class="ms-hero-script">Team</span></h1>
     <p class="ms-hero-sub">A diverse family of believers dedicated to helping Milwaukee know, grow, and show the love of Jesus.</p>
   </div>
 
@@ -701,7 +723,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">Pastor Ken</div>
           <p class="ms-card-bio">Pastor Ken founded Evolve Church with a vision to transform lives and communities in Milwaukee through the power of the Gospel. His passionate preaching, heart for the city, and unwavering faith have been the driving force behind everything we do at Evolve.</p>
-          <a class="ms-card-email" href="mailto:ken@evolvenation.org">ken@evolvenation.org</a>
         </div>
       </div>
 
@@ -714,7 +735,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">EXECUTIVE PASTOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">DEVON JACKSON</div>
-              <a class="ms-card-email" href="mailto:connect@evolvenation.org">connect@evolvenation.org</a>
           <!--<button class="ms-expand-btn" onclick="msToggle(this)"> About</button>
           <div class="ms-bio-wrap"><div class="ms-bio-text">Add bio here.</div></div>-->
         </div>
@@ -729,7 +749,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">WORSHIP PASTOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">AMBER JACKSON</div>
-            <a class="ms-card-email" href="mailto:connect@evolvenation.org">connect@evolvenation.org</a>
           <!--<button class="ms-expand-btn" onclick="msToggle(this)"> About</button>
           <div class="ms-bio-wrap"><div class="ms-bio-text">Add bio here.</div></div>-->
         </div>
@@ -744,7 +763,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">CONNECTIONS PASTOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">EDMOND DUGAR</div>
-              <a class="ms-card-email" href="mailto:connect@evolvenation.org">connect@evolvenation.org</a>
           <!--<button class="ms-expand-btn" onclick="msToggle(this)"> About</button>
           <div class="ms-bio-wrap"><div class="ms-bio-text">Add bio here.</div></div>-->
         </div>
@@ -759,7 +777,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">DISCIPLESHIP PASTOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">BRYAN MACK</div>
-          <a class="ms-card-email" href="mailto:bryan@evolvenation.org">bryan@evolvenation.org</a>
         </div>
       </div>
 
@@ -772,7 +789,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">OPERATIONS PASTOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">SHAWN KENNEDY</div>
-          <a class="ms-card-email" href="mailto:shawn@evolvenation.org">shawn@evolvenation.org</a>
         </div>
       </div>
 
@@ -785,7 +801,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title"> PASTOR &amp; FAITH BASED COUNSELOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">JAVETA PAASEWE</div>
-            <a class="ms-card-email" href="mailto:javeta@evolvenation.org">javeta@evolvenation.org</a>
         </div>
       </div>
 
@@ -798,7 +813,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">ONLINE PASTOR &amp; OUTREACH DIRECTOR</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">JORDAN DICKERSON</div>
-            <a class="ms-card-email" href="mailto:jordan@evolvenation.org">jordan@evolvenation.org</a>
         </div>
       </div>
 
@@ -810,7 +824,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">NEXTGEN Ministry Director</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">AMERRA EASON</div>
-            <a class="ms-card-email" href="mailto:amerra@evolvenation.org">amerra@evolvenation.org</a>
         </div>
       </div>
 
@@ -820,7 +833,6 @@ html, body { background: #ffffff; }
           <div class="ms-card-title">Teens Ministry Director</div>
           <div class="ms-card-divider"></div>
           <div class="ms-card-name">EBONY HAYNES</div>
-            <a class="ms-card-email" href="mailto:ebony@evolvenation.org">ebony@evolvenation.org</a>
         </div>
       </div>
 

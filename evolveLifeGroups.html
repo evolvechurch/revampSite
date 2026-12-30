@@ -868,6 +868,15 @@
 .verse-strip :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .verse-strip [class*="pills"] > *,.verse-strip [class*="pill"]:not([class*="pills"]),.verse-strip [class*="chip"]:not([class*="chips"]),.verse-strip [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .verse-strip :is(a,button)[class*="ghost"],.verse-strip :is(a,button)[class*="outline"],.verse-strip :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.hero{padding:clamp(112px,13vw,140px) 24px 64px}
+.hero-logo{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.05}
+.hero-sub{margin-top:14px;font-weight:600;letter-spacing:.02em}
+.hero-rule{margin:18px auto}
+.hero-desc{line-height:1.6}
+.meta-row .led-by{color:#4a5d6a}
+.meta-row:has(.led-by){flex-wrap:wrap;column-gap:.4rem}
 </style>
 </head>
 <body>
@@ -876,15 +885,9 @@
 <section class="hero" id="top">
   <div class="hero-orb"></div>
   <h1 class="hero-logo">Life <span>Groups</span></h1>
-  <p class="hero-sub">Evolve Church</p>
+  <p class="hero-sub">Find Your Community.</p>
   <div class="hero-rule"></div>
-  <p class="hero-desc">Find your community. Join a life group. Grow together.</p>
-  <div class="hero-cta">
-    <a href="#groups" class="cta-btn">
-      Explore Groups
-
-    </a>
-  </div>
+  <p class="hero-desc">Join a life group. Grow together.</p>
 </section>
 
 <!-- ═══ VERSE ═══ -->
@@ -923,14 +926,14 @@
 <!-- ═══ STATS BAR ═══ -->
 <div class="stats-bar">
   <div class="stats-inner">
-    <div class="stat-item"><div class="stat-num" id="statTotal">—</div><div class="stat-lbl">Total Groups</div></div>
+    <div class="stat-item"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total Groups</div></div>
     <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-num" id="statCats">—</div><div class="stat-lbl">Categories</div></div>
+    <div class="stat-item"><div class="stat-num" id="statCats">0</div><div class="stat-lbl">Categories</div></div>
     <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-num" id="statIP">—</div><div class="stat-lbl">In-Person</div></div>
+    <div class="stat-item"><div class="stat-num" id="statIP">0</div><div class="stat-lbl">In-Person</div></div>
     <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-num" id="statVR">—</div><div class="stat-lbl">Virtual</div></div>
-    <div class="results-label" id="resultsLabel">Showing <span id="resultsCount">—</span> groups</div>
+    <div class="stat-item"><div class="stat-num" id="statVR">0</div><div class="stat-lbl">Virtual</div></div>
+    <div class="results-label" id="resultsLabel">Showing <span id="resultsCount">0</span> groups</div>
   </div>
 </div>
 
@@ -951,7 +954,7 @@
       <div class="modal-details">
         <div class="modal-detail-row">
 
-          <span class="modal-detail-label">Leader</span>
+          <span class="modal-detail-label">Led By</span>
           <strong id="modalLeader"></strong>
         </div>
         <div class="modal-detail-row">
@@ -1060,7 +1063,7 @@ function buildCard(g) {
         </div>
         <p class="card-desc">${g.desc}</p>
         <div class="card-meta">
-          <div class="meta-row">${ICO_PERSON}<strong>${g.leader}</strong></div>
+          <div class="meta-row">${ICO_PERSON}<span class="led-by">Led By:</span><strong>${g.leader}</strong></div>
           <div class="meta-row">${ICO_CAL}${g.day} &nbsp;·&nbsp; ${g.time}</div>
         </div>
       </div>

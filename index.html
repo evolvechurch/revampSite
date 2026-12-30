@@ -2012,7 +2012,7 @@
     /* Sermon thumbnail hover effects */
     #sermonThumb:hover #sermonPlayBtn {
       transform: scale(1.1);
-      background: rgba(255,0,0,1) !important;
+      background: #328da0 !important;
     }
     #sermonThumb:hover > div:first-of-type {
       background: rgba(0,0,0,0.15) !important;
@@ -2242,6 +2242,20 @@
 .evolve-by-numbers-section :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .evolve-by-numbers-section [class*="pills"] > *,.evolve-by-numbers-section [class*="pill"]:not([class*="pills"]),.evolve-by-numbers-section [class*="chip"]:not([class*="chips"]),.evolve-by-numbers-section [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .evolve-by-numbers-section :is(a,button)[class*="ghost"],.evolve-by-numbers-section :is(a,button)[class*="outline"],.evolve-by-numbers-section :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.hero-scroll-indicator{position:absolute;left:50%;bottom:20px;z-index:5;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5);pointer-events:all}
+.hero-scroll-indicator svg{animation:heroScrollCue 1.8s ease-in-out infinite}
+@keyframes heroScrollCue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.hero-scroll-indicator svg{animation:none}}
+.ministry-card,.connect-card{border-color:rgba(255,255,255,.3)}
+.ministry-card{background:rgba(255,255,255,.12);padding:36px 30px}
+.ministry-card h3{font-size:1.3rem}
+.ministry-card p{font-size:1rem}
+.ministry-card .card-link{color:#fff;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+.connect-card{padding:36px 24px}
+.connect-card h3{font-size:1.15rem}
+.connect-card p{font-size:.95rem;color:rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
@@ -2256,9 +2270,11 @@
         loop
         playsinline
         preload="none"
+        poster="images/home-hero-poster.jpg"
         aria-hidden="true"
       >
-        <source src="https://t9017292562.p.clickup-attachments.com/t9017292562/2d712b5d-82f6-4168-a4d9-5ecda5753d0a/EOY%20VIDEO.mp4?view=open" type="video/mp4" />
+        <source src="images/home-hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="images/home-hero-1080.mp4" type="video/mp4" />
       </video>
     </div>
 
@@ -2278,10 +2294,14 @@
         </div>
       </div>
     </div>
+    <a class="hero-scroll-indicator" href="#service-times" aria-label="Scroll down for more" onclick="event.preventDefault();document.getElementById('service-times').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
   <!-- ===== SERVICE TIMES BAR ===== -->
-  <div class="service-bar" role="complementary" aria-label="Service times">
+  <div class="service-bar" id="service-times" role="complementary" aria-label="Service times">
     <div class="service-bar-inner">
       <div class="service-time-item">
         <!---->
@@ -2334,9 +2354,9 @@
           <p>At Evolve, community is everything. We are a church that believes in reaching people for Christ and building them up spiritually so they can reach others. Through gatherings, service, and support, we unite in compassion for growth and connection.</p>
           <blockquote class="scripture-block">
             "Jesus answered, 'I am the way and the truth and the life. No one comes to the Father except through me.'"
-            <cite>— John 14:6</cite>
+            <cite>John 14:6</cite>
           </blockquote>
-          <p>Whatever your story, wherever you've been — you are welcome exactly as you are. We operate with three unshakeable commitments that define everything we do.</p>
+          <p>Whatever your story, wherever you've been, you are welcome exactly as you are. We operate with three unshakeable commitments that define everything we do.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
             <a href="https://www.evolvenation.org/our-beliefs" target="_top" class="btn btn-blue">Our Beliefs</a>
             <a href="https://www.evolvenation.org/staff" target="_top" class="btn" style="background:var(--gray-light);color:var(--text);">Meet the Staff</a>
@@ -2391,48 +2411,48 @@
 
         <!-- Row 1 — scrolls left (duplicated for seamless loop) -->
         <div class="photo-row photo-row-1" id="photoRow1">
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/792d6b91-7017-458c-b6ca-27b2e4de1bfb-./DSC09107__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/5d9ddf5b-41c7-49ee-a8d8-54e85842b400-./DSC06468__largepreview__.webp" alt="Kids with their hands raised outdoors" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/6d6e060a-f691-4da9-ad07-ffa94263e27c-./DSC00865__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/021d74ac-089e-499e-bd73-6c427bb649bc-./6M7A5083.jpg" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/d4b70309-3871-4997-8632-a986ab3f4073-./IMG_9874__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/dd2ca2a3-9f66-44c6-82cb-11bd45dc1f65-./DSC04024__largepreview__.webp" alt="Volunteers packing meals" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/254c9fdb-d52f-45af-a14c-804994caf740-./20260308-EC-Sunday-MB-0002__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/9a4d3657-c440-4b9c-9909-9bfb15cc9084-./556059690_1114656207507848_6330784688476824342_n__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/07a3532a-19f3-404e-96d3-23856be93258-./557605665_1114660367507432_9051530677727034201_n.jpg" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/a0f2499d-2781-4975-ab51-bc8518622629-./20260308-EC-Sunday-MB-0096__largepreview__.webp" alt="A worshiper in prayer" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/c39d3710-1c97-47c2-89de-9172455c779b-./20260308-EC-Sunday-MB-0026__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
 
 
         <!-- Duplicates for seamless loop -->
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/792d6b91-7017-458c-b6ca-27b2e4de1bfb-./DSC09107__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/5d9ddf5b-41c7-49ee-a8d8-54e85842b400-./DSC06468__largepreview__.webp" alt="" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/6d6e060a-f691-4da9-ad07-ffa94263e27c-./DSC00865__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/021d74ac-089e-499e-bd73-6c427bb649bc-./6M7A5083.jpg" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/d4b70309-3871-4997-8632-a986ab3f4073-./IMG_9874__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/dd2ca2a3-9f66-44c6-82cb-11bd45dc1f65-./DSC04024__largepreview__.webp" alt="" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/254c9fdb-d52f-45af-a14c-804994caf740-./20260308-EC-Sunday-MB-0002__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/9a4d3657-c440-4b9c-9909-9bfb15cc9084-./556059690_1114656207507848_6330784688476824342_n__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/07a3532a-19f3-404e-96d3-23856be93258-./557605665_1114660367507432_9051530677727034201_n.jpg" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/a0f2499d-2781-4975-ab51-bc8518622629-./20260308-EC-Sunday-MB-0096__largepreview__.webp" alt="" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/c39d3710-1c97-47c2-89de-9172455c779b-./20260308-EC-Sunday-MB-0026__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
 
    </div>
         <!-- Row 2 — scrolls right (start offset, duplicated) -->
         <div class="photo-row photo-row-2" id="photoRow2">
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/f600b65c-3e19-48da-a375-5623f7077bdf-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/dc513a90-f9f6-4c1c-ad30-c1d238db4218-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/068ba98b-cb49-49d2-a5f1-0b6a2e757a58-./TMJ03606__largepreview__.webp" alt="Evolve Kids arm in arm" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/dfd73ec4-82c8-4507-9e06-c7a20a6a988a-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/15f9e1be-87e3-44e5-a8fb-f68fd8390b81-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/11d345d8-a487-4f76-ad3e-8fbd2ae05755-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/b6b3ab7e-e1de-4f6f-b39c-86518a2a8014-./578A4126__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/34f85e91-98ca-45c4-bae9-99ea843ee228-./578A2124__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/c39d3710-1c97-47c2-89de-9172455c779b-./20260308-EC-Sunday-MB-0026__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/51f96f47-3e57-4356-9910-574fb17c75ca-./DSC08682__largepreview__.webp" alt="Two people hugging in the Evolve lobby" loading="lazy"></div>
 
 
           <!-- Duplicates for seamless loop -->
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/f600b65c-3e19-48da-a375-5623f7077bdf-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/dc513a90-f9f6-4c1c-ad30-c1d238db4218-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/068ba98b-cb49-49d2-a5f1-0b6a2e757a58-./TMJ03606__largepreview__.webp" alt="" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/dfd73ec4-82c8-4507-9e06-c7a20a6a988a-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/15f9e1be-87e3-44e5-a8fb-f68fd8390b81-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/11d345d8-a487-4f76-ad3e-8fbd2ae05755-imported-asset.jpg" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/b6b3ab7e-e1de-4f6f-b39c-86518a2a8014-./578A4126__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
         <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/34f85e91-98ca-45c4-bae9-99ea843ee228-./578A2124__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
-        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/c39d3710-1c97-47c2-89de-9172455c779b-./20260308-EC-Sunday-MB-0026__largepreview__.webp" alt="Evolve Church Community" loading="lazy"></div>
+        <div class="photo-item"><img src="https://media.thechurchcoassets.com/accounts/5782/51f96f47-3e57-4356-9910-574fb17c75ca-./DSC08682__largepreview__.webp" alt="" loading="lazy"></div>
      </div>
 
       </div>
@@ -2455,7 +2475,7 @@
             <div class="announce-thumb" style="background-image: url('https://media.thechurchcoassets.com/accounts/5782/1cfa04f6-dc00-4415-8683-8cf351998d64-./578A7185__largepreview__.webp');background-size:cover;background-position:center;"></div>
             <div class="announce-body">
               <span class="announce-tag">Prayer</span>
-              <h3>Bible Study — Every Wednesday</h3>
+              <h3>Bible Study: Every Wednesday</h3>
               <p>Join us for an impactful Wednesday Night Encounter at 7:00pm. Join us as we dive deeper into the word. We're here to pray with you, no matter what you're facing.</p>
               <!--<a href="#" class="announce-cta">Learn More</a>-->
             </div>
@@ -2475,7 +2495,7 @@
             <div class="announce-thumb t3" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/70869a73-0597-4c2b-8d93-075b4ccd2d81-imported-asset.jpg');background-size:cover;background-position:center;"></div>
             <div class="announce-body">
               <span class="announce-tag">Worship</span>
-              <h3>Sunday Worship — Three Services</h3>
+              <h3>Sunday Worship: Three Services</h3>
               <p>Three services every Sunday at 9:00am, 10:30am, and 12:00pm. Stream live on our website or social media channels Sundays at 9:00am &amp; 10:30am CST.</p>
               <a target="_blank" rel="noopener" href="https://www.youtube.com/@evolvenationmke/streams" class="announce-cta">Watch Online</a>
             </div>
@@ -2584,7 +2604,7 @@
     <div class="gallery-slider-wrap">
       <div class="gallery-track" id="galleryTrack">
 
-        <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/f0a30f17-9f61-4e26-ad4c-b626bd3f3fc5-./578A0079__largepreview__.webp');background-size:cover;background-position:center;">
+        <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/b4fab027-62bb-4f03-b5d5-2c483055b80d-./20260712-Sunday-MS-00518__largepreview__.webp');background-size:cover;background-position:center 36%;">
           <a href="https://www.evolvenation.org/sunday-worship" target="_top" class="gallery-link">
           <div class="gallery-overlay"></div>
           <div class="gallery-item-label">Sunday Worship</div>
@@ -2625,7 +2645,7 @@
       -->
 
 
-        <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/fa444476-1bf5-41bf-ac3b-9ca7dc0e97e9-imported-asset.jpeg');background-size:cover;background-position:center;">
+        <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/8cebbe1a-ae6e-43f3-8143-21b8b567f728-./KTN_1321-2__largepreview__.webp');background-size:cover;background-position:center;">
           <a href="https://www.evolvenation.org/volunteer-2" target="_top" class="gallery-link">
             <div class="gallery-overlay"></div>
             <div class="gallery-item-label">Community Outreach</div>
@@ -2635,11 +2655,11 @@
         <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/2a7283ea-b6e8-4ccf-b1a3-57a2dd851ed1-./EC-Sunday-IE-2011__largepreview__.webp');background-size:cover;background-position:center;">
           <a href="https://www.evolvenation.org/mental-health-ministry" target="_top" class="gallery-link">
             <div class="gallery-overlay"></div>
-            <div class="gallery-item-label">Mental Health Workshop</div>
+            <div class="gallery-item-label">Evolving Minds</div>
           </a>
         </div>
 
-        <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/2a7283ea-b6e8-4ccf-b1a3-57a2dd851ed1-./EC-Sunday-IE-2011__largepreview__.webp');background-size:cover;background-position:center;">
+        <div class="gallery-item" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/d4aa5048-62f0-4f04-bcea-53a1121311b1-./KTN_1511__largepreview__.webp');background-size:cover;background-position:center;">
           <a href="https://www.evolvenation.org/sphi2" target="_blank" rel="noopener" class="gallery-link">
             <div class="gallery-overlay"></div>
             <div class="gallery-item-label">Single Parent Housing Initiative</div>
@@ -2688,14 +2708,14 @@
             <a href="https://www.evolvenation.org/evolve-teens-2" target="_top" class="card-link">Learn More</a>
         </div>-->
       
-        <div class="ministry-card fade-in ministry-has-bg" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/aaf12757-003a-4ffc-877d-420de08d220f-./DSC09915__largepreview__.webp');background-size:cover;background-position:center;">
+        <div class="ministry-card fade-in">
           <h3>Life Groups</h3>
             <p>Small group community where you can experience authentic relationships, deeper Bible study, and real life-on-life discipleship.</p>
             <a href="https://www.evolvenation.org/life-groups" target="_top" class="card-link">Find a Group</a>
         </div>
 
-        <div class="ministry-card fade-in ministry-has-bg" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/9a4d3657-c440-4b9c-9909-9bfb15cc9084-./556059690_1114656207507848_6330784688476824342_n__largepreview__.webp');background-size:cover;background-position:center;">
-          <h3>Discipleships</h3>
+        <div class="ministry-card fade-in">
+          <h3>Discipleship</h3>
             <p>Evolve prioritizes disciple-making and community impact. Grow deeper in your faith and learn how to share Jesus with others.</p>
             <a href="https://www.evolvenation.org/discipleship-2" target="_top" class="card-link">Get Started</a>
         </div>
@@ -2709,7 +2729,7 @@
         </div> -->
 
 
-      <div class="ministry-card fade-in ministry-has-bg" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/e5fde54c-2b75-41b8-8c53-3b9806ac57ab-./_MG_8558__largepreview__.webp');background-size:cover;background-position:center;">
+      <div class="ministry-card fade-in">
 
           <h3>Campus Ministry</h3>
           <p>Faith, friendship, and community for college students. Find your people on campus and grow in Christ during these defining years.</p>
@@ -2745,7 +2765,7 @@
           </div>
         </div>
         <div class="impact-card fade-in">
-          <div class="impact-thumb" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/b72095ad-369c-47a1-a32a-667e6f9ecc02-./KTN_1375__largepreview__.webp');background-size:cover;background-position:center;"></div>
+          <div class="impact-thumb" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/448fac37-33c0-427a-b5b4-0ce24fef190a-./DSC05171__largepreview__.webp');background-size:cover;background-position:center 40%;"></div>
           <div class="impact-body">
             <h3>Evolve Community</h3>
             <p>We show up for Milwaukee. From housing support for single parents to outreach events and local partnerships, we meet real needs with TRU love and invite you to serve right alongside us.</p>
@@ -2766,9 +2786,8 @@
     </div>
     <div class="connect-grid">
 
-      <div class="connect-card" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg');background-size:cover;background-position:center;" link="https://evolvenation.ccbchurch.com/goto/forms/149/responses/new">
+      <div class="connect-card" link="https://evolvenation.ccbchurch.com/goto/forms/149/responses/new">
         <a href="mailto:connect@evolvenation.org">
-        <div class="connect-card-overlay"></div>
         <div class="connect-card-content">
 
           <h3>Request Prayer</h3>
@@ -2777,9 +2796,8 @@
         </a>
       </div>
 
-      <div class="connect-card" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg');background-size:cover;background-position:center;">
+      <div class="connect-card">
         <a href="https://www.evolvenation.org/events-2" target="_top">
-          <div class="connect-card-overlay"></div>
           <div class="connect-card-content">
             <h3>Upcoming Events</h3>
             <p>Connect, grow, and build community at one of our many upcoming events and special gatherings.</p>
@@ -2787,9 +2805,8 @@
         </a>
       </div>
 
-      <div class="connect-card" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg');background-size:cover;background-position:center;">
+      <div class="connect-card">
         <a href="https://www.evolvenation.org/volunteer-2" target="_top">
-          <div class="connect-card-overlay"></div>
           <div class="connect-card-content">
             <h3>Volunteer</h3>
             <p>We use our hands to show our hearts. Join a volunteer team and serve your community with us.</p>
@@ -2797,9 +2814,8 @@
         </a>
       </div>
 
-      <div class="connect-card" style="background-image:url('https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg');background-size:cover;background-position:center;">
+      <div class="connect-card">
         <a target="_blank" rel="noopener" href="https://evolvenation.ccbchurch.com/goto/forms/149/responses/new">
-          <div class="connect-card-overlay"></div>
           <div class="connect-card-content">
             <h3>Share Your Experience</h3>
             <p>How was your visit? We want to hear from you. Your feedback helps us serve you better.</p>
@@ -2835,8 +2851,8 @@
               <div style="position:absolute;inset:0;background:rgba(0,0,0,0.25);transition:background 0.2s;"></div>
               <!-- Play button -->
               <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-                <div id="sermonPlayBtn" style="width:72px;height:72px;background:rgba(255,0,0,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.4);transition:transform 0.2s,background 0.2s;">
-
+                <div id="sermonPlayBtn" style="width:72px;height:72px;background:#1e6d84;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.4);transition:transform 0.2s,background 0.2s;">
+                  <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#fff" style="margin-left:4px"><path d="M6 4l14 8-14 8z"/></svg>
                 </div>
               </div>
               <!-- "Watch on YouTube" label -->
@@ -2849,7 +2865,7 @@
         <div class="sermon-details">
           <div class="sermon-tag-row">
             <span class="sermon-tag">Latest Message</span>
-            <span class="sermon-live-badge"><span class="sermon-live-dot"></span>New Every Week</span>
+            <span class="sermon-live-badge">New Every Week</span>
           </div>
           <h3 class="sermon-title">Powerful, Bible-Based Teaching</h3>
           <p class="sermon-date" style="font-size:0.82rem;color:var(--gray-mid);margin-top:4px;margin-bottom:0;font-family:'Open Sans',sans-serif;"></p>
@@ -2940,7 +2956,7 @@
   <div class="livestream-overlay" id="sermonOverlay" role="dialog" aria-modal="true" aria-labelledby="sermonModalTitle">
     <div class="livestream-modal">
       <div class="livestream-header">
-        <h3 id="sermonModalTitle"><span class="livestream-live-dot is-latest"></span> Latest Sermon</h3>
+        <h3 id="sermonModalTitle">Latest Sermon</h3>
         <button class="livestream-close" id="sermonModalClose" aria-label="Close sermon">&times;</button>
       </div>
       <div class="livestream-video" id="sermonModalVideo"><!-- iframe injected on open --></div>
@@ -3393,7 +3409,7 @@ statEls.forEach(el => {
       function setHeader(isLive, title) {
         if (!titleEl) return;
         const label = isLive ? 'Live Sunday Service' : (title ? title : 'Latest Message');
-        titleEl.innerHTML = '<span class="livestream-live-dot' + (isLive ? '' : ' is-latest') + '"></span> ' + label;
+        titleEl.innerHTML = (isLive ? '<span class="livestream-live-dot"></span> ' : '') + label;
       }
       function embed(id) {
         // Load our own GitHub Pages proxy page instead of embedding YouTube
@@ -3537,7 +3553,7 @@ statEls.forEach(el => {
         modalOverlay.classList.add('open');
         if (modalTitleEl) {
           modalTitleEl.innerHTML =
-            '<span class="livestream-live-dot is-latest"></span> ' + (currentVideo.title || 'Latest Sermon');
+            currentVideo.title || 'Latest Sermon';
         }
         modalVideo.innerHTML =
           '<iframe src="' + EVOLVE_YT_PROXY + '?v=' + encodeURIComponent(currentVideo.id) + '" ' +
@@ -3606,30 +3622,20 @@ statEls.forEach(el => {
           });
         }
 
-        // Update the corner label to reflect inline playback — swap the
-        // "Watch on YouTube" text pill for a compact play-icon badge.
-        const ytLabel = thumbEl && thumbEl.querySelector('div:last-child');
-        if (ytLabel) {
-          ytLabel.innerHTML = '';
-          ytLabel.style.display = 'flex';
-          ytLabel.style.alignItems = 'center';
-          ytLabel.style.justifyContent = 'center';
-          ytLabel.style.padding = '0';
-          ytLabel.style.width = '32px';
-          ytLabel.style.height = '32px';
-          ytLabel.style.borderRadius = '50%';
-        }
+        // The video opens in a popup here, so the corner label says so
+        const ytLabel = thumbEl && thumbEl.querySelector(':scope > div:last-child');
+        if (ytLabel) ytLabel.textContent = 'Watch Now';
 
         // Hover effect on play button
         const playBtn = document.getElementById('sermonPlayBtn');
         if (playBtn && thumbEl) {
           thumbEl.addEventListener('mouseenter', () => {
             playBtn.style.transform = 'scale(1.12)';
-            playBtn.style.background = 'rgba(255,0,0,1)';
+            playBtn.style.background = '#328da0';
           });
           thumbEl.addEventListener('mouseleave', () => {
             playBtn.style.transform = 'scale(1)';
-            playBtn.style.background = 'rgba(255,0,0,0.92)';
+            playBtn.style.background = '#1e6d84';
           });
         }
 

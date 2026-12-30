@@ -273,20 +273,23 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
 .egm-hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
 .egm-hero [class*="pills"] > *,.egm-hero [class*="pill"]:not([class*="pills"]),.egm-hero [class*="chip"]:not([class*="chips"]),.egm-hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
 .egm-hero :is(a,button)[class*="ghost"],.egm-hero :is(a,button)[class*="outline"],.egm-hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
+
+/* ===== Website Notes 12/29 ===== */
+.egm-hero{display:block;min-height:0;background:linear-gradient(135deg,#42B9D2 0%,#1e6d84 100%);text-align:center}
+.egm-hero__inner{padding-top:clamp(112px,13vw,140px);padding-bottom:72px}
+.egm-hero h1{max-width:18ch;margin:0 auto 20px;line-height:1.02}
+.egm-hero p{margin:0 auto 30px}
+.egm-hero .egm-cta-row{justify-content:center}
+.egm-eyebrow{padding-left:0}
 </style>
 
 <div class="egm-root">
 
   <!-- ===== HERO ===== -->
   <header class="egm-hero">
-    <img class="egm-hero__img"
-         src="https://media.thechurchcoassets.com/accounts/5782/f600b65c-3e19-48da-a375-5623f7077bdf-imported-asset.jpg"
-         alt="A place of comfort and remembrance at Evolve Church">
-    <div class="egm-hero__scrim"></div>
     <div class="egm-wrap egm-hero__inner">
       <div class="egm-eyebrow">Grieving Ministry</div>
-      <span class="egm-script">You don't have to</span>
-      <h1>Walk Through Grief Alone</h1>
+      <h1>We'll Walk Through Grief <span>With You</span></h1>
       <p>Loss changes everything. Whether it happened last week or years ago, you are welcome here, and you can grieve at your own pace.</p>
       <div class="egm-cta-row">
         <a class="egm-btn egm-btn--solid" href="https://evolvenation.ccbchurch.com/goto/forms/348/responses/new" target="_top">Reach Out for Support</a>
@@ -299,7 +302,7 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
   <section class="egm-section">
     <div class="egm-wrap egm-welcome egm-reveal">
       <div class="egm-kicker">You Are Welcome Here</div>
-      <h2 class="egm-h2">Grief Takes Time, and You Don't Have to Face It Alone</h2>
+      <h2 class="egm-h2">Grief Takes Time. We're Here for All of It.</h2>
       <p class="egm-lead">Everyone grieves differently, and there's no set timeline for it. Our Grieving Ministry is here for anyone who has lost someone they love, whether that's a spouse, a child, a parent, or a friend. You were never meant to carry that weight by yourself.</p>
       <p class="egm-lead">We won't rush you or pretend to have all the answers. We'll listen, pray with you, and give you room to grieve for as long as you need.</p>
     </div>
@@ -485,8 +488,6 @@ body{font-family:'Open Sans',sans-serif;color:#1a2a34;}
   /* ---------- Height nudges after render / image load ---------- */
   if(typeof sendHeight === 'function'){
     sendHeight();
-    var heroImg = root.querySelector('.egm-hero__img');
-    if(heroImg && !heroImg.complete){ heroImg.addEventListener('load', sendHeight); }
     setTimeout(sendHeight, 900);
   }
 })();
