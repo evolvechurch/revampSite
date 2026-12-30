@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Discipleship Training and Teaching | Evolve Church</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600&display=swap');
 
 /* ============================================================
    EVOLVE CHURCH | DISCIPLESHIP TRAINING AND TEACHING
@@ -13,524 +13,318 @@
    Registration dates come live from CCB forms through the
    evolve-discipleship Cloudflare Worker. Open forms show
    automatically and expired ones drop off. Prefix: dt-
+   This page sits in a full-height iframe, so avoid vh units and
+   position: sticky here.
    ============================================================ */
 
 :root {
-  --dt-teal:      #42B9D2;
-  --dt-teal-dark: #2A8FA8;
-  --dt-navy:      #07141a;
-  --dt-navy-2:    #0a1b24;
-  --dt-deep:      #0b2a36;
-  --dt-card:      #0c202c;
-  --dt-line:      rgba(66,185,210,0.20);
-  --dt-white:     #ffffff;
-  --dt-off:       #e8f4f7;
-  --dt-muted:     rgba(232,244,247,0.62);
-  --dt-gold:      #f0c94a;
-  --dt-green:     #3ecf8e;
-  --dt-red:       #ff7a6b;
-
-  --dt-display: 'Barlow Condensed', sans-serif;
-  --dt-body:    'Barlow', sans-serif;
-
-  --dt-img: url('https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg');
+  --dt-teal:  #42b9d2;
+  --dt-mid:   #2a8fa8;
+  --dt-link:  #1e6d84;
+  --dt-deep:  #0e3e4e;
+  --dt-ink:   #1a2a34;
+  --dt-body-c:#4a5d6a;
+  --dt-pale:  #dff7fc;
+  --dt-wash:  #f0f9fb;
+  --dt-line:  #cfe6ec;
+  --dt-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --dt-body:    'Barlow', Arial, sans-serif;
+  --dt-ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 html, body { margin: 0; padding: 0; background: #ffffff; }
-.dt-page, .dt-page *, .dt-page *::before, .dt-page *::after { box-sizing: border-box; }
+.dt-page, .dt-page *, .dt-page *::before, .dt-page *::after { box-sizing: border-box; min-width: 0; }
 .dt-page {
-  font-family: var(--dt-body);
-  color: #1a2a34;
-  background: #ffffff;
-  line-height: 1.6;
+  font: 400 17px/1.6 var(--dt-body);
+  color: var(--dt-ink); background: #ffffff;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-/* :where() keeps this reset at zero specificity so section margins (like margin: 0 auto) still apply */
-:where(.dt-page) :where(h1, h2, h3, h4, p) { margin: 0; }
-.dt-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+/* :where() keeps this reset at zero specificity so section margins still apply */
+:where(.dt-page) :where(h1, h2, h3, h4, p, ul) { margin: 0; padding: 0; }
+.dt-page img { display: block; max-width: 100%; }
+.dt-page [hidden] { display: none !important; }
+.dt-page :is(a, button, summary):focus-visible { outline: 3px solid var(--dt-ink); outline-offset: 3px; }
+.dt-hero :is(a, button):focus-visible, .dt-verse a:focus-visible, .dt-next a:focus-visible { outline-color: #ffffff; }
+.dt-wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
-/* ── SHARED TYPE ───────────────────────────────────────── */
-.dt-label {
-  display: block;
-  font: 600 12px/1 var(--dt-display);
-  letter-spacing: 0.34em; text-transform: uppercase;
-  color: #328da0;
-  margin-bottom: 16px;
-}
-.dt-h2 {
-  font: 900 clamp(42px, 6vw, 74px)/0.92 var(--dt-display);
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-.dt-sub {
-  font-size: 16px; line-height: 1.75;
-  color: #4a5d6a;
-  max-width: 640px;
-}
+/* ── TYPE ──────────────────────────────────────────────── */
+.dt-h2 { font: 900 clamp(42px, 5.6vw, 72px)/.94 var(--dt-display); text-transform: uppercase; text-wrap: balance; }
+.dt-sub { max-width: 560px; color: var(--dt-body-c); }
+.dt-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 56px; align-items: end; margin-bottom: 44px; }
+.dt-kicker { font: 700 16px/1.2 var(--dt-display); letter-spacing: .04em; color: var(--dt-link); }
 
-/* ── BUTTONS (square corners sitewide) ─────────────────── */
+/* ── BUTTONS ───────────────────────────────────────────── */
 .dt-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font: 700 13px/1 var(--dt-display);
-  letter-spacing: 0.2em; text-transform: uppercase;
-  padding: 17px 34px;
-  border: 1.5px solid var(--dt-teal);
-  border-radius: 0;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 52px; padding: 14px 28px;
+  font: 700 17px/1 var(--dt-display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  color: #ffffff; background: var(--dt-link);
+  border: 2px solid var(--dt-link);
+  transition: background .25s, color .25s, border-color .25s;
 }
-.dt-btn:hover { transform: translateY(-2px); }
-.dt-btn-primary { background: var(--dt-teal); color: var(--dt-navy); }
-.dt-btn-primary:hover { background: var(--dt-white); border-color: rgba(26,42,52,0.16); }
-.dt-btn-ghost { background: transparent; color: #1a2a34; border-color: rgba(26,42,52,0.16); }
-.dt-btn-ghost:hover { border-color: var(--dt-teal); color: #328da0; }
-.dt-btn-sm { padding: 13px 22px; font-size: 12px; }
-.dt-btn svg { width: 14px; height: 14px; }
-
+.dt-btn::after { content: '\2192'; font-family: var(--dt-body); transition: transform .3s var(--dt-ease); }
+.dt-btn:hover { background: var(--dt-ink); border-color: var(--dt-ink); }
+.dt-btn:hover::after { transform: translateX(6px); }
+.dt-btn-light { background: #ffffff; border-color: #ffffff; color: var(--dt-link); }
+.dt-btn-light:hover { background: var(--dt-ink); border-color: var(--dt-ink); color: #ffffff; }
+.dt-btn-line { background: transparent; border-color: currentColor; color: #ffffff; }
+.dt-btn-line:hover { background: #ffffff; border-color: #ffffff; color: var(--dt-link); }
 .dt-textlink {
-  font: 600 12px/1.4 var(--dt-display);
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: #4a5d6a;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(26,42,52,0.16);
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
+  display: inline-flex; align-items: center; min-height: 44px;
+  font: 600 16px/1.3 var(--dt-body); color: var(--dt-link);
+  text-decoration: underline; text-decoration-color: var(--dt-teal); text-underline-offset: 5px;
 }
-.dt-textlink:hover { color: #328da0; border-color: var(--dt-teal); }
+.dt-textlink:hover { color: var(--dt-ink); }
 
 /* ── HERO ──────────────────────────────────────────────── */
 .dt-hero {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 150px 24px 120px;
-  text-align: center;
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  min-height: 660px; color: #ffffff;
+  background: linear-gradient(135deg, #42b9d2 0%, #1e6d84 72%);
 }
-.dt-hero-bg {
-  position: absolute; inset: 0; z-index: -2;
-  background: var(--dt-img) center 35% / cover no-repeat;
-  transform: scale(1.06);
-  animation: dtSlowZoom 18s ease-out forwards;
+.dt-hero-copy {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 84px 56px 84px max(28px, calc((100vw - 1200px) / 2 + 28px));
+  background: linear-gradient(90deg, rgba(14, 62, 78, .42), rgba(14, 62, 78, .12));
 }
-.dt-hero::before {
-  content: '';
-  position: absolute; inset: 0; z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(14,62,78,0.5) 0%, rgba(14,62,78,0.9) 72%),
-    linear-gradient(180deg, rgba(14,62,78,0.35) 0%, #1e6d84 100%);
-}
-@keyframes dtSlowZoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.dt-hero-eyebrow { font: 600 20px/1.2 var(--dt-display); letter-spacing: .03em; margin-bottom: 18px; }
+.dt-hero-title { font: 900 clamp(64px, 9.4vw, 136px)/.84 var(--dt-display); text-transform: uppercase; }
+.dt-hero-title span { display: block; }
+.dt-hero-desc { max-width: 500px; margin: 28px 0 34px; font-size: 19px; }
+.dt-nowrap { white-space: nowrap; }
+.dt-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.dt-hero-photo { position: relative; overflow: hidden; }
+.dt-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 47%; animation: dtSettle 2.4s var(--dt-ease) both; }
+@keyframes dtSettle { from { transform: scale(1.09); } to { transform: none; } }
 
-.dt-hero-inner { max-width: 900px; margin: 0 auto; }
-.dt-eyebrow {
-  font: 600 13px/1 var(--dt-display);
-  letter-spacing: 0.36em; text-transform: uppercase;
-  color: #328da0;
-  margin-bottom: 24px;
+/* The live card over the photo: always shows the next date that matters */
+.dt-ticket {
+  position: absolute; z-index: 2; right: max(28px, calc((100vw - 1200px) / 2 + 28px)); bottom: -56px;
+  width: min(400px, calc(100% - 56px)); padding: 26px 28px 24px;
+  color: var(--dt-ink); background: #ffffff;
+  box-shadow: 0 26px 60px -18px rgba(14, 62, 78, .5);
 }
-.dt-hero-title {
-  font: 900 clamp(58px, 11vw, 132px)/0.86 var(--dt-display);
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
-  margin-bottom: 28px;
-}
-.dt-hero-title .dt-line { display: block; }
-.dt-hero-title .dt-amp { color: #dff7fc; }
-.dt-hero-desc {
-  max-width: 600px; margin: 0 auto 32px;
-  font-size: 17px; line-height: 1.75;
-  color: rgba(255,255,255,0.85);
-}
+.dt-ticket-label { display: flex; align-items: center; gap: 10px; font: 600 16px/1.3 var(--dt-body); color: var(--dt-body-c); }
+.dt-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #9db4bd; }
+.is-open .dt-dot { background: var(--dt-teal); animation: dtPulse 2.2s infinite; }
+.is-upcoming .dt-dot { background: var(--dt-teal); }
+@keyframes dtPulse { 0% { box-shadow: 0 0 0 0 rgba(66, 185, 210, .6); } 70%, 100% { box-shadow: 0 0 0 13px rgba(66, 185, 210, 0); } }
+.dt-ticket-big { margin: 10px 0 6px; font: 900 58px/.92 var(--dt-display); text-transform: uppercase; color: var(--dt-link); }
+.dt-ticket-name { font: 700 22px/1.15 var(--dt-display); }
+.dt-ticket .dt-btn { width: 100%; margin-top: 18px; }
 
-.dt-status {
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 11px 20px;
-  border: 1px solid var(--dt-line);
-  background: rgba(7,20,26,0.65);
-  font: 600 13px/1 var(--dt-display);
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: #1a2a34;
-  margin-bottom: 36px;
-}
-.dt-pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--dt-muted); flex-shrink: 0; }
-.dt-status.is-open .dt-pulse { background: #42b9d2; animation: dtPulse 2s infinite; }
-.dt-status.is-upcoming .dt-pulse { background: #42b9d2; }
-@keyframes dtPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(62,207,142,0.55); }
-  70%  { box-shadow: 0 0 0 12px rgba(62,207,142,0); }
-  100% { box-shadow: 0 0 0 0 rgba(62,207,142,0); }
-}
-.dt-hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-/* ── FACT STRIP ────────────────────────────────────────── */
-.dt-facts {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  background: #ffffff;
-  border-top: 1px solid var(--dt-line);
-  border-bottom: 1px solid var(--dt-line);
-}
-.dt-fact { padding: 38px 22px; text-align: center; border-right: 1px solid var(--dt-line); }
-.dt-fact:last-child { border-right: 0; }
-.dt-fact-big {
-  font: 800 42px/1 var(--dt-display);
-  text-transform: uppercase;
-  color: #328da0;
-}
-.dt-fact-label {
-  font: 600 12px/1.3 var(--dt-display);
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: #1a2a34;
-  margin-top: 12px;
-}
-.dt-fact-sub { font-size: 13px; color: #4a5d6a; margin-top: 6px; }
+/* ── FACTS ─────────────────────────────────────────────── */
+.dt-facts { background: var(--dt-wash); }
+.dt-facts ul { display: flex; flex-wrap: wrap; gap: 10px 44px; padding: 34px 460px 34px 0; list-style: none; }
+.dt-facts li { font-size: 16px; color: var(--dt-body-c); white-space: nowrap; }
+.dt-facts b { margin-right: 5px; font: 800 30px/1 var(--dt-display); color: var(--dt-link); }
 
 /* ── OPEN REGISTRATION ─────────────────────────────────── */
-.dt-open {
-  padding: 104px 0 110px;
-  background:
-    radial-gradient(ellipse at 85% 0%, rgba(66,185,210,0.10), transparent 55%),
-    linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
-}
-.dt-open-head { margin-bottom: 48px; }
-.dt-open-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 28px;
-}
-
+.dt-open { padding: 124px 0 104px; }
+.dt-open-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; }
 .dt-card {
-  position: relative;
   display: flex; flex-direction: column;
-  background: #f3f8fa;
-  border: 1px solid var(--dt-line);
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  background: #ffffff; border: 1px solid var(--dt-line);
+  transition: transform .4s var(--dt-ease), box-shadow .4s var(--dt-ease);
 }
-.dt-card::before {
-  content: '';
-  position: absolute; left: 0; top: 0; z-index: 3;
-  width: 100%; height: 3px;
-  background: linear-gradient(90deg, var(--dt-teal), rgba(66,185,210,0));
-}
-.dt-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(66,185,210,0.45);
-  box-shadow: 0 22px 50px rgba(0,0,0,0.35);
-}
-.dt-card.dt-flash { animation: dtFlash 1.6s ease; }
-@keyframes dtFlash {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(66,185,210,0); }
-  30%      { box-shadow: 0 0 0 4px rgba(66,185,210,0.65); }
-}
-.dt-card-media {
-  position: relative;
-  height: 190px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #f3f8fa 0%, #ffffff 100%);
-}
-.dt-card-media img {
-  display: block; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0.85;
-  transition: transform 0.7s ease;
-}
+.dt-card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -26px rgba(14, 62, 78, .45); }
+.dt-card-media { position: relative; height: 250px; overflow: hidden; background: linear-gradient(135deg, #42b9d2, #1e6d84); }
+.dt-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--dt-ease); }
 .dt-card:hover .dt-card-media img { transform: scale(1.05); }
-.dt-card-media::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(12,32,44,0) 35%, #f3f8fa 100%);
-}
-.dt-chip {
-  position: absolute; top: 18px; left: 18px; z-index: 2;
-  font: 700 11px/1 var(--dt-display);
-  letter-spacing: 0.2em; text-transform: uppercase;
-  padding: 7px 12px;
-  background: #42b9d2; color: var(--dt-navy);
-}
-.dt-card-session {
-  position: absolute; bottom: 16px; left: 26px; z-index: 2;
-  font: 600 12px/1 var(--dt-display);
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: #1a2a34;
-}
-.dt-card-body { flex: 1; display: flex; flex-direction: column; padding: 24px 26px 28px; }
-.dt-card-track {
-  font: 600 11px/1 var(--dt-display);
-  letter-spacing: 0.26em; text-transform: uppercase;
-  color: #328da0;
-  margin-bottom: 10px;
-}
-.dt-card-title {
-  font: 800 32px/1 var(--dt-display);
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.dt-card-desc { font-size: 14.5px; line-height: 1.7; color: #4a5d6a; margin-bottom: 22px; }
+.dt-date { position: absolute; left: 0; bottom: 0; padding: 14px 20px 10px; background: #ffffff; }
+.dt-date small { display: block; font: 600 14px/1.2 var(--dt-body); color: var(--dt-body-c); }
+.dt-date b { font: 900 40px/1 var(--dt-display); text-transform: uppercase; color: var(--dt-link); }
+.dt-card-body { flex: 1; display: flex; flex-direction: column; padding: 22px 26px 28px; }
+.dt-card-title { margin: 6px 0 10px; font: 800 36px/.98 var(--dt-display); text-transform: uppercase; }
+.dt-card-desc { margin-bottom: 20px; color: var(--dt-body-c); }
+.dt-details { margin-bottom: 20px; list-style: none; border-top: 1px solid var(--dt-line); }
+.dt-details li { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--dt-line); font-size: 16px; }
+.dt-details span { color: var(--dt-body-c); white-space: nowrap; }
+.dt-details strong { font-weight: 600; text-align: right; }
+.dt-countdown { margin-bottom: 22px; font: 700 19px/1.2 var(--dt-display); color: var(--dt-link); }
+.dt-countdown-bar { display: block; height: 6px; margin-top: 9px; background: var(--dt-pale); }
+.dt-countdown-bar i { display: block; height: 100%; background: var(--dt-teal); transform-origin: left; transition: transform 1.2s .25s var(--dt-ease); }
+.dt-countdown.is-final { color: var(--dt-ink); }
+.dt-countdown.is-final i { background: var(--dt-ink); }
+.dt-js .dt-reveal:not(.is-in) .dt-countdown-bar i { transform: scaleX(0); }
+.dt-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: auto; }
+.dt-card.dt-flash { animation: dtFlash 1.6s ease; }
+@keyframes dtFlash { 0%, 100% { box-shadow: 0 0 0 0 rgba(66, 185, 210, 0); } 30% { box-shadow: 0 0 0 6px rgba(66, 185, 210, .6); } }
 
-.dt-details { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--dt-line); }
-.dt-details li {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--dt-line);
+/* One open class gets the full width */
+@media (min-width: 861px) {
+  .dt-card:only-child { display: grid; grid-template-columns: 1.05fr 1fr; }
+  .dt-card:only-child .dt-card-media { height: auto; min-height: 480px; }
+  .dt-card:only-child .dt-card-media img { position: absolute; inset: 0; }
+  .dt-card:only-child .dt-card-body { justify-content: center; padding: 44px 48px; }
+  .dt-card:only-child .dt-card-title { font-size: 54px; }
+  .dt-card:only-child .dt-card-actions { margin-top: 0; }
+  .dt-card:only-child .dt-date b { font-size: 60px; }
 }
-.dt-details span {
-  font: 600 11px/1 var(--dt-display);
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: #4a5d6a;
-  white-space: nowrap;
-}
-.dt-details strong { font-size: 14px; font-weight: 600; color: #1a2a34; text-align: right; }
-
-.dt-countdown {
-  display: flex; align-items: center; gap: 14px;
-  font: 700 13px/1 var(--dt-display);
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: #328da0;
-  margin-bottom: 24px;
-}
-.dt-countdown-bar { flex: 1; height: 3px; background: rgba(66,185,210,0.14); position: relative; }
-.dt-countdown-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; }
-.dt-countdown.is-soon  { color: #2a8fa8; }
-.dt-countdown.is-final { color: #2a8fa8; }
-
-.dt-card-actions { margin-top: auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
 /* Opening soon */
-.dt-upcoming { margin-top: 60px; }
-.dt-upcoming-title {
-  font: 700 22px/1 var(--dt-display);
-  letter-spacing: 0.06em; text-transform: uppercase;
-  margin-bottom: 20px;
-  display: flex; align-items: center; gap: 14px;
-}
-.dt-upcoming-title::after { content: ''; flex: 1; height: 1px; background: var(--dt-line); }
-.dt-upcoming-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.dt-up {
-  display: flex; align-items: center; gap: 20px;
-  padding: 20px 22px;
-  border: 1px dashed rgba(66,185,210,0.4);
-  background: rgba(66,185,210,0.04);
-}
-.dt-up-date { min-width: 64px; text-align: center; padding-right: 20px; border-right: 1px solid var(--dt-line); }
-.dt-up-month { font: 700 12px/1 var(--dt-display); letter-spacing: 0.2em; text-transform: uppercase; color: #2a8fa8; }
-.dt-up-day { font: 800 38px/1 var(--dt-display); margin-top: 4px; }
-.dt-up-info { flex: 1; min-width: 0; }
-.dt-up-track { font: 600 11px/1 var(--dt-display); letter-spacing: 0.22em; text-transform: uppercase; color: #4a5d6a; }
-.dt-up-name { font: 800 22px/1.05 var(--dt-display); text-transform: uppercase; margin: 6px 0 10px; }
+.dt-upcoming { margin-top: 56px; }
+.dt-upcoming-title { margin-bottom: 18px; font: 800 32px/1 var(--dt-display); text-transform: uppercase; }
+.dt-up { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 24px; padding: 18px 0; border-top: 1px solid var(--dt-line); }
+.dt-up:last-child { border-bottom: 1px solid var(--dt-line); }
+.dt-up-date { font: 900 40px/1 var(--dt-display); text-transform: uppercase; color: var(--dt-link); white-space: nowrap; }
+.dt-up-name { font: 800 27px/1.05 var(--dt-display); text-transform: uppercase; }
+.dt-up-track { font-size: 16px; color: var(--dt-body-c); }
 
-/* Empty and error states */
-.dt-empty {
-  text-align: center;
-  padding: 70px 32px;
-  border: 1px solid var(--dt-line);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(66,185,210,0.14), transparent 65%),
-    #f3f8fa;
-}
-.dt-empty-icon { width: 56px; height: 56px; margin: 0 auto 24px; color: #328da0; }
-.dt-empty-title { font: 800 clamp(30px, 4vw, 44px)/1 var(--dt-display); text-transform: uppercase; margin-bottom: 16px; }
-.dt-empty-body { max-width: 560px; margin: 0 auto 30px; color: #4a5d6a; font-size: 16px; line-height: 1.75; }
-.dt-empty-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+/* Nothing open, and errors */
+.dt-empty { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 1fr; color: #ffffff; background: var(--dt-link); }
+.dt-empty-copy { padding: 60px 56px; }
+.dt-empty-title { margin-bottom: 16px; font: 800 clamp(34px, 4vw, 50px)/.98 var(--dt-display); text-transform: uppercase; text-wrap: balance; }
+.dt-empty-body { max-width: 460px; margin-bottom: 28px; color: #eaf8fb; }
+.dt-empty-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.dt-empty-photo { position: relative; min-height: 260px; overflow: hidden; background: var(--dt-mid); }
+.dt-empty-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Loading */
-.dt-skel {
-  height: 440px;
-  border: 1px solid var(--dt-line);
-  background: linear-gradient(90deg, #f3f8fa 0%, #f3f8fa 50%, #f3f8fa 100%);
-  background-size: 200% 100%;
-  animation: dtShimmer 1.4s linear infinite;
-}
+.dt-skel { height: 520px; background: linear-gradient(90deg, #f0f9fb 0%, #dff2f6 50%, #f0f9fb 100%); background-size: 200% 100%; animation: dtShimmer 1.4s linear infinite; }
 @keyframes dtShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-/* ── VERSE ─────────────────────────────────────────────── */
-.dt-verse {
-  padding: 96px 24px;
-  text-align: center;
-  background: linear-gradient(135deg, #1e6d84 0%, #1e6d84 100%);
-  border-top: 1px solid rgba(255,255,255,0.35);
-  border-bottom: 1px solid rgba(255,255,255,0.35);
+/* ── CLASS FINDER ──────────────────────────────────────── */
+.dt-finder { padding: 104px 0; background: var(--dt-pale); }
+.dt-finder-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: stretch; }
+.dt-picks { display: flex; flex-direction: column; justify-content: space-between; }
+.dt-pick {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 64px; padding: 14px 20px 14px 0; flex: 1;
+  font: 700 25px/1.12 var(--dt-display); text-align: left; color: var(--dt-link);
+  background: none; border: 0; border-top: 1px solid rgba(30, 109, 132, .28); cursor: pointer;
+  transition: padding .35s var(--dt-ease), background .25s, color .25s;
 }
-.dt-verse-mark { font: 900 120px/0.55 var(--dt-display); color: #dff7fc; opacity: 0.35; height: 50px; }
-.dt-verse-text {
-  max-width: 900px; margin: 0 auto 18px;
-  font: 800 clamp(30px, 4.6vw, 56px)/1.04 var(--dt-display);
-  text-transform: uppercase;
-}
-.dt-verse-text span { color: #dff7fc; }
-.dt-verse-ref { display: block; text-align: center; font: 600 13px/1 var(--dt-display); letter-spacing: 0.32em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
-.dt-verse-body { max-width: 620px; margin: 26px auto 0; font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.85); }
+.dt-pick:last-child { border-bottom: 1px solid rgba(30, 109, 132, .28); }
+.dt-pick:hover { padding-left: 12px; color: var(--dt-ink); }
+.dt-pick[aria-pressed="true"] { padding-left: 20px; color: #ffffff; background: var(--dt-link); }
+.dt-pick::after { content: '\2192'; font: 500 22px/1 var(--dt-body); opacity: 0; transition: opacity .25s; }
+.dt-pick:hover::after, .dt-pick[aria-pressed="true"]::after { opacity: 1; }
+.dt-match { display: flex; flex-direction: column; background: #ffffff; }
+.dt-match-photo { position: relative; height: 270px; overflow: hidden; background: linear-gradient(135deg, #42b9d2, #1e6d84); }
+.dt-match-photo img { width: 100%; height: 100%; object-fit: cover; }
+.dt-match-body { flex: 1; display: flex; flex-direction: column; padding: 28px 32px 30px; }
+.dt-match-title { margin: 6px 0 10px; font: 800 40px/.98 var(--dt-display); text-transform: uppercase; }
+.dt-match-body > p:not(.dt-kicker) { color: var(--dt-body-c); }
+.dt-match-topics { margin: 14px 0 22px; font-weight: 500; }
+.dt-match-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: auto; }
+.dt-swap { animation: dtSwap .5s var(--dt-ease); }
+@keyframes dtSwap { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
 
 /* ── PATHWAY ───────────────────────────────────────────── */
-.dt-pathway { padding: 104px 0; background: #ffffff; }
-.dt-pathway-head { margin-bottom: 56px; text-align: center; }
-.dt-pathway-head .dt-sub { margin: 0 auto; }
-.dt-track {
-  display: grid; grid-template-columns: 270px 1fr; gap: 44px;
-  padding: 46px 0;
-  border-top: 1px solid var(--dt-line);
-}
-.dt-track:last-child { border-bottom: 1px solid var(--dt-line); }
-.dt-track-num {
-  font: 900 92px/0.8 var(--dt-display);
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(66,185,210,0.6);
-}
-.dt-track-name { font: 800 32px/1 var(--dt-display); text-transform: uppercase; margin: 18px 0 12px; }
-.dt-track-sum { font-size: 15px; line-height: 1.7; color: #4a5d6a; }
-
-.dt-nodes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.dt-node {
-  display: flex; flex-direction: column;
-  padding: 26px;
-  background: #f3f8fa;
-  border: 1px solid var(--dt-line);
-  transition: border-color 0.3s, transform 0.3s;
-}
-.dt-node:hover { transform: translateY(-3px); border-color: rgba(66,185,210,0.45); }
-.dt-node.is-open { border-color: rgba(66,185,210,0.55); }
-.dt-node-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-.dt-node-step { font: 700 12px/1 var(--dt-display); letter-spacing: 0.24em; text-transform: uppercase; color: #4a5d6a; }
-.dt-state {
-  font: 700 10.5px/1 var(--dt-display);
-  letter-spacing: 0.18em; text-transform: uppercase;
-  padding: 6px 10px;
-  border: 1px solid rgba(26,42,52,0.16);
-  color: #4a5d6a;
-  white-space: nowrap;
-}
-.dt-state.open     { border-color: #42b9d2; color: #2a8fa8; }
-.dt-state.upcoming { border-color: #42b9d2;  color: #2a8fa8; }
-.dt-node-title { font: 800 25px/1.05 var(--dt-display); text-transform: uppercase; margin-bottom: 10px; }
-.dt-node-aud { font-size: 14.5px; line-height: 1.65; color: #4a5d6a; margin-bottom: 18px; }
-.dt-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; }
-.dt-tags li {
-  font-size: 12.5px; line-height: 1;
-  padding: 7px 10px;
-  color: #1a2a34;
-  background: rgba(66,185,210,0.08);
-  border: 1px solid rgba(66,185,210,0.16);
-}
+.dt-pathway { padding: 108px 0; }
+.dt-track { position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 0 0 64px 52px; }
+.dt-track:last-child { padding-bottom: 0; }
+.dt-track::before { content: ''; position: absolute; left: 13px; top: 12px; bottom: -12px; width: 4px; background: linear-gradient(180deg, #42b9d2, #1e6d84); transform-origin: top; transition: transform 1.1s .2s var(--dt-ease); }
+.dt-track:last-child::before { bottom: 0; }
+.dt-js .dt-track:not(.is-in)::before { transform: scaleY(0); }
+.dt-track::after { content: ''; position: absolute; left: 0; top: 4px; width: 30px; height: 30px; border: 6px solid var(--dt-teal); border-radius: 50%; background: #ffffff; }
+.dt-track-name { margin: 2px 0 10px; font: 900 44px/.95 var(--dt-display); text-transform: uppercase; }
+.dt-track-sum { color: var(--dt-body-c); }
+.dt-nodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.dt-node { display: flex; flex-direction: column; padding: 28px; background: var(--dt-wash); transition: background .35s, transform .4s var(--dt-ease); }
+.dt-node:hover { background: var(--dt-pale); transform: translateY(-4px); }
+.dt-node.is-open { color: #ffffff; background: var(--dt-link); }
+.dt-state { font: 600 16px/1.3 var(--dt-body); color: var(--dt-link); }
+.dt-node-title { margin: 8px 0 10px; font: 800 30px/1 var(--dt-display); text-transform: uppercase; }
+.dt-node-aud { margin-bottom: 14px; font-size: 16px; color: var(--dt-body-c); }
+.dt-topics { margin-bottom: 18px; font-size: 16px; font-weight: 500; }
 .dt-node-foot { margin-top: auto; }
-.dt-node-note { font: 600 12px/1.4 var(--dt-display); letter-spacing: 0.16em; text-transform: uppercase; color: #2a8fa8; }
+.dt-node.is-open :is(.dt-state, .dt-node-aud) { color: #eaf8fb; }
+
+/* ── GRADUATES ─────────────────────────────────────────── */
+.dt-grads { overflow: hidden; background: #000000; }
+.dt-grads img { width: 100%; height: clamp(230px, 44vw, 620px); object-fit: cover; object-position: 50% 62%; }
+
+/* ── VERSE ─────────────────────────────────────────────── */
+.dt-verse { padding: 104px 28px; color: #ffffff; background: linear-gradient(135deg, #2a8fa8 0%, #1e6d84 60%); }
+.dt-verse-in { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px 64px; align-items: end; max-width: 1144px; margin: 0 auto; }
+.dt-verse-text { font: 900 clamp(46px, 7vw, 92px)/.9 var(--dt-display); text-transform: uppercase; text-wrap: balance; }
+.dt-verse-ref { margin-top: 18px; font: 600 21px/1.2 var(--dt-display); }
+.dt-verse-body { font-size: 18px; }
 
 /* ── FAQ ───────────────────────────────────────────────── */
-.dt-faq { padding: 104px 0; background: #ffffff; border-top: 1px solid var(--dt-line); }
+.dt-faq { padding: 108px 0; }
 .dt-faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
-.dt-faq-list details { border-bottom: 1px solid var(--dt-line); }
-.dt-faq-list details:first-child { border-top: 1px solid var(--dt-line); }
-.dt-faq-list summary {
-  list-style: none; cursor: pointer;
-  position: relative;
-  padding: 24px 44px 24px 0;
-  font: 700 20px/1.2 var(--dt-display);
-  letter-spacing: 0.03em; text-transform: uppercase;
-  transition: color 0.2s;
-}
-.dt-faq-list summary:hover { color: #328da0; }
+.dt-faq-grid .dt-sub { margin: 18px 0 14px; }
+.dt-faq-list details { border-top: 1px solid var(--dt-line); }
+.dt-faq-list details:last-child { border-bottom: 1px solid var(--dt-line); }
+.dt-faq-list summary { position: relative; padding: 22px 52px 22px 0; font: 700 25px/1.15 var(--dt-display); list-style: none; cursor: pointer; transition: color .2s; }
+.dt-faq-list summary:hover { color: var(--dt-link); }
 .dt-faq-list summary::-webkit-details-marker { display: none; }
-.dt-faq-list summary::after {
-  content: '+';
-  position: absolute; right: 4px; top: 50%;
-  transform: translateY(-50%);
-  font: 400 30px/1 var(--dt-display);
-  color: #328da0;
-  transition: transform 0.25s;
-}
-.dt-faq-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-.dt-faq-list details p { padding: 0 44px 24px 0; font-size: 15.5px; line-height: 1.75; color: #4a5d6a; }
-.dt-faq-list a { color: #328da0; }
+.dt-faq-list summary::before, .dt-faq-list summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 20px; height: 3px; background: var(--dt-link); transition: transform .3s var(--dt-ease); }
+.dt-faq-list summary::after { transform: rotate(90deg); }
+.dt-faq-list details[open] summary::after { transform: none; }
+.dt-faq-list details p { padding: 0 52px 24px 0; color: var(--dt-body-c); }
+.dt-faq-list a { color: var(--dt-link); }
 
 /* ── NEXT STEPS ────────────────────────────────────────── */
 .dt-next { display: grid; grid-template-columns: 1fr 1fr; }
-.dt-next-panel {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  min-height: 360px;
-  padding: 64px 48px;
-  color: #1a2a34; text-decoration: none;
-}
-.dt-next-panel::before {
-  content: '';
-  position: absolute; inset: 0; z-index: -2;
-  background: var(--dt-img) center / cover no-repeat;
-  transition: transform 0.8s ease;
-}
-.dt-next-panel::after {
-  content: '';
-  position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(7,20,26,0.35) 0%, rgba(7,20,26,0.94) 78%);
-}
-.dt-next-panel + .dt-next-panel { border-left: 1px solid var(--dt-line); }
-.dt-next-panel:hover::before { transform: scale(1.06); }
-.dt-next-title { font: 900 clamp(34px, 4vw, 50px)/0.95 var(--dt-display); text-transform: uppercase; margin-bottom: 12px; }
-.dt-next-body { max-width: 420px; font-size: 15.5px; line-height: 1.7; color: #4a5d6a; margin-bottom: 24px; }
-.dt-next-arrow {
-  display: inline-flex; align-items: center; gap: 12px;
-  font: 700 13px/1 var(--dt-display); letter-spacing: 0.22em; text-transform: uppercase;
-  color: #328da0;
-}
-.dt-next-arrow svg { width: 18px; height: 18px; transition: transform 0.25s; }
-.dt-next-panel:hover .dt-next-arrow svg { transform: translateX(6px); }
+.dt-next a { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 440px; padding: 48px; color: #ffffff; text-decoration: none; }
+.dt-next img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--dt-ease); }
+.dt-next a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 62, 78, .12) 20%, rgba(14, 62, 78, .92) 82%); }
+.dt-next a:hover img { transform: scale(1.05); }
+.dt-next h2 { margin-bottom: 10px; font: 900 clamp(38px, 4.4vw, 58px)/.94 var(--dt-display); text-transform: uppercase; }
+.dt-next p { max-width: 440px; margin-bottom: 16px; }
+.dt-next span { font: 700 19px/1.2 var(--dt-display); }
+.dt-next span::after { content: '\2192'; display: inline-block; margin-left: 10px; font-family: var(--dt-body); transition: transform .3s var(--dt-ease); }
+.dt-next a:hover span::after { transform: translateX(8px); }
 
-/* ── CONTACT ───────────────────────────────────────────── */
-.dt-contact { padding: 84px 24px; text-align: center; background: #ffffff; border-top: 1px solid var(--dt-line); }
-.dt-contact-title { font: 800 clamp(32px, 4vw, 52px)/1 var(--dt-display); text-transform: uppercase; margin-bottom: 14px; }
-.dt-contact-body { font-size: 16px; color: #4a5d6a; margin-bottom: 26px; }
-.dt-contact-email {
-  font: 600 22px/1 var(--dt-display); letter-spacing: 0.05em;
-  color: #328da0; text-decoration: none;
-  border-bottom: 1px solid rgba(66,185,210,0.35); padding-bottom: 4px;
-}
-.dt-contact-email:hover { color: #1a2a34; border-color: rgba(26,42,52,0.16); }
-
-/* ── REVEAL ────────────────────────────────────────────── */
-.dt-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.dt-reveal.is-in { opacity: 1; transform: none; }
+/* ── REVEAL (only when the script is running) ──────────── */
+.dt-js .dt-reveal:not(.is-in) { opacity: 0; transform: translateY(26px); }
+.dt-js .dt-reveal { transition: opacity .7s ease, transform .7s var(--dt-ease), box-shadow .4s var(--dt-ease), background .35s; }
 
 /* ── RESPONSIVE ────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .dt-track { grid-template-columns: 1fr; gap: 26px; }
-  .dt-track-num { font-size: 72px; }
-  .dt-faq-grid { grid-template-columns: 1fr; gap: 32px; }
-  .dt-next { grid-template-columns: 1fr; }
-  .dt-next-panel + .dt-next-panel { border-left: 0; border-top: 1px solid var(--dt-line); }
+@media (max-width: 1100px) { .dt-facts ul { gap: 10px 30px; padding-right: 430px; } }
+@media (max-width: 860px) {
+  .dt-hero { display: block; min-height: 0; }
+  .dt-hero-copy { padding: 72px 28px 48px; }
+  .dt-hero-photo { height: 480px; }
+  .dt-ticket { left: 28px; right: 28px; bottom: -84px; width: auto; }
+  .dt-facts ul { padding: 116px 0 30px; }
+  .dt-open { padding: 80px 0; }
+  .dt-finder, .dt-pathway, .dt-faq, .dt-verse { padding-top: 80px; padding-bottom: 80px; }
+  .dt-head, .dt-finder-grid, .dt-track, .dt-verse-in, .dt-faq-grid, .dt-empty { grid-template-columns: minmax(0, 1fr); }
+  .dt-head { margin-bottom: 32px; }
+  .dt-finder-grid { gap: 28px; }
+  .dt-track { gap: 24px; }
+  .dt-faq-grid { gap: 28px; }
+  .dt-empty-photo { order: -1; }
 }
-@media (max-width: 820px) {
-  .dt-facts { grid-template-columns: repeat(2, 1fr); }
-  .dt-fact:nth-child(2) { border-right: 0; }
-  .dt-fact:nth-child(-n+2) { border-bottom: 1px solid var(--dt-line); }
-}
-@media (max-width: 640px) {
-  .dt-hero { padding: 110px 20px 90px; }
+@media (max-width: 620px) {
+  .dt-page { font-size: 16px; }
   .dt-wrap { padding: 0 20px; }
-  .dt-open, .dt-pathway, .dt-faq { padding: 76px 0; }
-  .dt-open-grid, .dt-nodes, .dt-upcoming-list { grid-template-columns: 1fr; }
-  .dt-fact { padding: 28px 14px; }
-  .dt-fact-big { font-size: 34px; }
-  .dt-next-panel { padding: 52px 24px; min-height: 300px; }
+  .dt-hero-copy { padding: 56px 20px 40px; }
+  .dt-hero-title { font-size: clamp(64px, 22vw, 96px); }
+  .dt-hero-photo { height: 400px; }
   .dt-hero-actions .dt-btn { width: 100%; }
+  .dt-ticket { left: 20px; right: 20px; padding: 22px; }
+  .dt-facts ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .dt-facts li { white-space: normal; }
+  .dt-card-media { height: 220px; }
+  .dt-card-body, .dt-match-body { padding: 20px 20px 24px; }
+  .dt-card-actions .dt-btn, .dt-match-foot .dt-btn { width: 100%; }
+  .dt-empty-copy { padding: 34px 22px 36px; }
+  .dt-empty-actions .dt-btn { width: 100%; }
+  .dt-up { grid-template-columns: 78px 1fr; gap: 4px 16px; }
+  .dt-up-date { font-size: 32px; }
+  .dt-up .dt-textlink { grid-column: 2; }
+  .dt-pick { font-size: 22px; min-height: 56px; }
+  .dt-match-photo { height: 210px; }
+  .dt-track { padding-left: 40px; }
+  .dt-nodes { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .dt-node { padding: 22px; }
+  .dt-verse { padding-left: 20px; padding-right: 20px; }
+  .dt-next { grid-template-columns: minmax(0, 1fr); }
+  .dt-next a { min-height: 340px; padding: 28px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dt-reveal { opacity: 1; transform: none; transition: none; }
-  .dt-hero-bg, .dt-skel, .dt-status.is-open .dt-pulse { animation: none; }
+  .dt-page *, .dt-page *::before, .dt-page *::after { animation: none !important; transition: none !important; }
+  .dt-js .dt-reveal:not(.is-in) { opacity: 1; transform: none; }
 }
-
-/* ===== Get Connected scheme: hero / call-to-action bands ===== */
-.dt-hero{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
-.dt-hero *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
-.dt-hero :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
-.dt-hero :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
-.dt-hero :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
-.dt-hero [class*="pills"] > *,.dt-hero [class*="pill"]:not([class*="pills"]),.dt-hero [class*="chip"]:not([class*="chips"]),.dt-hero [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
-.dt-hero :is(a,button)[class*="ghost"],.dt-hero :is(a,button)[class*="outline"],.dt-hero :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
-.dt-verse{background:linear-gradient(135deg, #42B9D2 0%, #1e6d84 100%) !important;color:#fff;}
-.dt-verse *:not(:is(a,button,input,select,textarea,a *,button *)){color:#fff !important;}
-.dt-verse :is(p,li,small):not(:is(a *,button *)){color:rgba(255,255,255,.88) !important;}
-.dt-verse :is(h1,h2,h3,[class*="title"]) :is(span,em,strong):not(:is(a *,button *)){color:#dff7fc !important;}
-.dt-verse :is(a,button):is([class*="btn"],[class*="cta"],[class*="button"]){background:#fff !important;color:#1e6d84 !important;border-color:#fff !important;}
-.dt-verse [class*="pills"] > *,.dt-verse [class*="pill"]:not([class*="pills"]),.dt-verse [class*="chip"]:not([class*="chips"]),.dt-verse [class*="tag"]:not([class*="tags"]):not([class*="tagline"]){color:#fff !important;border-color:rgba(255,255,255,.45) !important;background:rgba(255,255,255,.12) !important;}
-.dt-verse :is(a,button)[class*="ghost"],.dt-verse :is(a,button)[class*="outline"],.dt-verse :is(a,button)[class*="secondary"]{color:#fff !important;border-color:rgba(255,255,255,.7) !important;background:transparent !important;}
 </style>
+<script>document.documentElement.className += " dt-js";</script>
 </head>
 <body>
 
@@ -538,57 +332,44 @@ html, body { margin: 0; padding: 0; background: #ffffff; }
 
   <!-- ── HERO ─────────────────────────────────────────── -->
   <section class="dt-hero">
-    <div class="dt-hero-bg" aria-hidden="true"></div>
-    <div class="dt-hero-inner">
-      <p class="dt-eyebrow">Fortify Discipleship at Evolve</p>
-      <h1 class="dt-hero-title">
-        <span class="dt-line">Training</span>
-        <span class="dt-line"><span class="dt-amp">&amp;</span> Teaching</span>
-      </h1>
+    <div class="dt-hero-copy">
+      <p class="dt-hero-eyebrow">Fortify Discipleship at Evolve</p>
+      <h1 class="dt-hero-title"><span>Training</span> <span>&amp; Teaching</span></h1>
       <p class="dt-hero-desc">
         Eleven weeks of Bible centered teaching paired with real community in small groups.
-        Open to members and non-members alike.
+        Open to members and <span class="dt-nowrap">non-members</span> alike.
       </p>
-      <div class="dt-status" id="dt-hero-status" role="status">
-        <span class="dt-pulse" aria-hidden="true"></span>
-        <span id="dt-hero-status-text">Checking open registration</span>
-      </div>
       <div class="dt-hero-actions">
-        <a href="#dt-open" class="dt-btn dt-btn-primary" id="dt-hero-cta" data-scroll>See Open Classes</a>
-        <a href="#dt-pathway" class="dt-btn dt-btn-ghost" data-scroll>View the Pathway</a>
+        <a href="#dt-finder" class="dt-btn dt-btn-light" data-scroll>Find My Class</a>
+        <a href="#dt-pathway" class="dt-btn dt-btn-line" data-scroll>View the Pathway</a>
       </div>
+    </div>
+    <div class="dt-hero-photo">
+      <img src="https://media.thechurchcoassets.com/accounts/5782/b82e4760-18f9-4f2f-88b0-14114482e816-./20260425-Discipleship-Comm-MS0047__largepreview__.webp" alt="A graduate holding a certificate between two leaders on stage at the Fortify Discipleship commencement" fetchpriority="high">
+    </div>
+    <div class="dt-ticket" id="dt-ticket" role="status">
+      <p class="dt-ticket-label"><i class="dt-dot" aria-hidden="true"></i><span>Next session</span></p>
+      <p class="dt-ticket-big">Checking</p>
+      <p class="dt-ticket-name">Looking up open classes</p>
     </div>
   </section>
 
-  <!-- ── FACT STRIP ───────────────────────────────────── -->
-  <div class="dt-facts">
-    <div class="dt-fact dt-reveal">
-      <div class="dt-fact-big">11</div>
-      <div class="dt-fact-label">Weeks</div>
-      <div class="dt-fact-sub">Bible centered teaching</div>
+  <!-- ── FACTS ────────────────────────────────────────── -->
+  <section class="dt-facts" aria-label="At a glance">
+    <div class="dt-wrap">
+      <ul>
+        <li><b>11</b> weeks</li>
+        <li><b>3</b> tracks</li>
+        <li><b id="dt-course-count">6</b> courses</li>
+        <li><b>2</b> ways to join</li>
+      </ul>
     </div>
-    <div class="dt-fact dt-reveal">
-      <div class="dt-fact-big">3</div>
-      <div class="dt-fact-label">Tracks</div>
-      <div class="dt-fact-sub">Foundations to equipping</div>
-    </div>
-    <div class="dt-fact dt-reveal">
-      <div class="dt-fact-big" id="dt-course-count">6</div>
-      <div class="dt-fact-label">Courses</div>
-      <div class="dt-fact-sub">Built to grow with you</div>
-    </div>
-    <div class="dt-fact dt-reveal">
-      <div class="dt-fact-big">2</div>
-      <div class="dt-fact-label">Ways to Join</div>
-      <div class="dt-fact-sub">In person or virtual</div>
-    </div>
-  </div>
+  </section>
 
   <!-- ── OPEN REGISTRATION ────────────────────────────── -->
   <section class="dt-open" id="dt-open">
     <div class="dt-wrap">
-      <div class="dt-open-head">
-        <span class="dt-label">Registration</span>
+      <div class="dt-head">
         <h2 class="dt-h2" id="dt-open-title">Open Now</h2>
         <p class="dt-sub" id="dt-open-sub">
           Every class combines teaching with a small group. Choose in person or virtual when you register.
@@ -602,33 +383,52 @@ html, body { margin: 0; padding: 0; background: #ffffff; }
 
       <div class="dt-upcoming" id="dt-upcoming" hidden>
         <h3 class="dt-upcoming-title">Opening Soon</h3>
-        <div class="dt-upcoming-list" id="dt-upcoming-list"></div>
+        <div id="dt-upcoming-list"></div>
       </div>
     </div>
   </section>
 
-  <!-- ── VERSE ────────────────────────────────────────── -->
-  <section class="dt-verse">
-    <div class="dt-verse-mark" aria-hidden="true">&ldquo;</div>
-    <p class="dt-verse-text dt-reveal">In all your getting, <span>get understanding.</span></p>
-    <p class="dt-verse-ref dt-reveal">Proverbs 4:7</p>
-    <p class="dt-verse-body dt-reveal">
-      Every discipleship class at Evolve adds understanding to the foundation of our lives, which is Christ.
-      Ground yourself in the Word, sharpen yourself and others in community, and grow as a disciple.
-    </p>
+  <!-- ── CLASS FINDER ─────────────────────────────────── -->
+  <section class="dt-finder" id="dt-finder">
+    <div class="dt-wrap">
+      <div class="dt-head">
+        <h2 class="dt-h2">Which Class Is for You?</h2>
+        <p class="dt-sub">Pick the line that sounds most like you right now and we will match you with a class.</p>
+      </div>
+      <div class="dt-finder-grid">
+        <div class="dt-picks" id="dt-picks" role="group" aria-label="What sounds most like you"></div>
+        <div class="dt-match" id="dt-match" aria-live="polite"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ── PATHWAY ──────────────────────────────────────── -->
   <section class="dt-pathway" id="dt-pathway">
     <div class="dt-wrap">
-      <div class="dt-pathway-head">
-        <span class="dt-label">The Pathway</span>
-        <h2 class="dt-h2">Find Your Next Step</h2>
-        <p class="dt-sub">
-          Our courses build on each other across three tracks. Start where you are and keep growing.
-        </p>
+      <div class="dt-head">
+        <h2 class="dt-h2">The Pathway</h2>
+        <p class="dt-sub">Our courses build on each other across three tracks. Start where you are and keep growing.</p>
       </div>
       <div id="dt-tracks"></div>
+    </div>
+  </section>
+
+  <!-- ── GRADUATES ────────────────────────────────────── -->
+  <div class="dt-grads">
+    <img src="https://media.thechurchcoassets.com/accounts/5782/58eeb06b-47bc-4861-8904-d130395025ab-./20260425-Discipleship-Comm-MS0084__largepreview__.webp" alt="A graduating class of Evolve discipleship students on stage holding their certificates" loading="lazy">
+  </div>
+
+  <!-- ── VERSE ────────────────────────────────────────── -->
+  <section class="dt-verse">
+    <div class="dt-verse-in">
+      <div class="dt-reveal">
+        <p class="dt-verse-text">In all your getting, get understanding.</p>
+        <p class="dt-verse-ref">Proverbs 4:7</p>
+      </div>
+      <p class="dt-verse-body dt-reveal">
+        Every discipleship class at Evolve adds understanding to the foundation of our lives, which is Christ.
+        Ground yourself in the Word, sharpen yourself and others in community, and grow as a disciple.
+      </p>
     </div>
   </section>
 
@@ -636,9 +436,9 @@ html, body { margin: 0; padding: 0; background: #ffffff; }
   <section class="dt-faq">
     <div class="dt-wrap dt-faq-grid">
       <div>
-        <span class="dt-label">Good to Know</span>
         <h2 class="dt-h2">Common Questions</h2>
         <p class="dt-sub">Anything else on your mind? Send us a note and we will help you find the right class.</p>
+        <a class="dt-textlink" href="mailto:connect@evolvenation.org?subject=Discipleship%20Classes">connect@evolvenation.org</a>
       </div>
       <div class="dt-faq-list">
         <details>
@@ -666,30 +466,19 @@ html, body { margin: 0; padding: 0; background: #ffffff; }
   </section>
 
   <!-- ── NEXT STEPS ───────────────────────────────────── -->
-  <div class="dt-next">
-    <a class="dt-next-panel" href="https://www.evolvenation.org/discipleship-2" target="_top">
-      <span class="dt-label">Discipleship at Evolve</span>
-      <h2 class="dt-next-title">Explore Every <br>Pathway</h2>
-      <p class="dt-next-body">See all the ways to grow at Evolve, from Life Groups to ministries for men, college students, and more.</p>
-      <span class="dt-next-arrow">Back to Discipleship
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
+  <section class="dt-next" aria-label="More ways to grow">
+    <a href="https://www.evolvenation.org/discipleship-2" target="_top">
+      <img src="https://media.thechurchcoassets.com/accounts/5782/8ddf38c2-4b30-4c53-8db3-59eef9f91014-./20260425-Mens-Breakfast-MS-0030__largepreview__.webp" alt="" loading="lazy">
+      <h2>Explore Every Pathway</h2>
+      <p>See all the ways to grow at Evolve, from Life Groups to ministries for men, college students, and more.</p>
+      <span>Back to Discipleship</span>
     </a>
-    <a class="dt-next-panel" href="https://www.evolvenation.org/life-groups" target="_top">
-      <span class="dt-label">Grow Together</span>
-      <h2 class="dt-next-title">Find a <br>Life Group</h2>
-      <p class="dt-next-body">Discipleship thrives in community. Life Groups keep you connected between classes and all year long.</p>
-      <span class="dt-next-arrow">Find a Group
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
+    <a href="https://www.evolvenation.org/life-groups" target="_top">
+      <img src="https://media.thechurchcoassets.com/accounts/5782/4afac11e-3daa-44cf-90d4-dba44cc41545-./DSC00105__largepreview__.webp" alt="" loading="lazy">
+      <h2>Find a Life Group</h2>
+      <p>Discipleship thrives in community. Life Groups keep you connected between classes and all year long.</p>
+      <span>Find a Group</span>
     </a>
-  </div>
-
-  <!-- ── CONTACT ──────────────────────────────────────── -->
-  <section class="dt-contact">
-    <h2 class="dt-contact-title dt-reveal">Questions About Classes?</h2>
-    <p class="dt-contact-body dt-reveal">We would love to help you take your next step.</p>
-    <a class="dt-contact-email dt-reveal" href="mailto:connect@evolvenation.org?subject=Discipleship%20Classes">connect@evolvenation.org</a>
   </section>
 
 </div><!-- /dt-page -->
@@ -720,8 +509,8 @@ setTimeout(sendHeight, 1000);
   var FORMS_TIMEOUT_MS = 6000;
   var CCB_FORM_URL = 'https://evolvenation.ccbchurch.com/goto/forms/{id}/responses/new';
   var TIME_ZONE = 'America/Chicago';
-  var FALLBACK_IMG = 'https://media.thechurchcoassets.com/accounts/5782/58ec6724-4280-4d9f-b0ff-89c52a96fcfd-imported-asset.jpg';
-  var SOON_DAYS = 7;
+  var FALLBACK_IMG = 'https://media.thechurchcoassets.com/accounts/5782/20f6ffcf-5c26-49dd-a3a4-b9ae5f290d98-./DSC05075__largepreview__.webp';
+  var EMPTY_IMG = 'https://media.thechurchcoassets.com/accounts/5782/5151f1e6-d26a-4fc3-a712-52ef4df2df22-./DSC08600__largepreview__.webp';
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
   /* ── HELPERS ────────────────────────────────────────── */
@@ -784,8 +573,13 @@ setTimeout(sendHeight, 1000);
       '&details=' + encodeURIComponent(details);
   }
 
-  function imgTag(src, alt) {
+  function calm() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function imgTag(src, alt, position) {
     return '<img src="' + esc(src || FALLBACK_IMG) + '" alt="' + esc(alt) + '" loading="lazy" ' +
+      (position ? 'style="object-position:' + esc(position) + '" ' : '') +
       'onerror="this.onerror=null;this.remove();">';
   }
 
@@ -837,12 +631,12 @@ setTimeout(sendHeight, 1000);
     return {
       source: 'ccb',
       formId: String(form.id),
-      label: details.label || seasonLabel(details.startDate || form.end || form.start),
+      label: details.label || seasonLabel(details.startDate || form.startDate || form.end || form.start),
       registrationOpens: isISO(form.start) ? form.start : '',
       registrationCloses: isISO(form.end) ? form.end : '',
-      startDate: details.startDate || '',
-      schedule: details.schedule || '',
-      format: details.format || '',
+      startDate: details.startDate || form.startDate || '',
+      schedule: details.schedule || form.schedule || '',
+      format: details.format || form.format || '',
       formUrl: CCB_FORM_URL.replace('{id}', encodeURIComponent(form.id)),
       ccbStatus: form.status || '',
       published: form.published !== false
@@ -947,49 +741,73 @@ setTimeout(sendHeight, 1000);
   }
 
   function trackLabel(track) {
-    return track ? 'Track ' + track.number + ' \u00b7 ' + track.name : '';
+    return track ? 'Track ' + track.number + ': ' + track.name : '';
   }
 
-  /* ── RENDER: HERO STATUS ────────────────────────────── */
+  function mailLink(subject) {
+    return 'mailto:connect@evolvenation.org?subject=' + encodeURIComponent(subject);
+  }
+
+  function daysText(d) {
+    return d <= 0 ? 'Today' : d === 1 ? 'Tomorrow' : d + ' days';
+  }
+
+  /* ── RENDER: HERO CARD ──────────────────────────────── */
   function renderHero(result) {
-    var box = $('dt-hero-status'), text = $('dt-hero-status-text'), cta = $('dt-hero-cta');
+    var box = $('dt-ticket'), first, label, big, name, link;
     box.classList.remove('is-open', 'is-upcoming');
 
     if (result.open.length) {
+      first = result.open[0];
       box.classList.add('is-open');
-      text.textContent = result.open.length + (result.open.length === 1 ? ' Class' : ' Classes') + ' Open for Registration';
-      cta.textContent = 'See Open Classes';
+      label = first.openEnded ? 'Registration' : first.daysLeft <= 1 ? 'Registration closes' : 'Registration closes in';
+      big = first.openEnded ? 'Open now' : daysText(first.daysLeft);
+      name = first.course.name + (result.open.length > 1 ? ' and ' + (result.open.length - 1) + ' more open' : '');
+      link = result.open.length > 1
+        ? '<a class="dt-btn" href="#dt-open" data-scroll>See Open Classes</a>'
+        : '<a class="dt-btn" href="' + esc(first.session.formUrl) + '" target="_blank" rel="noopener">Register Now</a>';
     } else if (result.upcoming.length) {
+      first = result.upcoming[0];
       box.classList.add('is-upcoming');
-      text.textContent = 'Registration Opens ' + shortDate(result.upcoming[0].session.registrationOpens);
-      cta.textContent = 'See What Is Coming';
+      label = 'Registration opens';
+      big = shortDate(first.session.registrationOpens);
+      name = first.course.name;
+      link = '<a class="dt-btn" href="#dt-open" data-scroll>See What Is Coming</a>';
     } else {
-      text.textContent = 'Next Session Coming Soon';
-      cta.textContent = 'Registration Details';
+      label = 'Next session';
+      big = 'Coming soon';
+      name = 'Be the first to know when registration opens';
+      link = '<a class="dt-btn" href="' + mailLink('Notify me when discipleship registration opens') + '">Notify Me</a>';
     }
+
+    box.innerHTML =
+      '<p class="dt-ticket-label"><i class="dt-dot" aria-hidden="true"></i><span>' + esc(label) + '</span></p>' +
+      '<p class="dt-ticket-big">' + esc(big) + '</p>' +
+      '<p class="dt-ticket-name">' + esc(name) + '</p>' + link;
   }
 
   /* ── RENDER: OPEN CARDS ─────────────────────────────── */
   function countdownHTML(item) {
     if (item.openEnded) return '';
-    var d = item.daysLeft, label, cls = '';
-    if (d <= 0) { label = 'Last day to register'; cls = 'is-final'; }
-    else if (d === 1) { label = 'Closes tomorrow'; cls = 'is-final'; }
-    else { label = 'Closes in ' + d + ' days'; if (d <= SOON_DAYS) cls = 'is-soon'; }
-
+    var d = item.daysLeft;
+    var label = d <= 0 ? 'Last day to register' : d === 1 ? 'Closes tomorrow' : 'Closes in ' + d + ' days';
     var pct = Math.max(4, Math.min(100, Math.round((d / item.windowDays) * 100)));
-    return '<div class="dt-countdown ' + cls + '"><span>' + label + '</span>' +
+    return '<div class="dt-countdown' + (d <= 1 ? ' is-final' : '') + '">' + label +
       '<span class="dt-countdown-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></div>';
   }
 
   function openCardHTML(item) {
     var c = item.course, s = item.session;
+    var starts = isISO(s.startDate);
     var rows = item.openEnded
       ? '<li><span>Registration</span><strong>Open now</strong></li>'
-      : '<li><span>Register By</span><strong>' + esc(fmtDate(s.registrationCloses, true)) + '</strong></li>';
-    if (isISO(s.startDate)) rows += '<li><span>Classes Begin</span><strong>' + esc(fmtDate(s.startDate, true)) + '</strong></li>';
+      : '<li><span>Register by</span><strong>' + esc(fmtDate(s.registrationCloses, true)) + '</strong></li>';
+    if (starts) rows += '<li><span>Classes begin</span><strong>' + esc(fmtDate(s.startDate, true)) + '</strong></li>';
     if (s.schedule) rows += '<li><span>When</span><strong>' + esc(s.schedule) + '</strong></li>';
     rows += '<li><span>Format</span><strong>' + esc(s.format || 'In person or virtual') + '</strong></li>';
+
+    /* The date on the photo: first day of class if we know it, otherwise the deadline */
+    var tile = starts ? ['Starts', s.startDate] : item.openEnded ? null : ['Register by', s.registrationCloses];
 
     var calLink = '';
     if (!item.openEnded) {
@@ -998,23 +816,22 @@ setTimeout(sendHeight, 1000);
         s.registrationCloses,
         'Last day to register for ' + c.name + ' at Evolve Church.\n' + s.formUrl
       );
-      calLink = '<a class="dt-textlink" href="' + esc(cal) + '" target="_blank" rel="noopener">Add Deadline to Calendar</a>';
+      calLink = '<a class="dt-textlink" href="' + esc(cal) + '" target="_blank" rel="noopener">Add deadline to calendar</a>';
     }
 
     return '' +
       '<article class="dt-card dt-reveal" id="dt-card-' + esc(c.id) + '">' +
-        '<div class="dt-card-media">' + imgTag(c.image, c.name) +
-          '<span class="dt-chip">Open</span>' +
-          (s.label ? '<span class="dt-card-session">' + esc(s.label) + '</span>' : '') +
+        '<div class="dt-card-media">' + imgTag(c.image, '', c.imagePosition) +
+          (tile ? '<p class="dt-date"><small>' + tile[0] + '</small><b>' + shortDate(tile[1]) + '</b></p>' : '') +
         '</div>' +
         '<div class="dt-card-body">' +
-          '<p class="dt-card-track">' + esc(trackLabel(item.track)) + '</p>' +
+          '<p class="dt-kicker">' + esc(trackLabel(item.track)) + (s.label ? ', ' + esc(s.label) : '') + '</p>' +
           '<h3 class="dt-card-title">' + esc(c.name) + '</h3>' +
           '<p class="dt-card-desc">' + esc(c.audience) + '</p>' +
           '<ul class="dt-details">' + rows + '</ul>' +
           countdownHTML(item) +
           '<div class="dt-card-actions">' +
-            '<a class="dt-btn dt-btn-primary" href="' + esc(s.formUrl) + '" target="_blank" rel="noopener">Register Now</a>' +
+            '<a class="dt-btn" href="' + esc(s.formUrl) + '" target="_blank" rel="noopener">Register Now</a>' +
             calLink +
           '</div>' +
         '</div>' +
@@ -1022,38 +839,39 @@ setTimeout(sendHeight, 1000);
   }
 
   function upcomingHTML(item) {
-    var c = item.course, s = item.session, p = s.registrationOpens.split('-');
+    var c = item.course, s = item.session;
     var cal = calendarLink(
       'Registration opens: ' + c.name,
       s.registrationOpens,
       'Registration for ' + c.name + ' at Evolve Church opens today.\n' + s.formUrl
     );
     return '' +
-      '<div class="dt-up dt-reveal" id="dt-card-' + esc(c.id) + '">' +
-        '<div class="dt-up-date"><div class="dt-up-month">' + MONTHS[+p[1] - 1] + '</div><div class="dt-up-day">' + (+p[2]) + '</div></div>' +
-        '<div class="dt-up-info">' +
-          '<div class="dt-up-track">' + esc(trackLabel(item.track)) + '</div>' +
+      '<div class="dt-up dt-reveal">' +
+        '<div class="dt-up-date">' + shortDate(s.registrationOpens) + '</div>' +
+        '<div>' +
           '<div class="dt-up-name">' + esc(c.name) + '</div>' +
-          '<a class="dt-textlink" href="' + esc(cal) + '" target="_blank" rel="noopener">Remind Me</a>' +
+          '<div class="dt-up-track">' + esc(trackLabel(item.track)) + '</div>' +
         '</div>' +
+        '<a class="dt-textlink" href="' + esc(cal) + '" target="_blank" rel="noopener">Remind me</a>' +
       '</div>';
   }
 
   function emptyHTML(hasUpcoming) {
-    var title = hasUpcoming ? 'Registration Opens Soon' : 'Registration Is Closed for Now';
+    var title = hasUpcoming ? 'Registration Opens Soon' : 'The Next Round Is Being Planned';
     var body = hasUpcoming
       ? 'The next round of classes is on the calendar. Check the dates below and set a reminder so you do not miss it.'
-      : 'Our next round of classes is being planned. Explore the pathway below to see where you fit, and reach out so we can let you know the moment registration opens.';
+      : 'Registration is closed for now. Find the class that fits you, then reach out and we will let you know the moment it opens.';
     return '' +
-      '<div class="dt-empty dt-reveal" style="grid-column:1/-1">' +
-        '<svg class="dt-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
-          '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6"/></svg>' +
-        '<h3 class="dt-empty-title">' + title + '</h3>' +
-        '<p class="dt-empty-body">' + body + '</p>' +
-        '<div class="dt-empty-actions">' +
-          '<a class="dt-btn dt-btn-primary" href="mailto:connect@evolvenation.org?subject=Notify%20me%20when%20discipleship%20registration%20opens">Notify Me</a>' +
-          '<a class="dt-btn dt-btn-ghost" href="#dt-pathway" data-scroll>Explore the Pathway</a>' +
+      '<div class="dt-empty dt-reveal">' +
+        '<div class="dt-empty-copy">' +
+          '<h3 class="dt-empty-title">' + title + '</h3>' +
+          '<p class="dt-empty-body">' + body + '</p>' +
+          '<div class="dt-empty-actions">' +
+            '<a class="dt-btn dt-btn-light" href="' + mailLink('Notify me when discipleship registration opens') + '">Notify Me</a>' +
+            '<a class="dt-btn dt-btn-line" href="#dt-finder" data-scroll>Find My Class</a>' +
+          '</div>' +
         '</div>' +
+        '<div class="dt-empty-photo">' + imgTag(EMPTY_IMG, '', '55% 40%') + '</div>' +
       '</div>';
   }
 
@@ -1080,67 +898,118 @@ setTimeout(sendHeight, 1000);
     }
   }
 
-  /* ── RENDER: PATHWAY ────────────────────────────────── */
-  function nodeHTML(course, step, status) {
-    var stateCls = '', stateText = 'Next Session TBA', foot = '';
-
+  /* ── COURSE STATUS (finder and pathway) ─────────────── */
+  function statusText(status) {
     if (status && status.state === 'open') {
-      stateCls = 'open';
-      stateText = 'Registration Open';
-      foot = '<a class="dt-btn dt-btn-primary dt-btn-sm" href="#dt-card-' + esc(course.id) + '" data-scroll>Register</a>';
-    } else if (status && status.state === 'upcoming') {
-      stateCls = 'upcoming';
-      stateText = 'Opens ' + shortDate(status.session.registrationOpens);
-      foot = '<span class="dt-node-note">Registration opens ' + esc(fmtDate(status.session.registrationOpens, true)) + '</span>';
-    } else {
-      foot = '<a class="dt-textlink" href="mailto:connect@evolvenation.org?subject=' +
-        encodeURIComponent('Interested in ' + course.name) + '">Let Me Know When It Opens</a>';
+      return status.openEnded || status.daysLeft > 1 ? 'Registration open'
+        : status.daysLeft === 1 ? 'Closes tomorrow' : 'Last day to register';
+    }
+    if (status && status.state === 'upcoming') return 'Opens ' + fmtDate(status.session.registrationOpens, true);
+    return 'Next session to be announced';
+  }
+
+  function statusLink(course, status, light) {
+    if (status && status.state === 'open') {
+      return '<a class="dt-btn' + (light ? ' dt-btn-light' : '') + '" href="' + esc(status.session.formUrl) + '" target="_blank" rel="noopener">Register Now</a>';
+    }
+    return '<a class="dt-textlink" href="' + mailLink('Interested in ' + course.name) + '">Let me know when it opens</a>';
+  }
+
+  function topicsText(course) {
+    var t = course.topics || [];
+    return t.length ? t.join(', ') : '';
+  }
+
+  /* ── RENDER: CLASS FINDER ───────────────────────────── */
+  function renderFinder(data, result) {
+    var courses = (data.courses || []).filter(function (c) { return c.finder; });
+    var picks = $('dt-picks'), match = $('dt-match');
+    if (!courses.length) { $('dt-finder').hidden = true; return; }
+
+    picks.innerHTML = courses.map(function (c, i) {
+      return '<button type="button" class="dt-pick" data-pick="' + i + '" aria-pressed="false">' + esc(c.finder) + '</button>';
+    }).join('');
+
+    function show(i, animate) {
+      var c = courses[i], status = result.byCourse[c.id];
+      Array.prototype.forEach.call(picks.children, function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+      match.innerHTML =
+        '<div class="dt-match-photo">' + imgTag(c.image, '', c.imagePosition) + '</div>' +
+        '<div class="dt-match-body">' +
+          '<p class="dt-kicker">' + esc(trackLabel(result.tracks[c.track])) + '</p>' +
+          '<h3 class="dt-match-title">' + esc(c.name) + '</h3>' +
+          '<p>' + esc(c.audience) + '</p>' +
+          (topicsText(c) ? '<p class="dt-match-topics">You will cover ' + esc(topicsText(c)) + '.</p>' : '') +
+          '<div class="dt-match-foot">' + statusLink(c, status) + '<span class="dt-state">' + esc(statusText(status)) + '</span></div>' +
+        '</div>';
+      match.classList.remove('dt-swap');
+      if (animate) { void match.offsetWidth; match.classList.add('dt-swap'); }
+      sendHeight();
     }
 
-    var tags = (course.topics || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    picks.onclick = function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      show(+b.getAttribute('data-pick'), true);
+      /* On phones the match sits below the choices, so bring it into view */
+      if (window.innerWidth <= 860) match.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' });
+    };
 
+    /* Start on a class people can join today, if there is one */
+    var start = 0;
+    for (var i = 0; i < courses.length; i++) {
+      var st = result.byCourse[courses[i].id];
+      if (st && st.state === 'open') { start = i; break; }
+    }
+    show(start, false);
+  }
+
+  /* ── RENDER: PATHWAY ────────────────────────────────── */
+  function nodeHTML(course, status) {
+    var isOpen = status && status.state === 'open';
     return '' +
-      '<div class="dt-node dt-reveal' + (stateCls === 'open' ? ' is-open' : '') + '">' +
-        '<div class="dt-node-head">' +
-          '<span class="dt-node-step">Course ' + pad(step) + '</span>' +
-          '<span class="dt-state ' + stateCls + '">' + esc(stateText) + '</span>' +
-        '</div>' +
+      '<div class="dt-node' + (isOpen ? ' is-open' : '') + '">' +
+        '<p class="dt-state">' + esc(statusText(status)) + '</p>' +
         '<h4 class="dt-node-title">' + esc(course.name) + '</h4>' +
         '<p class="dt-node-aud">' + esc(course.audience) + '</p>' +
-        (tags ? '<ul class="dt-tags" aria-label="Topics covered">' + tags + '</ul>' : '') +
-        '<div class="dt-node-foot">' + foot + '</div>' +
+        (topicsText(course) ? '<p class="dt-topics">' + esc(topicsText(course)) + '</p>' : '') +
+        '<div class="dt-node-foot">' + statusLink(course, status, true) + '</div>' +
       '</div>';
   }
 
   function renderPathway(data, result) {
-    var step = 0;
-    var html = (data.tracks || []).slice().sort(function (a, b) { return a.number - b.number; }).map(function (t) {
+    $('dt-tracks').innerHTML = (data.tracks || []).slice().sort(function (a, b) { return a.number - b.number; }).map(function (t) {
       var courses = (data.courses || []).filter(function (c) { return c.track === t.id; });
       if (!courses.length) return '';
-      var nodes = courses.map(function (c) { step++; return nodeHTML(c, step, result.byCourse[c.id]); }).join('');
       return '' +
-        '<div class="dt-track">' +
-          '<div class="dt-reveal">' +
-            '<div class="dt-track-num" aria-hidden="true">' + pad(t.number) + '</div>' +
+        '<div class="dt-track dt-reveal">' +
+          '<div>' +
+            '<p class="dt-kicker">Track ' + esc(t.number) + '</p>' +
             '<h3 class="dt-track-name">' + esc(t.name) + '</h3>' +
             '<p class="dt-track-sum">' + esc(t.summary) + '</p>' +
           '</div>' +
-          '<div class="dt-nodes">' + nodes + '</div>' +
+          '<div class="dt-nodes">' + courses.map(function (c) { return nodeHTML(c, result.byCourse[c.id]); }).join('') + '</div>' +
         '</div>';
     }).join('');
-    $('dt-tracks').innerHTML = html;
   }
 
   /* ── RENDER: ERROR ──────────────────────────────────── */
   function renderError() {
-    $('dt-hero-status-text').textContent = 'See Classes Below';
+    var mail = mailLink('Discipleship class registration');
+    $('dt-ticket').innerHTML =
+      '<p class="dt-ticket-label"><i class="dt-dot" aria-hidden="true"></i><span>Class schedule</span></p>' +
+      '<p class="dt-ticket-big">Ask us</p>' +
+      '<p class="dt-ticket-name">We could not load the schedule right now</p>' +
+      '<a class="dt-btn" href="' + mail + '">Email Us</a>';
+    $('dt-open-title').textContent = 'Next Session';
     $('dt-open-sub').hidden = true;
     $('dt-open-grid').innerHTML = '' +
-      '<div class="dt-empty" style="grid-column:1/-1">' +
+      '<div class="dt-empty"><div class="dt-empty-copy">' +
         '<h3 class="dt-empty-title">Schedule Unavailable</h3>' +
         '<p class="dt-empty-body">We could not load the class schedule right now. Please refresh the page or email us and we will get you registered.</p>' +
-        '<div class="dt-empty-actions"><a class="dt-btn dt-btn-primary" href="mailto:connect@evolvenation.org?subject=Discipleship%20class%20registration">Email Us</a></div>' +
-      '</div>';
+        '<div class="dt-empty-actions"><a class="dt-btn dt-btn-light" href="' + mail + '">Email Us</a></div>' +
+      '</div></div>';
+    $('dt-finder').hidden = true;
     $('dt-pathway').hidden = true;
     afterRender();
   }
@@ -1167,7 +1036,7 @@ setTimeout(sendHeight, 1000);
     var target = id && document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
     if (target.classList.contains('dt-card')) {
       target.classList.remove('dt-flash');
       void target.offsetWidth;
@@ -1213,6 +1082,7 @@ setTimeout(sendHeight, 1000);
         var result = classify(data, today);
         renderHero(result);
         renderOpen(result);
+        renderFinder(data, result);
         renderPathway(data, result);
         afterRender();
       })

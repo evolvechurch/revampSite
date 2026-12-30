@@ -7,10 +7,12 @@
     "Forms with no end date stay open for up to openEndedMaxDays after they start. Setting an end date in CCB is the better habit.",
     "Add a form id to ignoreFormIds to keep a form off the page.",
     "formDetails adds class info CCB does not store, keyed by form id: startDate (YYYY-MM-DD), schedule, format, label.",
+    "finder is the line visitors pick under Which Class Is for You. image is the class photo and imagePosition sets which part stays in view.",
+    "Class start date, meeting time and format can come from CCB: add lines such as Classes begin: January 12, 2027, When: Tuesdays at 6:30 PM and Format: In person to the CCB form description.",
     "fallbackSessions are only used if the CCB connection is down. Keep them roughly current or leave them empty.",
     "Preview any date by adding ?preview=2026-09-10 to the GitHub Pages URL."
   ],
-  "updated": "2026-10-09",
+  "updated": "2026-12-30",
   "openEndedMaxDays": 120,
   "ignoreFormIds": [],
   "formDetails": {
@@ -46,7 +48,9 @@
       "ccbFormIds": [],
       "audience": "For new and growing disciples looking to be grounded in their identity and intimacy with Christ.",
       "topics": ["Salvation", "Faith", "Baptism", "The Holy Trinity", "Forgiveness"],
-      "image": "",
+      "finder": "I am new to faith or starting fresh",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/20f6ffcf-5c26-49dd-a3a4-b9ae5f290d98-./DSC05075__largepreview__.webp",
+      "imagePosition": "50% 45%",
       "fallbackSessions": []
     },
     {
@@ -57,7 +61,9 @@
       "ccbFormIds": [],
       "audience": "Picks up where Part I leaves off for new and growing disciples ready to build daily habits of faith.",
       "topics": ["Daily Devotion", "Dying to Self", "Financial Stewardship", "Servant Leadership"],
-      "image": "",
+      "finder": "I want daily habits that last",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/f802cb31-6059-41c7-91a4-b37a91568bc6-./TMJ03798__largepreview__.webp",
+      "imagePosition": "55% 50%",
       "fallbackSessions": []
     },
     {
@@ -68,7 +74,9 @@
       "ccbFormIds": [315],
       "audience": "For those seeking the spiritual discipline and maturity Christ calls His followers to.",
       "topics": ["Building on Salvation", "Daily Rhythms", "Operating in Faith", "Heart Posture", "Spiritual Warfare"],
-      "image": "",
+      "finder": "I want more discipline and maturity",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/9bde7d4b-4d16-4d51-ab1e-35ab579adbde-./evolveDiscipleship__largepreview__.webp",
+      "imagePosition": "55% 45%",
       "fallbackSessions": [
         {
           "label": "Spring 2026",
@@ -86,7 +94,9 @@
       "ccbFormIds": [316],
       "audience": "For disciples seeking everyday evidence of God's power working in them and around them.",
       "topics": ["Discerning God's Voice", "Godly Relationships", "Healthy Thinking", "Financial Freedom", "Self-Discipline"],
-      "image": "",
+      "finder": "I want to hear God more clearly",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/a0f2499d-2781-4975-ab51-bc8518622629-./20260308-EC-Sunday-MB-0096__largepreview__.webp",
+      "imagePosition": "50% 30%",
       "fallbackSessions": [
         {
           "label": "Spring 2026",
@@ -104,7 +114,9 @@
       "ccbFormIds": [317],
       "audience": "For disciples who want to radically improve their understanding of God's Word.",
       "topics": ["How to Study Scripture", "Old and New Testament Connection", "The Power of the Word"],
-      "image": "",
+      "finder": "I want to understand the Bible better",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/2236cb87-3448-4d8e-8cfe-bce76d395808-./DSC01267__largepreview__.webp",
+      "imagePosition": "50% 24%",
       "fallbackSessions": [
         {
           "label": "Fall 2026",
@@ -122,7 +134,9 @@
       "ccbFormIds": [318],
       "audience": "For disciples who are ready to take their faith to others.",
       "topics": ["Evangelism and Witnessing", "Witnessing Through Hardship", "Fulfilling God's Will"],
-      "image": "",
+      "finder": "I am ready to share my faith",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/e5104051-4450-42db-be3f-d45fc764e472-./TMJ03790__largepreview__.webp",
+      "imagePosition": "50% 13%",
       "fallbackSessions": [
         {
           "label": "Fall 2026",
