@@ -632,9 +632,11 @@ setTimeout(sendHeight, 1000);
       source: 'ccb',
       formId: String(form.id),
       label: details.label || seasonLabel(details.startDate || form.startDate || form.end || form.start),
-      registrationOpens: isISO(form.start) ? form.start : '',
-      registrationCloses: isISO(form.end) ? form.end : '',
+      /* CCB dates win. formDetails only fills in what the CCB form leaves blank. */
+      registrationOpens: isISO(form.start) ? form.start : (details.registrationOpens || ''),
+      registrationCloses: isISO(form.end) ? form.end : (details.registrationCloses || ''),
       startDate: details.startDate || form.startDate || '',
+      note: details.note || '',
       schedule: details.schedule || form.schedule || '',
       format: details.format || form.format || '',
       formUrl: CCB_FORM_URL.replace('{id}', encodeURIComponent(form.id)),
@@ -650,8 +652,19 @@ setTimeout(sendHeight, 1000);
 
     courses.forEach(function (c) { c._sessions = []; });
 
+    /* Announced classes show their dates until their CCB form is published, then the form takes over */
+    var liveIds = (forms || []).filter(function (f) { return f && f.published !== false; }).map(function (f) { return String(f.id); });
+    function addAnnounced() {
+      courses.forEach(function (c) {
+        (c.announcedSessions || []).forEach(function (s) {
+          if (liveIds.indexOf(String(s.formId)) === -1) c._sessions.push(Object.assign({ announced: true }, s));
+        });
+      });
+    }
+
     if (!useLive) {
       courses.forEach(function (c) { c._sessions = (c.fallbackSessions || c.sessions || []).slice(); });
+      addAnnounced();
       return;
     }
 
@@ -684,6 +697,8 @@ setTimeout(sendHeight, 1000);
         }
       }
     });
+
+    addAnnounced();
   }
 
   /* ── CLASSIFY SESSIONS ──────────────────────────────── */
@@ -691,12 +706,20 @@ setTimeout(sendHeight, 1000);
     var tracks = {};
     (data.tracks || []).forEach(function (t) { tracks[t.id] = t; });
 
-    var open = [], upcoming = [], byCourse = {};
+    var open = [], upcoming = [], announced = [], byCourse = {};
     var maxOpenEnded = +data.openEndedMaxDays || 120;
 
     (data.courses || []).forEach(function (course) {
       (course._sessions || []).forEach(function (s) {
-        if (!s || s.hidden || !s.formUrl) return;
+        if (!s || s.hidden) return;
+        if (s.announced) {
+          if (!isISO(s.startDate) || today > (s.registrationCloses || s.startDate)) return;
+          var a = { course: course, session: s, track: tracks[course.track] || null, state: 'announced' };
+          announced.push(a);
+          if (!byCourse[course.id]) byCourse[course.id] = a;
+          return;
+        }
+        if (!s.formUrl) return;
         if (s.published === false) return;
 
         var opens = isISO(s.registrationOpens) ? s.registrationOpens : '';
@@ -737,7 +760,9 @@ setTimeout(sendHeight, 1000);
     });
     upcoming.sort(function (a, b) { return a.session.registrationOpens < b.session.registrationOpens ? -1 : 1; });
 
-    return { tracks: tracks, open: open, upcoming: upcoming, byCourse: byCourse };
+    announced.sort(function (a, b) { return a.session.startDate < b.session.startDate ? -1 : 1; });
+
+    return { tracks: tracks, open: open, upcoming: upcoming, announced: announced, byCourse: byCourse };
   }
 
   function trackLabel(track) {
@@ -766,6 +791,13 @@ setTimeout(sendHeight, 1000);
       link = result.open.length > 1
         ? '<a class="dt-btn" href="#dt-open" data-scroll>See Open Classes</a>'
         : '<a class="dt-btn" href="' + esc(first.session.formUrl) + '" target="_blank" rel="noopener">Register Now</a>';
+    } else if (result.announced.length) {
+      first = result.announced[0];
+      box.classList.add('is-upcoming');
+      label = 'Next class starts';
+      big = shortDate(first.session.startDate);
+      name = first.course.name;
+      link = '<a class="dt-btn" href="#dt-open" data-scroll>See the Details</a>';
     } else if (result.upcoming.length) {
       first = result.upcoming[0];
       box.classList.add('is-upcoming');
@@ -798,19 +830,20 @@ setTimeout(sendHeight, 1000);
 
   function openCardHTML(item) {
     var c = item.course, s = item.session;
+    var isAnnounced = item.state === 'announced';
     var starts = isISO(s.startDate);
-    var rows = item.openEnded
+    var rows = isAnnounced && !s.registrationCloses ? '' : item.openEnded
       ? '<li><span>Registration</span><strong>Open now</strong></li>'
       : '<li><span>Register by</span><strong>' + esc(fmtDate(s.registrationCloses, true)) + '</strong></li>';
     if (starts) rows += '<li><span>Classes begin</span><strong>' + esc(fmtDate(s.startDate, true)) + '</strong></li>';
     if (s.schedule) rows += '<li><span>When</span><strong>' + esc(s.schedule) + '</strong></li>';
-    rows += '<li><span>Format</span><strong>' + esc(s.format || 'In person or virtual') + '</strong></li>';
+    if (s.format || !isAnnounced) rows += '<li><span>Format</span><strong>' + esc(s.format || 'In person or virtual') + '</strong></li>';
 
     /* The date on the photo: first day of class if we know it, otherwise the deadline */
     var tile = starts ? ['Starts', s.startDate] : item.openEnded ? null : ['Register by', s.registrationCloses];
 
     var calLink = '';
-    if (!item.openEnded) {
+    if (!item.openEnded && !isAnnounced) {
       var cal = calendarLink(
         'Register for ' + c.name,
         s.registrationCloses,
@@ -827,11 +860,13 @@ setTimeout(sendHeight, 1000);
         '<div class="dt-card-body">' +
           '<p class="dt-kicker">' + esc(trackLabel(item.track)) + (s.label ? ', ' + esc(s.label) : '') + '</p>' +
           '<h3 class="dt-card-title">' + esc(c.name) + '</h3>' +
-          '<p class="dt-card-desc">' + esc(c.audience) + '</p>' +
+          '<p class="dt-card-desc">' + esc(c.audience) + (s.note ? ' ' + esc(s.note) : '') + '</p>' +
           '<ul class="dt-details">' + rows + '</ul>' +
-          countdownHTML(item) +
+          (isAnnounced ? '<p class="dt-countdown">Online registration opens soon</p>' : countdownHTML(item)) +
           '<div class="dt-card-actions">' +
-            '<a class="dt-btn" href="' + esc(s.formUrl) + '" target="_blank" rel="noopener">Register Now</a>' +
+            (isAnnounced
+              ? '<a class="dt-btn" href="' + mailLink('Notify me when ' + c.name + ' registration opens') + '">Notify Me</a>'
+              : '<a class="dt-btn" href="' + esc(s.formUrl) + '" target="_blank" rel="noopener">Register Now</a>') +
             calLink +
           '</div>' +
         '</div>' +
@@ -879,10 +914,10 @@ setTimeout(sendHeight, 1000);
     var grid = $('dt-open-grid');
     var sub = $('dt-open-sub');
 
-    if (result.open.length) {
-      $('dt-open-title').textContent = 'Open Now';
+    if (result.open.length || result.announced.length) {
+      $('dt-open-title').textContent = !result.announced.length ? 'Open Now' : result.open.length ? 'Next Classes' : 'Next Session';
       sub.hidden = false;
-      grid.innerHTML = result.open.map(openCardHTML).join('');
+      grid.innerHTML = result.open.concat(result.announced).map(openCardHTML).join('');
     } else {
       $('dt-open-title').textContent = 'Next Session';
       sub.hidden = true;
@@ -904,6 +939,7 @@ setTimeout(sendHeight, 1000);
       return status.openEnded || status.daysLeft > 1 ? 'Registration open'
         : status.daysLeft === 1 ? 'Closes tomorrow' : 'Last day to register';
     }
+    if (status && status.state === 'announced') return 'Starts ' + fmtDate(status.session.startDate, true);
     if (status && status.state === 'upcoming') return 'Opens ' + fmtDate(status.session.registrationOpens, true);
     return 'Next session to be announced';
   }

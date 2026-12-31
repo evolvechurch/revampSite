@@ -49,7 +49,8 @@ const TITLE_KEYWORDS = [
   'life of a disciple',
   'life more abundantly',
   'sword of the spirit',
-  'evangelist'
+  'evangelist',
+  'apologetics'
 ];
 const ALWAYS_INCLUDE_IDS = ['315', '316', '317', '318'];
 
@@ -133,22 +134,25 @@ function parseForms(xml) {
   let m;
   while ((m = re.exec(xml)) !== null) {
     const block = m[2];
+    const details = classDetails(tag(block, 'description'));
+    const deadline = details.deadline;
+    delete details.deadline;
     out.push({
       id: m[1],
       title: tag(block, 'title'),
       start: toISO(tag(block, 'start')),
-      end: toISO(tag(block, 'end')),
+      end: toISO(tag(block, 'end')) || deadline,   /* the form's End date wins over the written deadline */
       status: tag(block, 'status'),
       public: tag(block, 'public') === 'true',
       published: tag(block, 'published') !== 'false',
       url: tag(block, 'url'),
-      ...classDetails(tag(block, 'description'))
+      ...details
     });
   }
   return out;
 }
 
-/* Reads the "Classes begin:", "When:" and "Format:" lines. Nothing else in the description is returned. */
+/* Reads the "Registration deadline:", "Classes begin:", "When:" and "Format:" lines. Nothing else in the description is returned. */
 function classDetails(description) {
   const lines = clean(description.replace(/<br\s*\/?>|<\/(p|div|li)>/gi, '\n').replace(/<[^>]*>/g, ''))
     .split(/\r?\n/).map(l => l.trim());
@@ -160,6 +164,7 @@ function classDetails(description) {
     return '';
   };
   return {
+    deadline: toISO(find(/^registration deadline\s*:\s*(.+)$/i)),
     startDate: toISO(find(/^class(?:es)? (?:begins?|starts?)\s*:\s*(.+)$/i)),
     schedule: find(/^when\s*:\s*(.+)$/i),
     format: find(/^format\s*:\s*(.+)$/i)

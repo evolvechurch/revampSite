@@ -6,16 +6,19 @@
     "A published form with a future start date shows under Opening Soon.",
     "Forms with no end date stay open for up to openEndedMaxDays after they start. Setting an end date in CCB is the better habit.",
     "Add a form id to ignoreFormIds to keep a form off the page.",
-    "formDetails adds class info CCB does not store, keyed by form id: startDate (YYYY-MM-DD), schedule, format, label.",
+    "formDetails adds class info missing from CCB, keyed by form id: registrationCloses and startDate (YYYY-MM-DD), schedule, format, note, label. A Start or End date set on the CCB form always wins.",
+    "announcedSessions shows a class with its dates before its CCB form is published. Once form formId is published, the live form and its Register button take over.",
     "finder is the line visitors pick under Which Class Is for You. image is the class photo and imagePosition sets which part stays in view.",
     "Class start date, meeting time and format can come from CCB: add lines such as Classes begin: January 12, 2027, When: Tuesdays at 6:30 PM and Format: In person to the CCB form description.",
     "fallbackSessions are only used if the CCB connection is down. Keep them roughly current or leave them empty.",
     "Preview any date by adding ?preview=2026-09-10 to the GitHub Pages URL."
   ],
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "openEndedMaxDays": 120,
   "ignoreFormIds": [],
   "formDetails": {
+    "549": { "registrationOpens": "2026-12-31", "registrationCloses": "2027-01-25", "startDate": "2027-01-28", "schedule": "Thursdays at 6 PM" },
+    "550": { "registrationOpens": "2026-12-31", "registrationCloses": "2027-02-01", "startDate": "2027-02-04", "note": "Pastor Ken will teach two of the lessons." },
     "317": { "format": "In person or virtual" },
     "318": { "format": "In person or virtual" }
   },
@@ -51,7 +54,16 @@
       "finder": "I am new to faith or starting fresh",
       "image": "https://media.thechurchcoassets.com/accounts/5782/20f6ffcf-5c26-49dd-a3a4-b9ae5f290d98-./DSC05075__largepreview__.webp",
       "imagePosition": "50% 45%",
-      "fallbackSessions": []
+      "fallbackSessions": [
+        {
+          "label": "Winter 2027",
+          "registrationCloses": "2027-01-25",
+          "startDate": "2027-01-28",
+          "schedule": "Thursdays at 6 PM",
+          "format": "In person or virtual",
+          "formUrl": "https://evolvenation.ccbchurch.com/goto/forms/549/responses/new"
+        }
+      ]
     },
     {
       "id": "faith-foundations-2",
@@ -145,6 +157,28 @@
           "formUrl": "https://evolvenation.ccbchurch.com/goto/forms/318/responses/new"
         }
       ]
+    },
+    {
+      "id": "apologetics",
+      "track": "equipping",
+      "name": "Apologetics",
+      "match": ["Apologetics"],
+      "ccbFormIds": [550],
+      "audience": "For believers who want to learn how to navigate everyday faith-centered conversations and defend the faith.",
+      "topics": [],
+      "finder": "I want to defend my faith",
+      "image": "https://media.thechurchcoassets.com/accounts/5782/5151f1e6-d26a-4fc3-a712-52ef4df2df22-./DSC08600__largepreview__.webp",
+      "imagePosition": "50% 35%",
+      "announcedSessions": [
+        {
+          "formId": 550,
+          "label": "Winter 2027",
+          "registrationCloses": "2027-02-01",
+          "startDate": "2027-02-04",
+          "note": "Pastor Ken will teach two of the lessons."
+        }
+      ],
+      "fallbackSessions": []
     }
   ]
 }
