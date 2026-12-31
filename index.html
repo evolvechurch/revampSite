@@ -343,7 +343,8 @@
 
     /* ---- Slide 1: background VIDEO ---- */
     #heroSlide0 {
-      background: linear-gradient(135deg, #1a2a34 0%, #2A8FA8 60%, #42B9D2 100%);
+      /* Still image behind the video: Safari drops the video's own poster when playback fails */
+      background: #1a2a34 url('images/home-hero-poster.jpg') center / cover no-repeat;
     }
 
     .hero-bg-video {
@@ -354,9 +355,13 @@
       object-fit: cover;
       object-position: center;
       z-index: 0;
-      /* Fallback colour while video loads */
-      background: #1a2a34;
+      /* Hidden until it is really playing, so a blocked or frozen video
+         leaves the still image showing instead of a stuck frame */
+      background: transparent;
+      opacity: 0;
+      transition: opacity 0.6s ease;
     }
+    .hero-bg-video.is-playing { opacity: 1; }
 
     /* ---- Shared hero content layer ---- */
     .hero-content {
@@ -2269,13 +2274,13 @@
         muted
         loop
         playsinline
-        preload="none"
+        preload="auto"
         poster="images/home-hero-poster.jpg"
         aria-hidden="true"
       >
         <source src="images/home-hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
         <source src="https://evolve-hero-backup.chrisdawolo.workers.dev/home-hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="images/home-hero-1080.mp4" type="video/mp4" />
+        <source src="images/home-hero-1080-v2.mp4" type="video/mp4" />
         <source src="https://evolve-hero-backup.chrisdawolo.workers.dev/home-hero-1080.mp4" type="video/mp4" />
       </video>
     </div>
@@ -3002,7 +3007,41 @@
     /* ---- Hero: single slide — just ensure video plays ---- */
     const heroVideo = document.querySelector('.hero-bg-video');
     if (heroVideo) {
-      heroVideo.play().catch(() => {});
+      // Safari can refuse autoplay (Low Power Mode, site settings) or stop on
+      // the first frame. Keep asking, and only show the video while it moves.
+      const heroSmall = 'images/home-hero-720.mp4';
+      let heroLast = 0, heroStill = 0, heroSwapped = false;
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      const heroPlay = () => {
+        if (document.hidden || !heroVideo.paused) return;
+        const p = heroVideo.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      ['loadeddata', 'canplay'].forEach(e => heroVideo.addEventListener(e, heroPlay));
+      ['pointerdown', 'touchend', 'keydown', 'click'].forEach(e =>
+        document.addEventListener(e, heroPlay, { passive: true }));
+      document.addEventListener('visibilitychange', heroPlay);
+      window.addEventListener('pageshow', heroPlay);
+      heroPlay();
+      setInterval(() => {
+        if (document.hidden) return;
+        const t = heroVideo.currentTime;
+        if (t !== heroLast) {
+          heroLast = t; heroStill = 0;
+          if (!heroVideo.paused) heroVideo.classList.add('is-playing');
+          return;
+        }
+        heroStill++;
+        if (heroStill >= 4) heroVideo.classList.remove('is-playing');
+        // Loaded and "playing" but not moving: try the lighter file once.
+        if (heroStill >= 8 && !heroSwapped && !heroVideo.paused && heroVideo.readyState >= 2) {
+          heroSwapped = true; heroStill = 0;
+          heroVideo.src = heroSmall;
+          heroVideo.load();
+        }
+        heroPlay();
+      }, 500);
     }
 
     /* ---- Generic Slider Factory (gallery only) ---- */
