@@ -1813,6 +1813,7 @@ const KB = {
   },
   services: {
     times: ["9:00 AM", "10:30 AM", "12:00 PM"],
+    doors: ["8:45 AM", "10:15 AM", "11:45 AM"], // Doors open 15 minutes before each service
     length: "about 75 minutes",
     identical: true,
     online: "9 AM and 10:30 AM services live streamed at <a href=\"index.html\">evolvenation.org</a>, no signup required"
@@ -1825,7 +1826,7 @@ const KB = {
     ada: true
   },
   kids: {
-    ages: "age 2 through 5th grade (other ages: contact the church)",
+    ages: "not confirmed: contact the church",
     backgroundChecks: true,
     secureCheckin: true,
     pickupItem: "Parents bring back the item they get at check-in"
@@ -1868,7 +1869,7 @@ const KB = {
     "Life Groups (days and times vary, in person and virtual)",
     "Volunteer opportunities"
   ],
-  giving: "Online through Pushpay, the Evolve Church app, in person, or by check. Guests are never pressured to give.",
+  giving: "Online through Pushpay, the Evolve Church app, in person (including tapping your phone on the card on the seat in front of you), or by check. Guests are never pressured to give.",
   prayer: "Submit a prayer request at evolvenation.org or speak to a team member after service.",
   baptism: "Evolve practices believer's baptism. Talk to a team member or email connect@evolvenation.org to learn more."
 };
@@ -1907,7 +1908,7 @@ function buildReply(msg) {
 
   // ── Times / Services ──
   if (/\b(time|times|when|schedule|service|services|sunday|start|begin|hour|9|10:?30|12|noon|am|pm)\b/.test(m) && !/baptism|communion/.test(m)) {
-    return `We have three identical Sunday services: <strong>9:00 AM</strong>, <strong>10:30 AM</strong>, and <strong>12:00 PM</strong>. Every service is the same worship and message, so pick whichever fits your schedule best! Each runs about 75 minutes. On your first visit, plan to arrive 10–15 minutes early. We also have Wednesday Night Encounter at <strong>7:00 PM</strong>.`;
+    return `We have three identical Sunday services: <strong>9:00 AM</strong>, <strong>10:30 AM</strong>, and <strong>12:00 PM</strong>. Every service is the same worship and message, so pick whichever fits your schedule best! Doors open 15 minutes before each. Each runs about 75 minutes. On your first visit, plan to arrive 10–15 minutes early. We also have Wednesday Night Encounter at <strong>7:00 PM</strong>.`;
   }
 
   // ── Online / Stream ──
@@ -1922,7 +1923,7 @@ function buildReply(msg) {
 
   // ── Kids / Children ──
   if (/\b(kid|kids|child|children|childcare|daycare|baby|babies|infant|toddler|nursery|preschool|elementary|age|grade|son|daughter|family|families)\b/.test(m)) {
-    return `Evolve Kids is available at all three Sunday services, and children from <strong>age 2 through 5th grade</strong> are welcome. For a younger or older child, please check with us first at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a> or 414-510-4131. Check-in opens 15 minutes before each service. Volunteers are background-checked, and you'll need the item you get at check-in to pick up your child. More on the <a href="https://www.evolvenation.org/evolve-kids" target="_blank" style="color:var(--teal)">Evolve Kids page</a>.`;
+    return `Evolve Kids is available at all three Sunday services. To confirm what we have for your child's age, reach us at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a> or 414-510-4131. Check-in opens 15 minutes before each service. Volunteers are background-checked, and you'll need the item you get at check-in to pick up your child. More on the <a href="https://www.evolvenation.org/evolve-kids" target="_blank" style="color:var(--teal)">Evolve Kids page</a>.`;
   }
 
   // ── Students / Youth ──

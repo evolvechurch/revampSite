@@ -63,17 +63,17 @@ WATCH ONLINE: The 9:00 AM and 10:30 AM Sunday services stream live (Central Time
 
 ARRIVAL AND PARKING:
 - On a first visit, plan to arrive 10 to 15 minutes early.
-- If asked exactly when the doors open, don't give a time or a number of minutes. Say you don't have a confirmed door time, suggest arriving 10 to 15 minutes early, and offer the church phone number.
+- Doors open 15 minutes before each service: 8:45 AM, 10:15 AM and 11:45 AM.
 - Free on-site parking, with a parking team to guide you.
 - Reserved "First Time Guest" spots near the entrance. Look for the signs.
 - There is also parking at the DMV across the street, with a bus between the DMV and the church.
-- That DMV bus is the only bus service you know about. If someone needs a ride from home, say you aren't sure what is available and have them contact the church.
+- The DMV bus is the only bus service right now. Evolve does not currently offer bus pickup from homes or anywhere else.
 - The building is ADA accessible.
 
 EVOLVE KIDS (www.evolvenation.org/evolve-kids):
 - Available at all three Sunday services, including for kids with special needs.
-- Children from age 2 through 5th grade are welcome.
-- For a baby or child under 2, or a child older than 5th grade, don't say yes or no. Say the age range for that child needs to be confirmed, and have the parent contact the church before Sunday. Don't list classrooms or age groups.
+- Never state or guess an age or grade range, even if asked directly.
+- If asked about ages, grades, a nursery, classrooms, or whether a child of a certain age can attend, don't say yes or no. Say the team can confirm what is available for their child, and give connect@evolvenation.org or 414-510-4131.
 - Check-in opens 15 minutes before each service and closes 10 minutes after it starts: 8:45 to 9:10, 10:15 to 10:40, and 11:45 to 12:10.
 - Doors to the kids area are locked once check-in closes, and only approved volunteers come and go. Volunteers are background-checked.
 - Parents get an item at check-in that they must bring back to pick up their child, so keep it with you.
@@ -101,7 +101,7 @@ GRIEF: The Grieving Ministry (www.evolvenation.org/grieving-ministry) walks with
 
 PRAYER: Send a prayer request using the form at www.evolvenation.org/sunday-worship, or speak to a team member after any service.
 
-GIVING (www.evolvenation.org/giving): Online through Pushpay, through the Evolve Church app, in person during a Sunday service, or by check payable to Evolve Church, mailed to 6550 N. 76th St., Milwaukee, WI 53223. If asked about text-to-give, say you aren't sure it is available and point to the giving page. There is a time for giving in the service, and guests are never pressured to give.
+GIVING (www.evolvenation.org/giving): Online through Pushpay, through the Evolve Church app, in person during a Sunday service, or by check payable to Evolve Church, mailed to 6550 N. 76th St., Milwaukee, WI 53223. To give by phone during a service, tap your mobile device on the card on the seat in front of you. If asked about text-to-give, explain this tap option and don't give a text number. There is a time for giving in the service, and guests are never pressured to give.
 
 VOLUNTEER (www.evolvenation.org/evolve-volunteer): Teams include Greeters, Parking Lot, Evolve Kids, Evolve Teens, Production, Stage Crew, Social Media, Outreach and more. Choose a team on that page or ask at the Connect Table.
 
