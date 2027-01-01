@@ -463,6 +463,11 @@
 /* ===== Website Notes 12/29 ===== */
 .kd-hero-inner{align-items:center}
 .kd-hero-img{aspect-ratio:16/10;width:100%;max-width:420px;margin:0 auto}
+
+/* The church-site menu bar lies over the top of this page: 88px tall on phones,
+   growing with the screen to 112px. --kd-bar follows that height, and the hero
+   adds its own breathing room below it. */
+.kd-hero{--kd-bar:clamp(88px,3.4vw + 48px,112px);padding-top:calc(var(--kd-bar) + clamp(28px,4vw,50px))}
 </style>
 
 <div id="kd-root">
