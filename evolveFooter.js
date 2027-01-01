@@ -133,7 +133,7 @@
         '<div class="ef-grid">' +
 
           '<div class="ef-col ef-reveal">' +
-            '<a class="ef-logo-link" href="https://www.evolvenation.org/home-2" target="' + TOP + '" aria-label="Evolve Church home">' +
+            '<a class="ef-logo-link" href="https://www.evolvenation.org/home" target="' + TOP + '" aria-label="Evolve Church home">' +
               '<img class="ef-logo" src="https://media.thechurchcoassets.com/accounts/5782/fc5e70e2-1d2d-4702-9d85-16fc7fc33efd-imported-asset__largepreview__.webp" alt="Evolve Church">' +
             '</a>' +
             '<p class="ef-addr">' +
@@ -161,11 +161,11 @@
           '<div class="ef-col ef-reveal">' +
             '<h2>Ministries</h2>' +
             '<ul>' +
-              '<li><a href="https://www.evolvenation.org/evolve-kids-2" target="' + TOP + '">Kids</a></li>' +
-              '<li><a href="https://www.evolvenation.org/evolve-teens-2" target="' + TOP + '">Teens</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-kids" target="' + TOP + '">Kids</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-teens" target="' + TOP + '">Teens</a></li>' +
               '<li><a href="https://www.evolvenation.org/forward-ministry" target="' + TOP + '">FRWD (18&ndash;29)</a></li>' +
               '<li><a href="https://www.evolvenation.org/life-groups" target="' + TOP + '">Life Groups</a></li>' +
-              '<li><a href="https://www.evolvenation.org/discipleship-2" target="' + TOP + '">Discipleship</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-discipleship" target="' + TOP + '">Discipleship</a></li>' +
               '<li><a href="https://www.evolvenation.org/mental-health-ministry" target="' + TOP + '">Mental Health</a></li>' +
               '<li><a href="https://www.evolvenation.org/grieving-ministry-2" target="' + TOP + '">Grieving Ministry</a></li>' +
             '</ul>' +
@@ -174,8 +174,8 @@
           '<div class="ef-col ef-reveal">' +
             '<h2>Get Involved</h2>' +
             '<ul>' +
-              '<li><a href="https://www.evolvenation.org/events-2" target="' + TOP + '">Events</a></li>' +
-              '<li><a href="https://www.evolvenation.org/volunteer-2" target="' + TOP + '">Volunteer</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-events" target="' + TOP + '">Events</a></li>' +
+              '<li><a href="https://www.evolvenation.org/evolve-volunteer" target="' + TOP + '">Volunteer</a></li>' +
               '<li><a href="https://www.evolvenation.org/business-directory" target="' + TOP + '">Business Directory</a></li>' +
               '<li><a href="https://youtube.com/@evolvenationmke" target="_blank" rel="noopener">Sermons</a></li>' +
             '</ul>' +
