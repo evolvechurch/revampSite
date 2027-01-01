@@ -1806,14 +1806,13 @@ const KB = {
   church: {
     name: "Evolve Church",
     website: "evolvenation.org",
-    location: "Milwaukee, WI",
+    location: "6550 N. 76th St., Milwaukee, WI 53223",
     email: "connect@evolvenation.org",
-    phone: null,
-    socials: "@evolvenation on Facebook, Instagram, YouTube, and Spotify"
+    phone: "414-510-4131",
+    socials: "@evolvenationmke on Facebook, Instagram, YouTube, and TikTok"
   },
   services: {
     times: ["9:00 AM", "10:30 AM", "12:00 PM"],
-    doors: ["8:45 AM", "10:00 AM", "11:30 AM"], // Doors open 15 minutes before each service
     length: "about 75 minutes",
     identical: true,
     online: "9 AM and 10:30 AM services live streamed at <a href=\"index.html\">evolvenation.org</a>, no signup required"
@@ -1826,17 +1825,10 @@ const KB = {
     ada: true
   },
   kids: {
-    ages: "birth through 5th grade",
-    programs: [
-      { name: "Nursery", ages: "Birth – 2 years" },
-      { name: "Preschool", ages: "Ages 3 – 5" },
-      { name: "Lower Elementary", ages: "Kindergarten – 2nd grade" },
-      { name: "Upper Elementary", ages: "3rd – 5th grade" }
-    ],
+    ages: "age 2 through 5th grade (other ages: contact the church)",
     backgroundChecks: true,
     secureCheckin: true,
-    pickupTag: true,
-    pagerAlert: true
+    pickupItem: "Parents bring back the item they get at check-in"
   },
   leadership: {
     leadPastor: "Pastor Ken",
@@ -1870,70 +1862,87 @@ const KB = {
     practices: "Communion, prayer, worship, and community are central"
   },
   ministries: [
-    "Evolve Kids (birth–5th grade)",
-    "Evolve Students (middle & high school)",
-    "Young Adults",
-    "Small Groups (mid-week, throughout Milwaukee)",
+    "Evolve Kids",
+    "Evolve Teens",
+    "FRWD (young adults, ages 18–29)",
+    "Life Groups (days and times vary, in person and virtual)",
     "Volunteer opportunities"
   ],
-  giving: "Via Pushpay (online), in-person offering, or text. Guests are never pressured to give.",
+  giving: "Online through Pushpay, the Evolve Church app, in person, or by check. Guests are never pressured to give.",
   prayer: "Submit a prayer request at evolvenation.org or speak to a team member after service.",
   baptism: "Evolve practices believer's baptism. Talk to a team member or email connect@evolvenation.org to learn more."
 };
 
 function buildReply(msg) {
   const m = msg.toLowerCase().trim();
+  // Crisis: always answer this first
+  if (/suicid|self.?harm|kill myself|hurt myself|end my life|want to die|abus|in danger/.test(m)) {
+    return `I'm so sorry you're facing this. You don't have to go through it alone. Please call or text <a href="tel:988" style="color:var(--teal)"><strong>988</strong></a>, the Suicide &amp; Crisis Lifeline, any time, day or night. If anyone is in immediate danger, call <strong>911</strong>. Our church would be glad to walk with you too, at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
+  }
+
+  // Single Parent Housing Initiative (SPHI)
+  if (/\bsphi\b|housing|single (parent|mom|mother|dad|father)/.test(m)) {
+    return `<strong>SPHI</strong> is the Single Parent Housing Initiative, a program of Evolve Community. It helps single parents on Milwaukee's Northside move from stable housing to owning a home. Learn more on the <a href="https://www.evolvenation.org/sphi2" target="_blank" style="color:var(--teal)">SPHI page</a>.`;
+  }
+
+  // Grief and mental health
+  if (/\b(grief|grieving|grieve|loss|died|passed away|funeral)\b/.test(m)) {
+    return `We're so sorry for your loss. Our <strong>Grieving Ministry</strong> walks with anyone who has lost someone they love. You can reach out on the <a href="https://www.evolvenation.org/grieving-ministry" target="_blank" style="color:var(--teal)">Grieving Ministry page</a> or email <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
+  }
+  if (/mental health|counsel|therap|anxi|depress|evolving minds/.test(m)) {
+    return `<strong>Evolving Minds</strong> is our mental health ministry. It helps people connect with counseling, support groups, and prayer. Visit the <a href="https://www.evolvenation.org/mental-health-ministry" target="_blank" style="color:var(--teal)">Evolving Minds page</a> or email <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>. If you're in crisis, call or text <strong>988</strong> any time.`;
+  }
+
+  // Women's Ministry (checked before men's: "women's ministry" contains "men's ministry")
+  if (m.includes('women') || m.includes('woman') || m.includes('ladies')) {
+    chatCtx.lastTopic = 'womensministry';
+    return `We have <strong>life groups for women</strong>, in person and virtual. Find one on the <a href="https://www.evolvenation.org/life-groups" target="_blank" style="color:var(--teal)">Life Groups page</a>. A wider ministry, <strong>Women of Evolve</strong>, is coming soon.`;
+  }
+
   // Cave of a Thousand Men — Men's Ministry
   if (m.includes('cave') || m.includes("men's ministry") || m.includes('mens ministry') || (m.includes('men') && m.includes('group'))) {
     chatCtx.lastTopic = 'mensministry';
-    return '<strong>Cave of a Thousand Men</strong> is Evolve\'s men\'s ministry, a brotherhood built on authentic faith, accountability, and purpose. It\'s a space for men to grow together and be real with each other. For meeting times and events, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or ask at the Connect Table after service.';
+    return '<strong>Cave of a Thousand Men</strong> is Evolve\'s men\'s ministry, a brotherhood built on authentic faith, accountability, and purpose. It\'s a space for men to grow together and be real with each other. To get connected, visit the <a href="https://www.evolvenation.org/cave-of-men" target="_blank" style="color:var(--teal)">Cave of a Thousand Men page</a>.';
   }
-
-  // Women's Ministry
-  if (m.includes('women') || m.includes('ladies') || m.includes('enation connect') || m.includes('womens')) {
-    chatCtx.lastTopic = 'womensministry';
-    return 'Evolve has a vibrant <strong>women\'s ministry</strong> with community events, Bible studies, and spaces for women to grow together in faith. Visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or stop by the Connect Table after any Sunday service for details.';
-  }
-
 
   // ── Times / Services ──
   if (/\b(time|times|when|schedule|service|services|sunday|start|begin|hour|9|10:?30|12|noon|am|pm)\b/.test(m) && !/baptism|communion/.test(m)) {
-    return `We have three identical Sunday services: <strong>9:00 AM</strong>, <strong>10:30 AM</strong>, and <strong>12:00 PM</strong>. Doors open 15 minutes before each. Every service is the same worship and message, so pick whichever fits your schedule best! Each runs about 75 minutes.`;
+    return `We have three identical Sunday services: <strong>9:00 AM</strong>, <strong>10:30 AM</strong>, and <strong>12:00 PM</strong>. Every service is the same worship and message, so pick whichever fits your schedule best! Each runs about 75 minutes. On your first visit, plan to arrive 10–15 minutes early. We also have Wednesday Night Encounter at <strong>7:00 PM</strong>.`;
   }
 
   // ── Online / Stream ──
   if (/\b(online|stream|live\s*stream|watch|virtual|remote|home|youtube|web)\b/.test(m)) {
-    return `Yes! We stream live every Sunday at <a href="https://www.evolvenation.org/home" target="_blank" style="color:var(--teal)">evolvenation.org</a> at 9 AM and 10:30 AM. No signup or account needed. It's a great way to check us out before visiting in person!`;
+    return `Yes! We stream live every Sunday at 9 AM and 10:30 AM Central on <a href="https://www.youtube.com/@evolvenationmke/streams" target="_blank" style="color:var(--teal)">our YouTube channel</a>. No signup or account needed. It's a great way to check us out before visiting in person!`;
   }
 
   // ── Parking ──
   if (/\b(park|parking|car|drive|driving|lot|accessible|ada|wheelchair|handicap)\b/.test(m)) {
-    return `Parking is completely <strong>free</strong> on-site! We have a parking team outside every Sunday to guide you in. There are reserved <strong>First Time Guest</strong> spots right near the entrance, and the entire facility is ADA-accessible. We recommend arriving 10–15 minutes early on your first visit.`;
+    return `Parking is completely <strong>free</strong> on-site! We have a parking team outside every Sunday to guide you in. There are reserved <strong>First Time Guest</strong> spots near the entrance, and the building is ADA-accessible. There is also parking at the DMV across the street, with a bus between the DMV and the church. We recommend arriving 10–15 minutes early on your first visit.`;
   }
 
   // ── Kids / Children ──
-  if (/\b(kid|kids|child|children|baby|infant|toddler|nursery|preschool|elementary|age|grade|son|daughter|family|families)\b/.test(m)) {
-    return `Evolve Kids is available at all three Sunday services for children from <strong>birth through 5th grade</strong>! We have Nursery (birth–2), Preschool (3–5), Lower Elementary (K–2nd), and Upper Elementary (3rd–5th). Every volunteer is background-checked, check-in is secure, and parents receive a pickup tag. We also have a pager system so we can reach you instantly if needed.`;
+  if (/\b(kid|kids|child|children|childcare|daycare|baby|babies|infant|toddler|nursery|preschool|elementary|age|grade|son|daughter|family|families)\b/.test(m)) {
+    return `Evolve Kids is available at all three Sunday services, and children from <strong>age 2 through 5th grade</strong> are welcome. For a younger or older child, please check with us first at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a> or 414-510-4131. Check-in opens 15 minutes before each service. Volunteers are background-checked, and you'll need the item you get at check-in to pick up your child. More on the <a href="https://www.evolvenation.org/evolve-kids" target="_blank" style="color:var(--teal)">Evolve Kids page</a>.`;
   }
 
   // ── Students / Youth ──
   if (/\b(student|students|teen|teens|teenager|youth|middle school|high school|junior|senior)\b/.test(m)) {
-    return `We have <strong>Evolve Students</strong>: a dedicated ministry for middle and high school students. For details on meeting times and upcoming events, visit <a href="https://www.evolvenation.org/home" target="_blank" style="color:var(--teal)">evolvenation.org</a> or ask at the Connect Table after service.`;
+    return `<strong>Evolve Teens</strong> is our teens ministry, available at all three Sunday services. Check-in opens 15 minutes before each service. Learn more on the <a href="https://www.evolvenation.org/evolve-teens" target="_blank" style="color:var(--teal)">Evolve Teens page</a>.`;
   }
 
   // ── Young Adults ──
   if (/\b(young adult|young adults|college|university|20s|twenties|single)\b/.test(m)) {
-    return `Yes, we have a <strong>Young Adults</strong> ministry at Evolve! For the latest on events and meeting times, check out <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or stop by the Connect Table after any Sunday service.`;
+    return `Yes! <strong>FRWD</strong> is our young adult ministry for ages 18–29. Get connected on the <a href="https://www.evolvenation.org/forward-ministry" target="_blank" style="color:var(--teal)">FRWD page</a>. We also have a <a href="https://www.evolvenation.org/college-ministry" target="_blank" style="color:var(--teal)">College Ministry</a> for students at UW-Milwaukee and UW-Whitewater.`;
   }
 
   // ── Small Groups ──
   if (/\b(small group|groups|community group|life group|connect group|mid.?week|bible study|fellowship)\b/.test(m)) {
-    return `We have <strong>Small Groups</strong> meeting mid-week throughout Milwaukee. It's one of the best ways to get connected beyond Sunday! You can sign up and find a group at <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or talk to someone at the Connect Table after service.`;
+    return `Our small groups are called <strong>Life Groups</strong>. There are groups for women, men, couples, and everyone, in person and virtual, and days and times vary. Find one on the <a href="https://www.evolvenation.org/life-groups" target="_blank" style="color:var(--teal)">Life Groups page</a>.`;
   }
 
   // ── Volunteer ──
   if (/\b(volunteer|serve|serving|team|ministry team|get involved|help out)\b/.test(m)) {
-    return `We'd love to have you serve at Evolve! There are volunteer opportunities across all of our ministry areas. The best way to get started is to stop by the <strong>Connect Table</strong> after any Sunday service, or reach out at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
+    return `We'd love to have you serve at Evolve! Choose a team on the <a href="https://www.evolvenation.org/evolve-volunteer" target="_blank" style="color:var(--teal)">Volunteer page</a>, stop by the <strong>Connect Table</strong> after any Sunday service, or email <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
   }
 
   // ── Dress code ──
@@ -1953,12 +1962,12 @@ function buildReply(msg) {
 
   // ── Pastors / Staff / Leadership ──
   if (/\b(pastor|pastors|staff|leader|leaders|leadership|who runs|team|who is|who.s in charge|minister|ministers)\b/.test(m)) {
-    return `Our lead pastor is <strong>Pastor Ken</strong>, who preaches every Sunday with practical, scripture-based messages designed for real life. Evolve also has a full team of pastors and ministry leaders across all departments. For a complete staff directory, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or email <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
+    return `Our lead pastor and founder is <strong>Pastor Ken</strong>. His messages are practical, scripture-based, and designed for real life. You can meet the rest of the team on the <a href="https://www.evolvenation.org/staff" target="_blank" style="color:var(--teal)">Meet the Staff page</a>.`;
   }
 
   // ── Message / Sermon / Preaching ──
   if (/\b(message|sermon|preach|teaching|talk|topic|series|scripture|bible|word)\b/.test(m) && !/baptism/.test(m)) {
-    return `Pastor Ken preaches every Sunday. His messages are practical, honest, and rooted in scripture. They are designed for everyday life, whether you've been in church your whole life or you've never opened a Bible. Each message runs about 35–40 minutes. You can also watch past messages at <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a>.`;
+    return `Most messages come from <strong>Pastor Ken</strong>, and sometimes from one of our other teaching pastors. They are practical, honest, and rooted in scripture, whether you've been in church your whole life or you've never opened a Bible. Each message runs about 35–40 minutes. You can watch past messages on <a href="https://www.youtube.com/@evolvenationmke/videos" target="_blank" style="color:var(--teal)">our YouTube channel</a>.`;
   }
 
   // ── Worship ──
@@ -1968,7 +1977,7 @@ function buildReply(msg) {
 
   // ── Baptism ──
   if (/\b(bapti|baptism|baptize|baptized|water)\b/.test(m)) {
-    return `Evolve practices <strong>believer's baptism</strong>: a public declaration of your faith in Jesus. If you're interested in being baptized or want to learn more, talk to one of our team members after service or email us at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>.`;
+    return `We baptize by full immersion, as a public declaration of your faith in Jesus. You need to be at least 11 years old, and anyone under 18 needs a parent or guardian's consent. Learn more and sign up on the <a href="https://www.evolvenation.org/knowing-jesus" target="_blank" style="color:var(--teal)">Knowing Jesus page</a>.`;
   }
 
   // ── Communion ──
@@ -1978,12 +1987,12 @@ function buildReply(msg) {
 
   // ── Prayer ──
   if (/\b(pray|prayer|prayer request|praying|intercession|prayed for)\b/.test(m)) {
-    return `We believe in the power of prayer at Evolve! You can submit a prayer request at <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a>, or speak to a team member after any Sunday service. Someone will be praying with you.`;
+    return `We believe in the power of prayer at Evolve! You can send a request with the prayer form on the <a href="https://www.evolvenation.org/sunday-worship" target="_blank" style="color:var(--teal)">Sunday Worship page</a>, or speak to a team member after any Sunday service.`;
   }
 
   // ── Location / Address / Directions ──
   if (/\b(where|locat|address|direction|how to get|find you|map|milwaukee)\b/.test(m)) {
-    return `We're located in <strong>Milwaukee, WI</strong>. For the exact address and directions, visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> or search "Evolve Church Milwaukee" on Google Maps. Our parking team will be outside to welcome you when you arrive!`;
+    return `We're at <a href="https://maps.google.com/?q=6550+N+76th+St+Milwaukee+WI+53223" target="_blank" style="color:var(--teal)"><strong>6550 N. 76th St., Milwaukee, WI 53223</strong></a>, on the Northwest Side. Tap the address for directions. Our parking team will be outside to welcome you when you arrive!`;
   }
 
   // ── What to expect ──
@@ -1998,12 +2007,12 @@ function buildReply(msg) {
 
   // ── Contact / Email ──
   if (/\b(contact|reach|email|phone|call|get in touch|talk to someone)\b/.test(m)) {
-    return `The best way to reach us is by email at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a>. You can also connect with us on social media at <strong>@evolvenation</strong> on Facebook, Instagram, and YouTube, or visit <a href="https://evolvenation.org" target="_blank" style="color:var(--teal)">evolvenation.org</a> for more info.`;
+    return `You can email us at <a href="mailto:connect@evolvenation.org" style="color:var(--teal)">connect@evolvenation.org</a> or call <a href="tel:4145104131" style="color:var(--teal)">414-510-4131</a>. Office hours are Tuesday to Friday, 9 AM to 5 PM. We're also <strong>@evolvenationmke</strong> on Facebook, Instagram, and YouTube.`;
   }
 
   // ── Social Media ──
   if (/\b(social|instagram|facebook|youtube|spotify|tiktok|follow|@evolve)\b/.test(m)) {
-    return `You can find us as <strong>@evolvenation</strong> on Facebook, Instagram, and YouTube, and we're also on Spotify! Follow along for messages, announcements, worship music, and more. We'd love to connect with you online!`;
+    return `You can find us as <strong>@evolvenationmke</strong> on Facebook, Instagram, YouTube, and TikTok. We'd love to connect with you online!`;
   }
 
   // ── Website ──
