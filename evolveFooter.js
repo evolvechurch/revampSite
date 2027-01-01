@@ -167,7 +167,7 @@
               '<li><a href="https://www.evolvenation.org/life-groups" target="' + TOP + '">Life Groups</a></li>' +
               '<li><a href="https://www.evolvenation.org/evolve-discipleship" target="' + TOP + '">Discipleship</a></li>' +
               '<li><a href="https://www.evolvenation.org/mental-health-ministry" target="' + TOP + '">Mental Health</a></li>' +
-              '<li><a href="https://www.evolvenation.org/grieving-ministry-2" target="' + TOP + '">Grieving Ministry</a></li>' +
+              '<li><a href="https://www.evolvenation.org/grieving-ministry" target="' + TOP + '">Grieving Ministry</a></li>' +
             '</ul>' +
           '</div>' +
 
