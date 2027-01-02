@@ -590,6 +590,53 @@
   }
   .ec-campus.ec-uww:hover .ec-btn-solid { background: #3a1460; color: #ffffff; }
 
+  /* Campus mission, and links inside a card (the main button covers the whole card) */
+  .ec-campus-body .ec-campus-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  .ec-campus.ec-uwm .ec-campus-body .ec-campus-label { color: #FFBD00; }
+  .ec-campus.ec-uww .ec-campus-body .ec-campus-label { color: #501D82; }
+  .ec-campus-body .ec-campus-mission {
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .ec-campus-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-top: auto;
+  }
+  .ec-campus-actions .ec-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  #ec-root .ec-uww .ec-campus-actions .ec-btn { color: #ffffff; }
+  /* A transform here would shrink the card-wide click area on hover */
+  .ec-campus-actions .ec-btn:hover { transform: none; }
+  #ec-root .ec-campus-actions .ec-campus-extra {
+    position: relative;
+    z-index: 2;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFBD00;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 8px 0;
+  }
+
+  @media (max-width: 820px) {
+    .ec-campus-actions { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
   /* ---------- NOT LISTED ---------- */
   .ec-other {
     max-width: 1080px;
@@ -753,64 +800,85 @@
     </div>
   </section>
 
+  <!-- STUDENT CONNECT FORM -->
+  <section class="ec-other" id="ec-connect">
+    <div class="ec-other-card ec-reveal">
+      <div>
+        <h3>College Student Connect Form</h3>
+        <p>Every student is encouraged to fill this out, so our campus ministry team knows who's who and can get to know you.</p>
+      </div>
+      <a class="ec-btn ec-btn-solid" href="https://evolvenation.ccbchurch.com/goto/forms/554/responses/new" target="_blank" rel="noopener">
+        Fill Out the Form
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
   <!-- CAMPUSES -->
   <section class="ec-section" id="ec-campuses">
     <div class="ec-section-head ec-reveal">
       <h2>Choose your <span>campus</span></h2>
-      <p>Tap your school below to get connected with the Evolve crew on campus.</p>
+      <p>Find your school, join us at a weekly session, and stay connected with the Evolve crew on campus.</p>
     </div>
 
     <div class="ec-campuses">
 
       <!-- UWM -->
-      <a class="ec-campus ec-uwm ec-reveal" href="https://web.groupme.com/join_group/112945764/TYfoMYAE" target="_blank" rel="noopener">
+      <div class="ec-campus ec-uwm ec-reveal">
         <div class="ec-campus-top">
           <div class="ec-campus-abbr">UWM</div>
           <div class="ec-campus-tag">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Milwaukee
           </div>
-          <h3>UWM</h3>
+          <h3>Evolve @ UW Milwaukee</h3>
           <p class="ec-campus-full">University of Wisconsin&ndash;Milwaukee</p>
         </div>
         <div class="ec-campus-body">
-          <p>Join the UWM group chat to meet other students, get updates on what's happening, and stay connected between Sundays.</p>
+          <p class="ec-campus-label">Our mission</p>
+          <p class="ec-campus-mission">To answer the cry of UWM students for Christ centered community and discipleship.</p>
           <ul class="ec-campus-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Campus updates and announcements</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Sessions: Thursdays, 7:00pm</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hangouts and meetups</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Close to Evolve on Sundays</li>
           </ul>
-          <span class="ec-btn ec-btn-solid">
-            Join the GroupMe
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </span>
+          <div class="ec-campus-actions">
+            <a class="ec-btn ec-btn-solid" href="https://linktr.ee/evolvenationuwm?utm_source=linktree_profile_share&amp;ltsid=752b59e6-ff65-48fe-af0c-93166e39c3f9" target="_blank" rel="noopener">
+              Stay Connected
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="ec-campus-extra" href="https://web.groupme.com/join_group/112945764/TYfoMYAE" target="_blank" rel="noopener">Join the GroupMe</a>
+          </div>
         </div>
-      </a>
+      </div>
 
       <!-- WHITEWATER -->
-      <a class="ec-campus ec-uww ec-reveal" href="https://linktr.ee/evolvenationww?lt_utm_source=lt_share_link#434073877" target="_blank" rel="noopener">
+      <div class="ec-campus ec-uww ec-reveal">
         <div class="ec-campus-top">
           <div class="ec-campus-abbr">UWW</div>
           <div class="ec-campus-tag">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Whitewater
           </div>
-          <h3>Whitewater</h3>
+          <h3>Evolve Whitewater</h3>
           <p class="ec-campus-full">University of Wisconsin&ndash;Whitewater</p>
         </div>
         <div class="ec-campus-body">
-          <p>Evolve Whitewater has everything in one place. Find the group chat, upcoming events, and every way to get involved on campus.</p>
+          <p class="ec-campus-label">Our mission</p>
+          <p class="ec-campus-mission">To answer the cry of Whitewater for a true encounter with God.</p>
           <ul class="ec-campus-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All Evolve WW links in one spot</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Events and gatherings on campus</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Stay connected all semester</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Sessions: Wednesdays, 7:30pm</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hyland 1000</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Group chat, events, and more in one spot</li>
           </ul>
-          <span class="ec-btn ec-btn-solid">
-            Get Connected
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </span>
+          <div class="ec-campus-actions">
+            <a class="ec-btn ec-btn-solid" href="https://linktr.ee/evolvenationww?utm_source=linktree_profile_share&amp;ltsid=7fb3dd64-8a54-47a3-b7e1-3562999a7e6e" target="_blank" rel="noopener">
+              Stay Connected
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
         </div>
-      </a>
+      </div>
 
     </div>
   </section>
